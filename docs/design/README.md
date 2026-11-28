@@ -14,7 +14,7 @@ Esta carpeta guarda una copia de referencia para programar sin depender del enla
   de accesibilidad y comportamiento. Los juegos que aparecen son ejemplos con nombres de
   juegos homebrew; no hay ningún juego incluido. En `Main`, el nombre del saludo se cambió
   por «Tu nombre»: en la app ese nombre es opcional y se escribe en Ajustes.
-- `skins.json`: las 8 skins con el valor exacto de cada color y una leyenda de qué pinta
-  cada uno.
+- Las 8 skins, con el valor exacto de cada color y una leyenda de qué pinta cada uno, están
+  en `Packages/KairoKit/Sources/KairoTheme/Resources/skins.json` (la app las lee de ahí).
 
 Si el lienzo cambia, esta copia se actualiza en el mismo cambio que lo use.

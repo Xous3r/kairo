@@ -3,7 +3,7 @@
 - Fecha: 2026-11-28
 - Estado: borrador para aprobar (ya pasó la revisión de un segundo lector)
 - Prototipo aprobado (lienzo, versión 13): https://claude.ai/artifact/BxPtF2MDndjMapMxkzFUbW
-  (copia de referencia en `docs/design/prototype/` y colores en `docs/design/skins.json`)
+  (copia de referencia en `docs/design/prototype/` y colores en `Packages/KairoKit/Sources/KairoTheme/Resources/skins.json`)
 - Investigación previa: https://claude.ai/artifact/NzXEvjm7SLUhQegmYWKmyf
 
 ## 1. Intención
@@ -347,7 +347,7 @@ color de su consola (GBA color A, NES color B, SNES color de texto).
   verdad: mGBA, Nestopia UE, bsnes, ZIPFoundation, las letras y `libretro.h`.
 - **Skins:** las 8 del prototipo (Kairo Arcade, Atardecer, Selva, Glaciar, Volcán, Neón,
   Océano, Grafito), colores de A y B tomados de otra skin, transparencia 50/75/100 %, tamaño
-  chico/normal/grande y letras sí/no. Los valores exactos están en `docs/design/skins.json`.
+  chico/normal/grande y letras sí/no. Los valores exactos están en `Packages/KairoKit/Sources/KairoTheme/Resources/skins.json`.
 - **Letras:** Chakra Petch (títulos), Manrope (texto) y Silkscreen (etiquetas pixel), todas
   con licencia OFL, incluidas en la app con su licencia.
 - **Accesibilidad:** zonas táctiles de 44 puntos o más, etiquetas de VoiceOver en español
