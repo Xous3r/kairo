@@ -381,13 +381,13 @@ kairo/
   LICENSE                   GPL-3.0
   THIRD_PARTY_NOTICES.md    núcleos, ZIPFoundation, letras, libretro.h
   project.yml               definición del proyecto (XcodeGen)
-  Kairo.xcodeproj/          proyecto generado, guardado en git para abrir y correr
-  Config/                   xcconfig base y de firma (Signing.local.xcconfig fuera de git)
-  App/                      app SwiftUI: pantallas, componentes, tema, recursos, Info.plist
-  Packages/KairoKit/        paquete Swift: LibretroC, KairoEmulation, KairoLibrary y pruebas
+  Kairo.xcodeproj/          se genera con XcodeGen (en CI y con Scripts/bootstrap.sh); no va en git
+  Config/                   xcconfig base y de firma (Signing.local.xcconfig fuera de git), Info.plist
+  App/                      app SwiftUI: pantallas, componentes, tema y recursos
+  Packages/KairoKit/        paquete Swift: LibretroC, KairoEmulation, KairoTheme (skins), KairoLibrary y pruebas
   Cores/                    submódulos de los núcleos, build-cores.sh, build/ (fuera de git)
   Scripts/                  bootstrap.sh y ayudas
-  docs/design/              prototipo y skins
+  docs/design/              copia del prototipo
   docs/superpowers/         este diseño y los planes
   .github/workflows/        CI en macOS
 ```

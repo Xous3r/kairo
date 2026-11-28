@@ -28,9 +28,24 @@ targets:
         ENABLE_USER_SCRIPT_SANDBOXING: NO
         MARKETING_VERSION: 0.1.0
         CURRENT_PROJECT_VERSION: "1"
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        # El ícono de la app llega en un hito posterior.
+        ASSETCATALOG_COMPILER_APPICON_NAME: ""
     dependencies:
       - { package: KairoKit, product: KairoEmulation }
       - { package: KairoKit, product: KairoTheme }
+      # Los núcleos van dentro de la app sin enlazarlos: Kairo los abre con dlopen.
+      - { framework: Cores/build/xcframeworks/MGBA.xcframework, embed: true, link: false }
+      - { framework: Cores/build/xcframeworks/Nestopia.xcframework, embed: true, link: false }
+      - { framework: Cores/build/xcframeworks/BSNES.xcframework, embed: true, link: false }
+    preBuildScripts:
+      - name: Núcleos
+        script: '"${SRCROOT}/Cores/build-cores.sh" --xcode'
+        basedOnDependencyAnalysis: false
+        outputFiles:
+          - $(SRCROOT)/Cores/build/xcframeworks/MGBA.xcframework/Info.plist
+          - $(SRCROOT)/Cores/build/xcframeworks/Nestopia.xcframework/Info.plist
+          - $(SRCROOT)/Cores/build/xcframeworks/BSNES.xcframework/Info.plist
   KairoTests:
     type: bundle.unit-test
     platform: iOS
