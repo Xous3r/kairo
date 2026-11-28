@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Kairo · Skins</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;family=Silkscreen:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+.t-arcade{--bg:#050816;--a:#FF2E63;--ad:#A3103A;--ai:#FF6B8F;--aon:#330818;--al:#FF7A9C;--a0:#FF2E63;--b:#08D9D6;--b0:#08D9D6;--bd:#068F8D;--s:#252A34;--sd:#12161F;--ln:#3B4150;--lo:#6B7085;--t:#F8F3FF;--m:#A5A1BA}
+.t-atardecer{--bg:#120A1A;--a:#FF7A2F;--ad:#B84A0E;--ai:#FF7A2F;--aon:#42200C;--al:#FFA572;--a0:#FF7A2F;--b:#C69CFF;--b0:#C69CFF;--bd:#7E52C9;--s:#2C2333;--sd:#17111C;--ln:#433A47;--lo:#786E75;--t:#FFF4EA;--m:#B9AAB8}
+.t-selva{--bg:#04140D;--a:#FFB21E;--ad:#A86C00;--ai:#FFB21E;--aon:#422E08;--al:#FFCB66;--a0:#FFB21E;--b:#3DF2A0;--b0:#3DF2A0;--bd:#12A065;--s:#1C2C25;--sd:#0C1712;--ln:#33433C;--lo:#687870;--t:#F0FFF6;--m:#9DB8AB}
+.t-glaciar{--bg:#040E1C;--a:#4F8DFF;--ad:#1F55C2;--ai:#4F8DFF;--aon:#13223D;--al:#87B1FF;--a0:#4F8DFF;--b:#A6F0FF;--b0:#A6F0FF;--bd:#4FB2CC;--s:#1A2638;--sd:#0B1320;--ln:#323D4E;--lo:#687280;--t:#F2F8FF;--m:#9DB0C6}
+.t-volcan{--bg:#150707;--a:#FF4122;--ad:#A8200A;--ai:#FF4526;--aon:#380E07;--al:#FF7E69;--a0:#FF4122;--b:#FFD23F;--b0:#FFD23F;--bd:#B38A00;--s:#301E1D;--sd:#1A0F0E;--ln:#473534;--lo:#7B6B68;--t:#FFF3EE;--m:#C4A7A2}
+.t-neon{--bg:#0B0616;--a:#C24DFF;--ad:#7A1FB8;--ai:#C454FF;--aon:#270F33;--al:#D686FF;--a0:#C24DFF;--b:#C8FF3C;--b0:#C8FF3C;--bd:#82AD10;--s:#251E34;--sd:#120E1C;--ln:#3D364A;--lo:#726C7D;--t:#FBF7FF;--m:#ADA3C0}
+.t-oceano{--bg:#021417;--a:#FF7559;--ad:#B8432C;--ai:#FF7559;--aon:#421E17;--al:#FFA18E;--a0:#FF7559;--b:#2FE3CF;--b0:#2FE3CF;--bd:#13968A;--s:#15292D;--sd:#081619;--ln:#2D4144;--lo:#637678;--t:#EEFFFC;--m:#9DB9B6}
+.t-grafito{--bg:#0B0B0E;--a:#F2F2F5;--ad:#9A9AA5;--ai:#F2F2F5;--aon:#3F3F40;--al:#F6F6F8;--a0:#F2F2F5;--b:#9CA3B4;--b0:#9CA3B4;--bd:#5E6575;--s:#242429;--sd:#121215;--ln:#3C3C40;--lo:#717175;--t:#FAFAFB;--m:#A5A5AE}
+.ca-arcade{--a:#FF2E63;--ad:#A3103A;--ai:#FF6B8F;--aon:#330818;--al:#FF7A9C}
+.ca-atardecer{--a:#FF7A2F;--ad:#B84A0E;--ai:#FF7A2F;--aon:#42200C;--al:#FFA572}
+.ca-selva{--a:#FFB21E;--ad:#A86C00;--ai:#FFB21E;--aon:#422E08;--al:#FFCB66}
+.ca-glaciar{--a:#4F8DFF;--ad:#1F55C2;--ai:#4F8DFF;--aon:#13223D;--al:#87B1FF}
+.ca-volcan{--a:#FF4122;--ad:#A8200A;--ai:#FF4526;--aon:#380E07;--al:#FF7E69}
+.ca-neon{--a:#C24DFF;--ad:#7A1FB8;--ai:#C454FF;--aon:#270F33;--al:#D686FF}
+.ca-oceano{--a:#FF7559;--ad:#B8432C;--ai:#FF7559;--aon:#421E17;--al:#FFA18E}
+.ca-grafito{--a:#F2F2F5;--ad:#9A9AA5;--ai:#F2F2F5;--aon:#3F3F40;--al:#F6F6F8}
+.cb-arcade{--b:#08D9D6;--bd:#068F8D}
+.cb-atardecer{--b:#C69CFF;--bd:#7E52C9}
+.cb-selva{--b:#3DF2A0;--bd:#12A065}
+.cb-glaciar{--b:#A6F0FF;--bd:#4FB2CC}
+.cb-volcan{--b:#FFD23F;--bd:#B38A00}
+.cb-neon{--b:#C8FF3C;--bd:#82AD10}
+.cb-oceano{--b:#2FE3CF;--bd:#13968A}
+.cb-grafito{--b:#9CA3B4;--bd:#5E6575}
+body{margin:0;background:#050816}
+.root,.root *{transition:background-color .35s ease,color .35s ease,border-color .35s ease,fill .35s ease,stroke .35s ease,box-shadow .25s ease,transform .16s cubic-bezier(.2,.8,.2,1),opacity .3s ease}
+a{color:var(--b);text-decoration:none}
+button{font-family:inherit}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer}
+button:active,a:active{transform:scale(.96)}
+:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.scroll{scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.sub{font-size:14px;font-weight:600;line-height:1.45;color:var(--m)}
+.h2{font-family:'Chakra Petch',sans-serif;font-size:20px;font-weight:700;color:var(--t)}
+.sech{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.sech span{font-size:13px;font-weight:700;color:var(--m)}
+.tag{font-family:Silkscreen,monospace;font-size:10px;line-height:1;letter-spacing:.5px;padding:5px 7px;border-radius:6px;background:var(--s);color:var(--b)}
+.segs{display:flex;gap:4px;padding:4px;border-radius:15px;background:var(--s)}
+.card .segs{background:var(--bg)}
+.sg{flex:1;min-width:0;height:44px;padding:0 4px;border:0;border-radius:11px;background:transparent;color:var(--m);font-size:14px;font-weight:800;white-space:nowrap}
+.sg[aria-pressed="true"]{background:var(--b);color:var(--bg)}
+.pv{position:relative;height:350px;border-radius:30px;background:var(--bg);box-shadow:inset 0 0 0 2px var(--s);overflow:hidden}
+.pv-top{position:absolute;left:22px;right:22px;top:12px;height:22px;display:flex;align-items:center;justify-content:space-between}
+.led{width:7px;height:7px;border-radius:4px;background:var(--b);box-shadow:0 0 8px var(--b)}
+.brand{font-family:Silkscreen,monospace;font-size:12px;font-weight:700;letter-spacing:2px;color:var(--t);text-shadow:-1px 0 var(--b),1px 0 var(--a)}
+.ctag{font-family:Silkscreen,monospace;font-size:11px;color:var(--m)}
+.bezel{position:absolute;left:14px;right:14px;top:40px;height:154px;border-radius:18px;background:var(--s);display:flex;align-items:center;justify-content:center}
+.lcd{position:relative;width:210px;height:140px;border-radius:6px;overflow:hidden;background:#000000}
+.con-nes .lcd,.con-snes .lcd{width:176px;height:132px}
+.lcd svg{display:block;width:100%;height:100%}
+.scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(5,8,22,.22) 0 1px,transparent 1px 3px);box-shadow:inset 0 0 24px rgba(5,8,22,.5)}
+.root .ctl{position:absolute;left:0;right:0;top:204px;bottom:0;transform-origin:50% 45%;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s ease}
+.op-50 .ctl{opacity:.5}.op-75 .ctl{opacity:.75}
+.sz-s .ctl{transform:scale(.86)}.sz-l .ctl{transform:scale(1.08)}
+.sh{position:absolute;top:0;width:88px;height:26px;background:var(--s);box-shadow:0 3px 0 var(--sd);display:flex;align-items:center;justify-content:center;font-family:'Chakra Petch',sans-serif;font-size:13px;font-weight:700;color:var(--t)}
+.sh-l{left:14px;border-radius:14px 8px 8px 14px}
+.sh-r{right:14px;border-radius:8px 14px 14px 8px}
+.dpad{position:absolute;left:34px;top:40px}
+.f-s{fill:var(--s);stroke:var(--s);stroke-width:8;stroke-linejoin:round}
+.f-sd{fill:var(--sd);stroke:var(--sd);stroke-width:8;stroke-linejoin:round}
+.f-m{fill:var(--m)}
+.fb{position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Chakra Petch',sans-serif;font-weight:700;color:var(--bg)}
+.fb-a{background:var(--a);box-shadow:0 5px 0 var(--ad)}
+.fb-b{background:var(--b);box-shadow:0 5px 0 var(--bd)}
+.fb-x{background:var(--s);box-shadow:0 4px 0 var(--sd),inset 0 0 0 3px var(--a);color:var(--a)}
+.fb-y{background:var(--s);box-shadow:0 4px 0 var(--sd),inset 0 0 0 3px var(--b);color:var(--b)}
+.lt-off .fl{opacity:0}
+.ss{position:absolute;top:128px;width:30px;height:10px;border-radius:5px;background:var(--s);box-shadow:0 2px 0 var(--sd)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.skin{position:relative;box-sizing:border-box;width:100%;margin:0;padding:10px 10px 12px;border-radius:18px;border:2px solid transparent;background:var(--s);color:var(--t);text-align:left;display:flex;flex-direction:column;gap:3px}
+.skin:active{transform:scale(.97)}
+.skin[aria-pressed="true"]{border-color:var(--b)}
+.strip{display:flex;gap:3px;height:46px;margin-bottom:7px}
+.strip i,.pdots i{display:block}
+.strip i{flex:1;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.strip i:first-child{border-radius:10px 5px 5px 10px}
+.strip i:last-child{border-radius:5px 10px 10px 5px}
+.p1{background:var(--bg)}.p2{background:var(--a)}.p3{background:var(--b)}.p4{background:var(--s)}.p5{background:var(--t)}
+.nm{font-family:'Chakra Petch',sans-serif;font-size:16px;font-weight:700;line-height:1.2}
+.vb{font-size:12.5px;font-weight:600;color:var(--m)}
+.ok{position:absolute;top:3px;right:3px;width:26px;height:26px;border-radius:13px;background:var(--b);color:var(--bg);display:none;align-items:center;justify-content:center;box-shadow:0 0 0 3px var(--s)}
+.skin[aria-pressed="true"] .ok{display:flex}
+.inuse{position:absolute;left:16px;top:16px;font-family:Silkscreen,monospace;font-size:10px;line-height:1;padding:5px 6px;border-radius:6px;background:var(--t);color:var(--bg)}
+.card{border-radius:22px;background:var(--s);display:flex;flex-direction:column;overflow:hidden}
+.cz{padding:16px;border-bottom:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;gap:12px}
+.cz-end{border-bottom:0}
+.czh{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.czt{font-size:15px;font-weight:700;color:var(--t)}
+.czv{font-size:13px;font-weight:700;color:var(--b);white-space:nowrap}
+.czr{flex-direction:row;align-items:center}
+.pal{display:flex;gap:6px}
+.pci{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.pc{display:block;height:52px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.pl{font-size:11px;font-weight:700;color:var(--t);white-space:nowrap}
+.ph{font-family:Silkscreen,monospace;font-size:10px;color:var(--m)}
+.sws{display:flex;gap:10px}
+.sw{position:relative;width:44px;height:44px;flex-shrink:0;margin:0;border-radius:22px;border:0;padding:0;background:var(--a);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.swb{background:var(--b)}
+.sw-oa{background:var(--a0)}
+.sw-ob{background:var(--b0)}
+.sw-o::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:5px;background:var(--bg);opacity:.8}
+.sw[aria-checked="true"]{box-shadow:0 0 0 3px var(--s),0 0 0 5px var(--t)}
+.switch{position:relative;flex-shrink:0;width:52px;height:32px;box-sizing:border-box;border-radius:16px;border:2px solid var(--m);padding:0;background:var(--bg)}
+.switch::before{content:"";position:absolute;inset:-8px}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:11px;background:var(--t);transition:transform .22s cubic-bezier(.2,.8,.2,1),background-color .2s ease}
+.switch[aria-checked="true"]{background:var(--b);border-color:var(--b)}
+.switch[aria-checked="true"]::after{transform:translateX(20px);background:var(--bg)}
+.undo{height:46px;border-radius:14px;border:1.5px solid rgba(255,255,255,.18);background:transparent;color:var(--t);font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px}
+.bar{position:absolute;left:12px;right:12px;bottom:106px;z-index:5;height:68px;box-sizing:border-box;padding:0 10px 0 14px;border-radius:22px;background:var(--s);border:1px solid rgba(255,255,255,.1);box-shadow:0 14px 34px rgba(0,0,0,.5);display:flex;align-items:center;gap:12px;animation:barup .45s cubic-bezier(.2,.9,.3,1.15) backwards}
+@keyframes barup{from{opacity:0;transform:translateY(28px)}}
+.pdots{display:flex;flex-shrink:0}
+.pdots i{width:16px;height:16px;border-radius:8px;margin-left:-5px;box-shadow:0 0 0 2px var(--s),inset 0 0 0 1px rgba(255,255,255,.2)}
+.pdots i:first-child{margin-left:0}
+.bartx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.bartx b{font-size:15px;font-weight:800;color:var(--t);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bartx span{font-size:12px;font-weight:600;color:var(--m)}
+.use{height:48px;padding:0 22px;border-radius:15px;border:0;background:var(--a);color:var(--bg);font-size:16px;font-weight:800;box-shadow:0 5px 0 var(--ad)}
+.root .use:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ad)}
+.toast{position:absolute;left:50%;bottom:116px;z-index:6;height:40px;padding:0 16px;border-radius:20px;background:var(--s);border:1px solid var(--b);display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:14px;font-weight:700;color:var(--t);opacity:0;pointer-events:none;transform:translateX(-50%)}
+.ka{animation:tA 2.8s ease both}.kb{animation:tB 2.8s ease both}
+@keyframes tA{0%{opacity:0;transform:translate(-50%,12px)}12%,82%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,0)}}
+@keyframes tB{0%{opacity:0;transform:translate(-50%,12px)}12%,82%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,0)}}
+.tab{width:62px;height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--m);font-size:11px;font-weight:700}
+.tab::before{content:"";width:18px;height:3px;border-radius:2px;background:transparent;margin-bottom:1px}
+.tab[aria-current="page"]{color:var(--b)}
+.tab[aria-current="page"]::before{background:var(--b)}
+.imp{width:58px;height:50px;margin-top:-10px;border-radius:16px;border:0;background:var(--a);color:var(--bg);display:flex;align-items:center;justify-content:center}
+.arcade{box-shadow:0 5px 0 var(--ad)}
+.root .arcade:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ad)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.rise{animation:rise .55s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.15}}
+.tw{animation:twinkle 2.4s steps(2,jump-none) infinite}
+@keyframes blink{0%,91%,100%{opacity:0}93%,97%{opacity:1}}
+.lid{animation:blink 4.2s steps(1,end) infinite}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</helmet>
+<div class="{{ rootCls }}" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: var(--bg); font-family: Manrope, system-ui, sans-serif; color: var(--t)">
+  <div class="scroll" style="position: absolute; inset: 0; overflow-y: auto; box-sizing: border-box; padding: 58px 20px 190px; display: flex; flex-direction: column; gap: 24px">
+    <header class="rise" style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><h1 style="font-family: 'Chakra Petch', sans-serif; font-size: 32px; font-weight: 700; line-height: 1">Skins</h1><span class="tag">{{ count }}</span></div><p class="sub">Cada skin es una paleta de 5 colores: fondo, botón A, botón B, tarjetas y texto. Pinta el control y toda la app.</p></header>
+    <section class="rise" aria-labelledby="pv-title" style="display: flex; flex-direction: column; gap: 12px; animation-delay: 60ms"><h2 id="pv-title" class="sr">Vista previa del control</h2><div class="segs" role="group" aria-label="Ver el control de"><sc-for list="{{ cons }}" as="o" hint-placeholder-count="3"><button class="sg" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}">{{ o.label }}</button></sc-for></div><div class="{{ pvCls }}" role="img" aria-label="{{ pvAria }}"><div class="pv-top" aria-hidden="true"><span style="display: flex; align-items: center; gap: 8px"><span class="led"></span><span class="brand">KAIRO</span></span><span class="ctag">{{ conName }}</span></div><div class="bezel" aria-hidden="true"><div class="lcd"><svg viewBox="0 0 240 160" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges"><rect width="240" height="50" fill="#0B1233"></rect><rect y="50" width="240" height="30" fill="#141C4A"></rect><rect y="80" width="240" height="20" fill="#24205C"></rect><rect y="100" width="240" height="12" fill="#4A2068"></rect><rect y="112" width="240" height="16" fill="#8A2366"></rect><path fill="#F8F3FF" d="M20 14h1v1h-1zM48 30h1v1h-1zM132 24h1v1h-1zM226 40h1v1h-1zM66 52h1v1h-1zM110 40h1v1h-1z"></path><rect class="tw" x="90" y="10" width="2" height="2" fill="#F8F3FF"></rect><rect class="tw" x="170" y="14" width="2" height="2" fill="#F8F3FF" style="animation-delay: -1.2s"></rect><circle cx="200" cy="30" r="10" fill="#F8F3FF"></circle><circle cx="205" cy="26" r="9" fill="#0B1233"></circle><path fill="#2B2458" d="M0 128V104H8V100H16V96H24V92H32V88H40V92H48V96H56V100H64V96H72V92H80V88H88V84H96V88H104V92H112V96H120V100H128V104H136V100H144V96H152V92H160V96H168V100H176V104H184V108H192V104H200V100H208V96H216V100H224V104H232V108H240V128Z"></path><path fill="#1A1E33" d="M0 128V116H8V112H16V112H24V108H32V104H40V108H48V112H56V116H64V112H72V108H80V108H88V112H96V116H104V120H112V116H120V112H128V108H136V104H144V108H152V112H160V116H168V120H176V116H184V112H192V112H200V116H208V120H216V116H224V112H232V116H240V128Z"></path><rect x="120" y="96" width="48" height="8" fill="#FF2E63"></rect><path fill="#A3103A" d="M120 100h48v1h-48zM128 96h1v4h-1zM136 96h1v4h-1zM144 96h1v4h-1zM152 96h1v4h-1zM160 96h1v4h-1zM124 101h1v3h-1zM132 101h1v3h-1zM140 101h1v3h-1zM148 101h1v3h-1zM156 101h1v3h-1zM164 101h1v3h-1z"></path><path fill="#F8F3FF" transform="translate(138 82)" d="M1 0h2v1h-2zM0 1h4v1h-4zM0 2h4v1h-4zM0 3h4v1h-4zM0 4h4v1h-4zM1 5h2v1h-2z"></path><path fill="#F8F3FF" transform="translate(150 82)" d="M1 0h2v1h-2zM0 1h4v1h-4zM0 2h4v1h-4zM0 3h4v1h-4zM0 4h4v1h-4zM1 5h2v1h-2z"></path><rect y="128" width="240" height="32" fill="#141A2E"></rect><rect y="128" width="240" height="3" fill="#08D9D6"></rect><rect y="131" width="240" height="2" fill="#067F86"></rect><g transform="translate(96 110)"><path fill="#050816" d="M2 0h10v1h-10zM2 1h1v1h-1zM12 1h1v1h-1zM2 2h1v1h-1zM13 2h1v1h-1zM2 3h1v1h-1zM13 3h1v1h-1zM2 4h1v1h-1zM13 4h1v1h-1zM2 5h1v1h-1zM4 5h8v1h-8zM13 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM1 8h2v1h-2zM4 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM13 8h2v1h-2zM2 9h1v1h-1zM4 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM7 10h2v1h-2zM11 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM11 11h1v1h-1zM13 11h1v1h-1zM2 12h1v1h-1zM4 12h8v1h-8zM13 12h1v1h-1zM2 13h1v1h-1zM13 13h1v1h-1zM2 14h1v1h-1zM13 14h1v1h-1zM2 15h12v1h-12zM4 16h2v1h-2zM10 16h2v1h-2zM3 17h3v1h-3zM10 17h3v1h-3z"></path><path fill="#ECE6F7" d="M4 1h8v1h-8zM4 2h9v1h-9zM3 3h1v1h-1zM12 3h1v1h-1zM3 4h10v1h-10zM3 5h1v1h-1zM12 5h1v1h-1zM3 6h1v1h-1zM12 6h1v1h-1zM3 7h1v1h-1zM12 7h1v1h-1zM3 8h1v1h-1zM12 8h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM3 10h1v1h-1zM12 10h1v1h-1zM3 11h1v1h-1zM12 11h1v1h-1zM3 12h1v1h-1zM12 12h1v1h-1zM3 13h10v1h-10zM3 14h1v1h-1zM12 14h1v1h-1z"></path><path fill="#FFFFFF" d="M3 1h1v1h-1zM3 2h1v1h-1z"></path><path fill="#B8B0CF" d="M4 3h8v1h-8zM4 14h8v1h-8z"></path><path fill="#08D9D6" d="M5 6h6v1h-6zM5 7h1v1h-1zM7 7h2v1h-2zM10 7h1v1h-1zM5 8h1v1h-1zM7 8h2v1h-2zM10 8h1v1h-1zM5 9h6v1h-6zM6 10h1v1h-1zM9 10h1v1h-1zM5 11h6v1h-6z"></path><path fill="#FF2E63" d="M5 10h1v1h-1zM10 10h1v1h-1z"></path><path class="lid" fill="#08D9D6" d="M6 7h1v1h-1zM9 7h1v1h-1z"></path></g><g fill="#FF2E63"><path transform="translate(8 7)" d="M1 1h2v1h-2zM5 1h2v1h-2zM0 2h8v1h-8zM0 3h8v1h-8zM0 4h8v1h-8zM1 5h6v1h-6zM2 6h4v1h-4zM3 7h2v1h-2z"></path><path transform="translate(18 7)" d="M1 1h2v1h-2zM5 1h2v1h-2zM0 2h8v1h-8zM0 3h8v1h-8zM0 4h8v1h-8zM1 5h6v1h-6zM2 6h4v1h-4zM3 7h2v1h-2z"></path><path transform="translate(28 7)" d="M1 1h2v1h-2zM5 1h2v1h-2zM0 2h8v1h-8zM0 3h8v1h-8zM0 4h8v1h-8zM1 5h6v1h-6zM2 6h4v1h-4zM3 7h2v1h-2z"></path></g></svg><span class="scan"></span></div></div><div class="ctl"><sc-if value="{{ hasShoulders }}" hint-placeholder-val="{{ true }}"><span class="sh sh-l"><span class="fl">L</span></span><span class="sh sh-r"><span class="fl">R</span></span></sc-if><svg class="dpad" width="84" height="88" viewBox="0 0 84 88" aria-hidden="true"><path class="f-sd" transform="translate(0 4)" d="M32 4h20v28h28v20H52v28H32V52H4V32h28z"></path><path class="f-s" d="M32 4h20v28h28v20H52v28H32V52H4V32h28z"></path><path class="f-m" d="M42 10l6 8H36zM42 74l-6-8h12zM10 42l8-6v12zM74 42l-8 6V36z"></path></svg><sc-if value="{{ isGba }}" hint-placeholder-val="{{ true }}"><span class="fb fb-b" style="left: 221px; top: 71px; width: 50px; height: 50px; font-size: 22px"><span class="fl">B</span></span><span class="fb fb-a" style="left: 275px; top: 41px; width: 50px; height: 50px; font-size: 22px"><span class="fl">A</span></span></sc-if><sc-if value="{{ isNes }}" hint-placeholder-val="{{ false }}"><span class="fb fb-b" style="left: 213px; top: 59px; width: 50px; height: 50px; font-size: 22px"><span class="fl">B</span></span><span class="fb fb-a" style="left: 273px; top: 59px; width: 50px; height: 50px; font-size: 22px"><span class="fl">A</span></span></sc-if><sc-if value="{{ isSnes }}" hint-placeholder-val="{{ false }}"><span class="fb fb-x" style="left: 238px; top: 30px; width: 36px; height: 36px; font-size: 17px"><span class="fl">X</span></span><span class="fb fb-y" style="left: 200px; top: 68px; width: 36px; height: 36px; font-size: 17px"><span class="fl">Y</span></span><span class="fb fb-a" style="left: 276px; top: 68px; width: 36px; height: 36px; font-size: 17px"><span class="fl">A</span></span><span class="fb fb-b" style="left: 238px; top: 106px; width: 36px; height: 36px; font-size: 17px"><span class="fl">B</span></span></sc-if><span class="ss" style="left: 140px"></span><span class="ss" style="left: 180px"></span></div></div></section>
+    <section class="rise" aria-labelledby="pick-title" style="display: flex; flex-direction: column; gap: 12px; animation-delay: 120ms"><div class="sech"><h2 id="pick-title" class="h2">Elige una skin</h2><span>Toca una para probarla</span></div><div class="grid"><sc-for list="{{ skins }}" as="k" hint-placeholder-count="8"><button class="{{ k.cls }}" aria-pressed="{{ k.pressed }}" aria-label="{{ k.aria }}" onClick="{{ k.pick }}"><span class="strip" aria-hidden="true"><i class="p1"></i><i class="p2"></i><i class="p3"></i><i class="p4"></i><i class="p5"></i></span><span class="nm">{{ k.name }}</span><span class="vb">{{ k.vibe }}</span><sc-if value="{{ k.inUse }}" hint-placeholder-val="{{ false }}"><span class="inuse" aria-hidden="true">EN USO</span></sc-if><span class="ok" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span></button></sc-for></div></section>
+    <section class="rise" aria-labelledby="cz-title" style="display: flex; flex-direction: column; gap: 12px; animation-delay: 180ms"><div class="sech"><h2 id="cz-title" class="h2">Personalízala</h2><span>{{ paletteName }}</span></div><div class="card"><div class="cz"><div class="czh"><h3 class="czt">Tu paleta</h3><span class="czv">5 colores</span></div><div class="pal"><sc-for list="{{ palette }}" as="p" hint-placeholder-count="5"><div class="pci"><span class="{{ p.cls }}" aria-hidden="true"></span><span class="pl">{{ p.label }}</span><span class="ph">{{ p.hex }}</span></div></sc-for></div></div><div class="cz"><div class="czh"><h3 class="czt" id="l-a">Botón A</h3><span class="czv">{{ aName }}</span></div><div class="sws" role="radiogroup" aria-labelledby="l-a"><button role="radio" class="sw sw-oa sw-o" aria-checked="{{ aOrig }}" aria-label="{{ aOrigLabel }}" onClick="{{ pickAOrig }}"></button><sc-for list="{{ swA }}" as="w" hint-placeholder-count="5"><button role="radio" class="{{ w.cls }}" aria-checked="{{ w.checked }}" aria-label="{{ w.label }}" onClick="{{ w.pick }}"></button></sc-for></div></div><div class="cz"><div class="czh"><h3 class="czt" id="l-b">Botón B</h3><span class="czv">{{ bName }}</span></div><div class="sws" role="radiogroup" aria-labelledby="l-b"><button role="radio" class="sw swb sw-ob sw-o" aria-checked="{{ bOrig }}" aria-label="{{ bOrigLabel }}" onClick="{{ pickBOrig }}"></button><sc-for list="{{ swB }}" as="w" hint-placeholder-count="5"><button role="radio" class="{{ w.cls }}" aria-checked="{{ w.checked }}" aria-label="{{ w.label }}" onClick="{{ w.pick }}"></button></sc-for></div></div><div class="cz"><div class="czh"><h3 class="czt" id="l-op">Transparencia de los botones</h3></div><div class="segs" role="group" aria-label="Transparencia de los botones"><sc-for list="{{ ops }}" as="o" hint-placeholder-count="3"><button class="sg" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}">{{ o.label }}</button></sc-for></div></div><div class="cz"><div class="czh"><h3 class="czt">Tamaño de los botones</h3></div><div class="segs" role="group" aria-label="Tamaño de los botones"><sc-for list="{{ szs }}" as="o" hint-placeholder-count="3"><button class="sg" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}">{{ o.label }}</button></sc-for></div></div><div class="cz czr cz-end"><span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span class="czt" id="l-lt">Letras en los botones</span><span class="sub" id="h-lt" style="font-size: 13px">Muestra A, B, L y R encima de cada botón.</span></span><button role="switch" class="switch" aria-labelledby="l-lt" aria-describedby="h-lt" aria-checked="{{ lettersOn }}" onClick="{{ toggleLetters }}"></button></div><sc-if value="{{ edited }}" hint-placeholder-val="{{ false }}"><div class="cz cz-end" style="border-top: 1px solid rgba(255,255,255,.07)"><button class="undo" onClick="{{ resetCustom }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg><span>{{ undoLabel }}</span></button></div></sc-if></div></section>
+  </div>
+  <sc-if value="{{ dirty }}" hint-placeholder-val="{{ false }}"><div class="bar" role="region" aria-label="Usar la skin"><span class="pdots" aria-hidden="true"><i class="p1"></i><i class="p2"></i><i class="p3"></i><i class="p4"></i><i class="p5"></i></span><span class="bartx"><b>{{ barTitle }}</b><span>Vista previa: todavía no la usas</span></span><button class="use" onClick="{{ apply }}">Usar</button></div></sc-if>
+  <div class="{{ toastCls }}" role="status"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--b)"><path d="M5 12l5 5 9-10"></path></svg><span>{{ toastText }}</span></div>
+  <nav aria-label="Navegación principal" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; height: 96px; box-sizing: border-box; padding: 6px 14px 32px; background: var(--bg); border-top: 1px solid rgba(248,243,255,0.08); display: flex; align-items: center; justify-content: space-between">
+    <a href="Main.dc.html" class="tab">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg>
+      Inicio
+    </a>
+    <a href="Coleccion.dc.html" class="tab">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"></path><path d="M8 3v4h7"></path><rect x="8" y="11" width="8" height="6" rx="1"></rect></svg>
+      Colección
+    </a>
+    <button class="arcade imp" aria-label="Importar un juego">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+    </button>
+    <a href="Skins.dc.html" class="tab" aria-current="page">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"></rect><path d="M7 10.5v4M5 12.5h4"></path><circle cx="16" cy="11.5" r="1"></circle><circle cx="18" cy="14" r="1"></circle></svg>
+      Skins
+    </a>
+    <a href="Ajustes.dc.html" class="tab">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg>
+      Ajustes
+    </a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+var KAIRO_SKIN_KEY = 'kairo.skin.v1';
+var KAIRO_SKIN_NAMES = {"arcade": "Kairo Arcade", "atardecer": "Atardecer", "selva": "Selva", "glaciar": "Glaciar", "volcan": "Volcán", "neon": "Neón", "oceano": "Océano", "grafito": "Grafito"};
+function kairoSkinDefault() {
+  return { skin: 'arcade', ca: '', cb: '', op: '100', sz: 'm', letters: true };
+}
+function kairoSkinRead() {
+  var d = kairoSkinDefault();
+  try {
+    var raw = window.localStorage.getItem(KAIRO_SKIN_KEY);
+    if (raw) {
+      var v = JSON.parse(raw);
+      if (v && KAIRO_SKIN_NAMES[v.skin]) {
+        d.skin = v.skin;
+        d.ca = KAIRO_SKIN_NAMES[v.ca] ? v.ca : '';
+        d.cb = KAIRO_SKIN_NAMES[v.cb] ? v.cb : '';
+        d.op = (v.op === '50' || v.op === '75') ? v.op : '100';
+        d.sz = (v.sz === 's' || v.sz === 'l') ? v.sz : 'm';
+        d.letters = v.letters !== false;
+      }
+    }
+  } catch (e) {}
+  return d;
+}
+function kairoSkinWrite(v) {
+  try { window.localStorage.setItem(KAIRO_SKIN_KEY, JSON.stringify(v)); } catch (e) {}
+  try { window.dispatchEvent(new CustomEvent('kairo-skin')); } catch (e) {}
+}
+function kairoSkinWatch(cb) {
+  var onStorage = function (e) { if (!e || e.key === null || e.key === KAIRO_SKIN_KEY) { cb(kairoSkinRead()); } };
+  var onLocal = function () { cb(kairoSkinRead()); };
+  try { window.addEventListener('storage', onStorage); window.addEventListener('kairo-skin', onLocal); } catch (e) {}
+  return function () {
+    try { window.removeEventListener('storage', onStorage); window.removeEventListener('kairo-skin', onLocal); } catch (e) {}
+  };
+}
+function kairoSkinCls(k) {
+  return 't-' + k.skin + (k.ca ? ' ca-' + k.ca : '') + (k.cb ? ' cb-' + k.cb : '');
+}
+function kairoSkinName(k) {
+  return KAIRO_SKIN_NAMES[k.skin] + (k.ca || k.cb ? ' · editada' : '');
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var k = kairoSkinRead();
+    this.state = {
+      skin: k.skin, ca: k.ca, cb: k.cb, op: k.op, sz: k.sz, letters: k.letters, con: 'gba',
+      applied: k,
+      toastN: 0
+    };
+  }
+  componentDidMount() {
+    var self = this;
+    this.kairoUnwatch = kairoSkinWatch(function (k) {
+      var t = self.state;
+      var ap = t.applied;
+      var same = function (a, b) { return a.skin === b.skin && a.ca === b.ca && a.cb === b.cb && a.op === b.op && a.sz === b.sz && a.letters === b.letters; };
+      if (same(k, ap)) { return; }
+      var o = { applied: k };
+      if (same(t, ap)) { o.skin = k.skin; o.ca = k.ca; o.cb = k.cb; o.op = k.op; o.sz = k.sz; o.letters = k.letters; }
+      self.setState(o);
+    });
+  }
+  componentWillUnmount() {
+    if (this.kairoUnwatch) { this.kairoUnwatch(); }
+  }
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var ap = s.applied;
+    var SK = [{"id": "arcade", "name": "Kairo Arcade", "vibe": "Rosa y cian", "an": "Rosa", "bn": "Cian", "hex": ["#050816", "#FF2E63", "#08D9D6", "#252A34", "#F8F3FF"]}, {"id": "atardecer", "name": "Atardecer", "vibe": "Naranja y lila", "an": "Naranja", "bn": "Lila", "hex": ["#120A1A", "#FF7A2F", "#C69CFF", "#2C2333", "#FFF4EA"]}, {"id": "selva", "name": "Selva", "vibe": "Mango y menta", "an": "Mango", "bn": "Menta", "hex": ["#04140D", "#FFB21E", "#3DF2A0", "#1C2C25", "#F0FFF6"]}, {"id": "glaciar", "name": "Glaciar", "vibe": "Azul y hielo", "an": "Azul", "bn": "Hielo", "hex": ["#040E1C", "#4F8DFF", "#A6F0FF", "#1A2638", "#F2F8FF"]}, {"id": "volcan", "name": "Volcán", "vibe": "Lava y oro", "an": "Lava", "bn": "Oro", "hex": ["#150707", "#FF4122", "#FFD23F", "#301E1D", "#FFF3EE"]}, {"id": "neon", "name": "Neón", "vibe": "Violeta y lima", "an": "Violeta", "bn": "Lima", "hex": ["#0B0616", "#C24DFF", "#C8FF3C", "#251E34", "#FBF7FF"]}, {"id": "oceano", "name": "Océano", "vibe": "Coral y agua", "an": "Coral", "bn": "Agua", "hex": ["#021417", "#FF7559", "#2FE3CF", "#15292D", "#EEFFFC"]}, {"id": "grafito", "name": "Grafito", "vibe": "Blanco y gris", "an": "Blanco", "bn": "Gris", "hex": ["#0B0B0E", "#F2F2F5", "#9CA3B4", "#242429", "#FAFAFB"]}];
+    function find(id) {
+      for (var i = 0; i < SK.length; i++) { if (SK[i].id === id) { return SK[i]; } }
+      return SK[0];
+    }
+    function opts(k, list) {
+      return list.map(function (d) {
+        return {
+          label: d[1],
+          pressed: s[k] === d[0] ? 'true' : 'false',
+          pick: function () { var o = {}; o[k] = d[0]; self.setState(o); }
+        };
+      });
+    }
+    var cur = find(s.skin);
+    var aK = s.ca ? find(s.ca) : null;
+    var bK = s.cb ? find(s.cb) : null;
+    var edited = !!(s.ca || s.cb);
+    var dirty = s.skin !== ap.skin || s.ca !== ap.ca || s.cb !== ap.cb || s.op !== ap.op || s.sz !== ap.sz || s.letters !== ap.letters;
+    var skins = SK.map(function (k) {
+      var inUse = k.id === ap.skin;
+      return {
+        cls: 'skin t-' + k.id,
+        name: k.name,
+        vibe: k.vibe,
+        pressed: k.id === s.skin ? 'true' : 'false',
+        inUse: inUse,
+        aria: k.name + ', ' + k.vibe.toLowerCase() + (inUse ? '. En uso' : ''),
+        pick: function () { self.setState({ skin: k.id, ca: '', cb: '' }); }
+      };
+    });
+    var orderA = ['arcade', 'selva', 'glaciar', 'neon', 'atardecer', 'oceano', 'volcan', 'grafito'];
+    var orderB = ['arcade', 'neon', 'atardecer', 'volcan', 'selva', 'glaciar', 'oceano', 'grafito'];
+    var swA = orderA.filter(function (id) { return id !== s.skin; }).slice(0, 5).map(function (id) {
+      var k = find(id);
+      return { cls: 'sw ca-' + id, checked: s.ca === id ? 'true' : 'false', label: k.an + ', de ' + k.name, pick: function () { self.setState({ ca: id }); } };
+    });
+    var swB = orderB.filter(function (id) { return id !== s.skin; }).slice(0, 5).map(function (id) {
+      var k = find(id);
+      return { cls: 'sw swb cb-' + id, checked: s.cb === id ? 'true' : 'false', label: k.bn + ', de ' + k.name, pick: function () { self.setState({ cb: id }); } };
+    });
+    var hex = [cur.hex[0], aK ? aK.hex[1] : cur.hex[1], bK ? bK.hex[2] : cur.hex[2], cur.hex[3], cur.hex[4]];
+    var palette = [['Fondo', 'p1'], ['Botón A', 'p2'], ['Botón B', 'p3'], ['Tarjetas', 'p4'], ['Texto', 'p5']].map(function (d, i) {
+      return { label: d[0], cls: 'pc ' + d[1], hex: hex[i] };
+    });
+    var conName = s.con === 'gba' ? 'GBA' : (s.con === 'nes' ? 'NES' : 'SNES');
+    var nameNow = cur.name + (edited ? ' · editada' : '');
+    return {
+      rootCls: 'root t-' + s.skin + (s.ca ? ' ca-' + s.ca : '') + (s.cb ? ' cb-' + s.cb : ''),
+      count: SK.length + ' SKINS',
+      cons: opts('con', [['gba', 'GBA'], ['nes', 'NES'], ['snes', 'SNES']]),
+      conName: conName,
+      isGba: s.con === 'gba',
+      isNes: s.con === 'nes',
+      isSnes: s.con === 'snes',
+      hasShoulders: s.con !== 'nes',
+      pvCls: 'pv con-' + s.con + ' op-' + s.op + ' sz-' + s.sz + (s.letters ? '' : ' lt-off'),
+      pvAria: 'Vista previa del control de ' + conName + ' con la skin ' + nameNow,
+      skins: skins,
+      paletteName: nameNow,
+      palette: palette,
+      aName: aK ? aK.an : cur.an + ' · original',
+      bName: bK ? bK.bn : cur.bn + ' · original',
+      aOrig: s.ca ? 'false' : 'true',
+      bOrig: s.cb ? 'false' : 'true',
+      aOrigLabel: cur.an + ', el color original de ' + cur.name,
+      bOrigLabel: cur.bn + ', el color original de ' + cur.name,
+      pickAOrig: function () { self.setState({ ca: '' }); },
+      pickBOrig: function () { self.setState({ cb: '' }); },
+      swA: swA,
+      swB: swB,
+      ops: opts('op', [['50', 'Mucha'], ['75', 'Poca'], ['100', 'Ninguna']]),
+      szs: opts('sz', [['s', 'Chicos'], ['m', 'Normales'], ['l', 'Grandes']]),
+      lettersOn: s.letters ? 'true' : 'false',
+      toggleLetters: function () { self.setState({ letters: !self.state.letters }); },
+      edited: edited,
+      undoLabel: 'Volver a los colores de ' + cur.name,
+      resetCustom: function () { self.setState({ ca: '', cb: '' }); },
+      dirty: dirty,
+      barTitle: nameNow,
+      apply: function () {
+        var t = self.state;
+        var v = { skin: t.skin, ca: t.ca, cb: t.cb, op: t.op, sz: t.sz, letters: t.letters };
+        kairoSkinWrite(v);
+        self.setState({ applied: v, toastN: t.toastN + 1 });
+      },
+      toastCls: s.toastN ? (s.toastN % 2 ? 'toast ka' : 'toast kb') : 'toast',
+      toastText: s.toastN ? 'Listo, ahora usas ' + find(ap.skin).name : ''
+    };
+  }
+}
+</script>
+</body>
+</html>

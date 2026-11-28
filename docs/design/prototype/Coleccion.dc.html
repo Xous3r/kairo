@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Kairo · Colección</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;family=Silkscreen:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+.t-arcade{--bg:#050816;--a:#FF2E63;--ad:#A3103A;--ai:#FF6B8F;--aon:#330818;--al:#FF7A9C;--a0:#FF2E63;--b:#08D9D6;--b0:#08D9D6;--bd:#068F8D;--s:#252A34;--sd:#12161F;--ln:#3B4150;--lo:#6B7085;--t:#F8F3FF;--m:#A5A1BA}
+.t-atardecer{--bg:#120A1A;--a:#FF7A2F;--ad:#B84A0E;--ai:#FF7A2F;--aon:#42200C;--al:#FFA572;--a0:#FF7A2F;--b:#C69CFF;--b0:#C69CFF;--bd:#7E52C9;--s:#2C2333;--sd:#17111C;--ln:#433A47;--lo:#786E75;--t:#FFF4EA;--m:#B9AAB8}
+.t-selva{--bg:#04140D;--a:#FFB21E;--ad:#A86C00;--ai:#FFB21E;--aon:#422E08;--al:#FFCB66;--a0:#FFB21E;--b:#3DF2A0;--b0:#3DF2A0;--bd:#12A065;--s:#1C2C25;--sd:#0C1712;--ln:#33433C;--lo:#687870;--t:#F0FFF6;--m:#9DB8AB}
+.t-glaciar{--bg:#040E1C;--a:#4F8DFF;--ad:#1F55C2;--ai:#4F8DFF;--aon:#13223D;--al:#87B1FF;--a0:#4F8DFF;--b:#A6F0FF;--b0:#A6F0FF;--bd:#4FB2CC;--s:#1A2638;--sd:#0B1320;--ln:#323D4E;--lo:#687280;--t:#F2F8FF;--m:#9DB0C6}
+.t-volcan{--bg:#150707;--a:#FF4122;--ad:#A8200A;--ai:#FF4526;--aon:#380E07;--al:#FF7E69;--a0:#FF4122;--b:#FFD23F;--b0:#FFD23F;--bd:#B38A00;--s:#301E1D;--sd:#1A0F0E;--ln:#473534;--lo:#7B6B68;--t:#FFF3EE;--m:#C4A7A2}
+.t-neon{--bg:#0B0616;--a:#C24DFF;--ad:#7A1FB8;--ai:#C454FF;--aon:#270F33;--al:#D686FF;--a0:#C24DFF;--b:#C8FF3C;--b0:#C8FF3C;--bd:#82AD10;--s:#251E34;--sd:#120E1C;--ln:#3D364A;--lo:#726C7D;--t:#FBF7FF;--m:#ADA3C0}
+.t-oceano{--bg:#021417;--a:#FF7559;--ad:#B8432C;--ai:#FF7559;--aon:#421E17;--al:#FFA18E;--a0:#FF7559;--b:#2FE3CF;--b0:#2FE3CF;--bd:#13968A;--s:#15292D;--sd:#081619;--ln:#2D4144;--lo:#637678;--t:#EEFFFC;--m:#9DB9B6}
+.t-grafito{--bg:#0B0B0E;--a:#F2F2F5;--ad:#9A9AA5;--ai:#F2F2F5;--aon:#3F3F40;--al:#F6F6F8;--a0:#F2F2F5;--b:#9CA3B4;--b0:#9CA3B4;--bd:#5E6575;--s:#242429;--sd:#121215;--ln:#3C3C40;--lo:#717175;--t:#FAFAFB;--m:#A5A5AE}
+.ca-arcade{--a:#FF2E63;--ad:#A3103A;--ai:#FF6B8F;--aon:#330818;--al:#FF7A9C}
+.ca-atardecer{--a:#FF7A2F;--ad:#B84A0E;--ai:#FF7A2F;--aon:#42200C;--al:#FFA572}
+.ca-selva{--a:#FFB21E;--ad:#A86C00;--ai:#FFB21E;--aon:#422E08;--al:#FFCB66}
+.ca-glaciar{--a:#4F8DFF;--ad:#1F55C2;--ai:#4F8DFF;--aon:#13223D;--al:#87B1FF}
+.ca-volcan{--a:#FF4122;--ad:#A8200A;--ai:#FF4526;--aon:#380E07;--al:#FF7E69}
+.ca-neon{--a:#C24DFF;--ad:#7A1FB8;--ai:#C454FF;--aon:#270F33;--al:#D686FF}
+.ca-oceano{--a:#FF7559;--ad:#B8432C;--ai:#FF7559;--aon:#421E17;--al:#FFA18E}
+.ca-grafito{--a:#F2F2F5;--ad:#9A9AA5;--ai:#F2F2F5;--aon:#3F3F40;--al:#F6F6F8}
+.cb-arcade{--b:#08D9D6;--bd:#068F8D}
+.cb-atardecer{--b:#C69CFF;--bd:#7E52C9}
+.cb-selva{--b:#3DF2A0;--bd:#12A065}
+.cb-glaciar{--b:#A6F0FF;--bd:#4FB2CC}
+.cb-volcan{--b:#FFD23F;--bd:#B38A00}
+.cb-neon{--b:#C8FF3C;--bd:#82AD10}
+.cb-oceano{--b:#2FE3CF;--bd:#13968A}
+.cb-grafito{--b:#9CA3B4;--bd:#5E6575}
+body{margin:0;background:#050816}
+a{color:var(--b);text-decoration:none}a:hover{color:var(--t)}
+button,input{font-family:inherit}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer;transition:transform .16s cubic-bezier(.2,.8,.2,1),box-shadow .16s cubic-bezier(.2,.8,.2,1),background-color .2s ease,border-color .2s ease,color .2s ease}
+button:active,a:active{transform:scale(.96)}
+:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.scroll{scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.scroll>*{flex-shrink:0}
+.sub{font-size:14px;font-weight:600;line-height:1.45;color:var(--m)}
+.arcade{box-shadow:0 5px 0 var(--ad)}
+.arcade:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ad)}
+.hdr{display:flex;flex-direction:column;gap:6px}
+.hdr-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.h1{font-family:'Chakra Petch',sans-serif;font-size:32px;font-weight:700;line-height:1}
+.vpill{display:flex;gap:2px;padding:3px;border-radius:16px;background:var(--s)}
+.vb{width:44px;height:44px;border:0;border-radius:13px;background:transparent;color:var(--m);display:flex;align-items:center;justify-content:center}
+.vb:hover{color:var(--t)}
+.vb[aria-pressed="true"]{background:var(--b);color:var(--bg)}
+.srch{position:relative}
+.srch-in{display:block;width:100%;height:50px;box-sizing:border-box;margin:0;padding:0 48px 0 46px;border-radius:16px;border:1.5px solid transparent;background:var(--s);color:var(--t);font-size:16px;font-weight:600;-webkit-appearance:none;appearance:none}
+.srch-in::placeholder{color:var(--m);opacity:1}
+.srch-in:focus{border-color:var(--b)}
+.srch-in::-webkit-search-cancel-button,.srch-in::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
+.srch-ic{position:absolute;left:16px;top:15px;color:var(--m);pointer-events:none}
+.srch-x{position:absolute;right:3px;top:3px;width:44px;height:44px;padding:0;border:0;border-radius:14px;background:transparent;color:var(--m);display:flex;align-items:center;justify-content:center}
+.srch-x:hover{color:var(--t)}
+.shelves{display:flex;gap:10px;overflow-x:auto;margin:0 -20px;padding:2px 20px 6px;scroll-snap-type:x proximity;scrollbar-width:none}
+.shelves::-webkit-scrollbar{display:none}
+.shelf{flex:0 0 auto;min-width:104px;height:78px;box-sizing:border-box;margin:0;padding:12px 14px;border-radius:18px;border:0;background:var(--s);color:var(--t);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:left;scroll-snap-align:start}
+.shelf-top{display:flex;align-items:center;justify-content:space-between;align-self:stretch;gap:12px}
+.shelf-n{font-family:Silkscreen,monospace;font-size:12px;line-height:1;color:var(--m)}
+.shelf-nm{font-size:14px;font-weight:800;line-height:1.2;white-space:nowrap}
+.shi-t{fill:var(--t)}.shi-a{fill:var(--a)}.shi-b{fill:var(--b)}.shi-m{fill:var(--m)}
+.shelf[aria-pressed="true"]{background:var(--b);color:var(--bg)}
+.shelf[aria-pressed="true"] .shi{fill:var(--bg)}
+.shelf[aria-pressed="true"] .shelf-n{color:var(--bg)}
+.shelf-new{background:transparent;box-shadow:inset 0 0 0 1.5px var(--lo)}
+.shelf-new .shelf-top{color:var(--b)}
+.shelf-new[aria-expanded="true"]{box-shadow:inset 0 0 0 2px var(--b)}
+.newl{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:22px;background:var(--s);animation:rise .4s cubic-bezier(.2,.8,.2,1) backwards}
+.newl-l{font-size:15px;font-weight:700;color:var(--t)}
+.field{display:block;width:100%;height:50px;box-sizing:border-box;margin:0;padding:0 14px;border-radius:14px;border:1.5px solid var(--lo);background:var(--bg);color:var(--t);font-size:16px;font-weight:600}
+.field::placeholder{color:var(--m);opacity:1}
+.field:focus{border-color:var(--b)}
+.field[aria-invalid="true"]{border-color:var(--a)}
+.nl-h{font-size:13px;font-weight:600;line-height:1.4;color:var(--m)}
+.nl-err{font-size:13px;font-weight:700;line-height:1.4;color:var(--ai);display:flex;align-items:center;gap:6px}
+.nl-err::before{content:"!";flex-shrink:0;width:18px;height:18px;border-radius:9px;background:var(--a);color:var(--bg);font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.newl-acts{display:flex;gap:10px;margin-top:2px}
+.go{height:48px;padding:0 20px;border-radius:15px;border:0;background:var(--a);color:var(--bg);font-size:15px;font-weight:800;white-space:nowrap}
+.ghost{height:46px;padding:0 16px;border-radius:14px;border:1.5px solid rgba(255,255,255,.18);background:transparent;color:var(--t);font-size:14px;font-weight:800;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:8px}
+.ghost.warn{border-color:var(--a);color:var(--ai)}
+.newl-acts .go{flex:1}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:0 20px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--s);background:var(--bg);color:var(--t);font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.chip-n{font-family:Silkscreen,monospace;font-size:11px;color:var(--m)}
+.chip[aria-pressed="true"]{background:var(--b);border-color:var(--b);color:var(--bg)}
+.chip[aria-pressed="true"] .chip-n{color:var(--bg)}
+.lbar{display:flex;gap:10px}
+.lbar .ghost{flex:1;height:44px;padding:0 10px}
+.resb{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.resb-t{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;font-family:'Chakra Petch',sans-serif;font-size:20px;font-weight:700;line-height:1.2;color:var(--t)}
+.resb-nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.resb-n{flex-shrink:0;font-family:Manrope,system-ui,sans-serif;font-size:13px;font-weight:700;color:var(--m);white-space:nowrap}
+.sortw{position:relative;flex-shrink:0}
+.sortb{height:44px;padding:0 10px 0 14px;border-radius:14px;border:0;background:var(--s);color:var(--t);font-size:14px;font-weight:800;white-space:nowrap;display:flex;align-items:center;gap:4px}
+.sortb[aria-expanded="true"]{box-shadow:inset 0 0 0 2px var(--b)}
+.sortb svg{color:var(--b);transition:transform .2s ease}
+.sortb[aria-expanded="true"] svg{transform:rotate(180deg)}
+.scrim0{position:fixed;inset:0;z-index:5;margin:0;padding:0;border:0;background:transparent;cursor:default}
+.scrim0:active{transform:none}
+.menu{position:absolute;right:0;top:52px;z-index:6;width:220px;box-sizing:border-box;padding:6px;border-radius:18px;background:var(--s);box-shadow:0 0 0 1px rgba(255,255,255,.1),0 18px 40px rgba(0,0,0,.55);display:flex;flex-direction:column;gap:2px;transform-origin:top right;animation:menuin .2s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes menuin{from{opacity:0;transform:translateY(-6px) scale(.94)}}
+.menu-h{padding:8px 12px 6px;font-size:12px;font-weight:700;color:var(--m)}
+.mi{height:46px;padding:0 12px;border:0;border-radius:12px;background:transparent;color:var(--t);font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left}
+.mi[aria-pressed="true"]{background:var(--bg);color:var(--b)}
+.mi-ck{display:none}
+.mi[aria-pressed="true"] .mi-ck{display:flex}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.cart{position:relative;box-sizing:border-box;min-width:0;padding:28px 12px 14px;border-radius:18px 0 18px 18px;background:var(--s);display:flex;flex-direction:column;align-items:flex-start;gap:6px;color:var(--t)}
+.cart::before{content:"";position:absolute;top:0;right:0;width:22px;height:22px;background:linear-gradient(225deg,var(--bg) 50%,transparent 50%)}
+.cart-grip{position:absolute;left:16px;right:36px;top:11px;height:7px;background:repeating-linear-gradient(90deg,var(--ln) 0 3px,transparent 3px 7px)}
+.cart-label{position:relative;align-self:stretch;height:100px;border-radius:10px;display:flex;align-items:center;justify-content:center;background-image:radial-gradient(rgba(5,8,22,.16) 1.2px,transparent 1.5px);background-size:6px 6px}
+.cart-gba .cart-label,.mini-gba{background-color:var(--a)}
+.cart-nes .cart-label,.mini-nes{background-color:var(--b)}
+.cart-snes .cart-label,.mini-snes{background-color:var(--t)}
+.cart-sys{position:absolute;left:7px;top:7px;font-family:Silkscreen,monospace;font-size:11px;line-height:1;color:var(--t);background:var(--bg);padding:4px 6px;border-radius:6px}
+.cart-title{font-family:'Chakra Petch',sans-serif;font-size:16px;font-weight:700;line-height:1.15;margin-top:4px;color:var(--t);overflow-wrap:anywhere}
+.cart-meta{font-size:12px;font-weight:600;line-height:1.35;color:var(--m)}
+.st{font-family:Silkscreen,monospace;font-size:11px;line-height:1;padding:4px 6px;border-radius:6px;white-space:nowrap}
+.st-play{background:var(--b);color:var(--bg)}
+.st-done{background:var(--t);color:var(--bg)}
+.st-new{background:var(--a);color:var(--bg)}
+.st-none{box-shadow:inset 0 0 0 1.5px var(--lo);color:var(--m)}
+.st-imp{box-shadow:inset 0 0 0 1.5px var(--b);color:var(--b)}
+.stretch,.stretch:hover{color:var(--t)}
+.stretch::after{content:"";position:absolute;inset:0;z-index:1;border-radius:18px 0 18px 18px}
+.stretch:active{transform:none}
+.stretch:focus-visible{outline:none}
+.stretch:focus-visible::after{outline:2px solid var(--b);outline-offset:3px}
+.cart,.lrow{transition:transform .16s cubic-bezier(.2,.8,.2,1)}
+.cart:has(.stretch:active){transform:scale(.97)}
+.lrow:has(.stretch:active){transform:scale(.98)}
+.fav{position:absolute;z-index:2;top:28px;right:12px;width:44px;height:44px;margin:0;padding:0;border:0;background:transparent;display:flex;align-items:center;justify-content:center}
+.fav-c{width:30px;height:30px;border-radius:15px;background:var(--bg);display:flex;align-items:center;justify-content:center}
+.h-full{fill:var(--a)}.h-out{fill:var(--t)}
+.fav[aria-pressed="true"] .h-out,.fav[aria-pressed="false"] .h-full{display:none}
+.fav[aria-pressed="true"] .fav-c svg{animation:pop .36s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes pop{0%{transform:scale(.5)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+.prog{align-self:stretch;height:8px;border-radius:4px;background:var(--bg);overflow:hidden}
+.prog-in{position:relative;display:block;height:100%;border-radius:4px;background:var(--b);overflow:hidden}
+.p78{width:78%}
+.prog-in::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,rgba(248,243,255,0),rgba(248,243,255,.7),rgba(248,243,255,0));animation:shine 1.8s ease-in-out infinite}
+@keyframes shine{from{transform:translateX(-120%)}to{transform:translateX(320%)}}
+.clist{display:flex;flex-direction:column;gap:10px}
+.lrow{position:relative;box-sizing:border-box;min-height:84px;padding:10px 4px 10px 10px;border-radius:16px;background:var(--s);display:flex;align-items:center;gap:12px}
+.lrow .stretch::after{border-radius:16px}
+.lrow .fav{position:relative;top:auto;right:auto;flex-shrink:0}
+.mini{position:relative;width:56px;height:56px;flex-shrink:0;border-radius:10px;display:flex;align-items:center;justify-content:center;background-image:radial-gradient(rgba(5,8,22,.16) 1.2px,transparent 1.5px);background-size:5px 5px}
+.lr-tx{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.lr-title{font-family:'Chakra Petch',sans-serif;font-size:16px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:26px 20px 22px;border-radius:24px;background:var(--s)}
+.empty-t{font-family:'Chakra Petch',sans-serif;font-size:20px;font-weight:700;color:var(--t)}
+.empty .sub{max-width:270px}
+.empty .go{margin-top:6px}
+.help{display:flex;align-items:flex-start;gap:14px;padding:16px;border-radius:20px;box-shadow:inset 0 0 0 1.5px var(--s)}
+.help-ic{width:44px;height:44px;flex-shrink:0;border-radius:12px;background:var(--s);color:var(--b);display:flex;align-items:center;justify-content:center}
+.help-t{font-size:15px;font-weight:800;color:var(--t);margin-bottom:4px}
+.scrim{position:absolute;inset:0;z-index:7;margin:0;padding:0;border:0;background:rgba(0,0,0,.6);cursor:default;animation:fade .25s ease backwards}
+.scrim:active{transform:none}
+@keyframes fade{from{opacity:0}}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:8;height:690px;box-sizing:border-box;padding-top:10px;border-radius:28px 28px 0 0;background:var(--s);box-shadow:0 -12px 40px rgba(0,0,0,.45);display:flex;flex-direction:column;animation:sheetup .42s cubic-bezier(.2,.9,.3,1) backwards}
+@keyframes sheetup{from{transform:translateY(100%)}}
+.grab{align-self:center;width:40px;height:5px;border-radius:3px;background:var(--lo);margin-bottom:14px}
+.sheet-h{display:flex;align-items:center;gap:12px;padding:0 20px 16px;border-bottom:1px solid rgba(255,255,255,.08)}
+.sheet-ht{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.sheet-k{font-family:Silkscreen,monospace;font-size:11px;line-height:1;color:var(--b)}
+.sheet-tt{font-family:'Chakra Petch',sans-serif;font-size:22px;font-weight:700;line-height:1.15;color:var(--t);overflow-wrap:anywhere}
+.sheet-l{flex:1;overflow-y:auto;padding:8px 12px 40px;display:flex;flex-direction:column;gap:4px}
+.prow{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;box-sizing:border-box;margin:0;padding:6px 10px 6px 8px;border:0;border-radius:14px;background:transparent;color:var(--t);text-align:left}
+.prow[aria-pressed="true"]{background:rgba(255,255,255,.05)}
+.prow .mini{width:44px;height:44px}
+.prow-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.prow-tx b{font-size:15px;font-weight:800;line-height:1.3}
+.prow-tx span{font-size:12px;font-weight:600;color:var(--m)}
+.box{width:28px;height:28px;flex-shrink:0;box-sizing:border-box;border-radius:9px;border:2px solid var(--m);color:transparent;display:flex;align-items:center;justify-content:center}
+.prow[aria-pressed="true"] .box{background:var(--b);border-color:var(--b);color:var(--bg)}
+.tab{width:62px;height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--m);font-size:11px;font-weight:700}
+.tab:hover{color:var(--t)}
+.tab::before{content:"";width:18px;height:3px;border-radius:2px;background:transparent;margin-bottom:1px}
+.tab[aria-current="page"]{color:var(--b)}
+.tab[aria-current="page"]::before{background:var(--b)}
+.imp{width:58px;height:50px;margin-top:-10px;border-radius:16px;border:0;background:var(--a);color:var(--bg);display:flex;align-items:center;justify-content:center}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.rise,.cgrid>.cart,.clist>.lrow{animation:rise .55s cubic-bezier(.2,.8,.2,1) backwards}
+.cgrid>:nth-child(1),.clist>:nth-child(1){animation-delay:240ms}
+.cgrid>:nth-child(2),.clist>:nth-child(2){animation-delay:280ms}
+.cgrid>:nth-child(3),.clist>:nth-child(3){animation-delay:320ms}
+.cgrid>:nth-child(4),.clist>:nth-child(4){animation-delay:360ms}
+.cgrid>:nth-child(5),.clist>:nth-child(5){animation-delay:400ms}
+.cgrid>:nth-child(6),.clist>:nth-child(6){animation-delay:440ms}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.bob{animation:bob 1.4s steps(2,jump-none) infinite}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</helmet>
+<div class="{{ skinCls }}" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: var(--bg); font-family: Manrope, system-ui, sans-serif; color: var(--t)">
+  <div class="scroll" style="position: absolute; inset: 0; overflow-y: auto; box-sizing: border-box; padding: 58px 20px 128px; display: flex; flex-direction: column; gap: 16px">
+    <header class="rise hdr"><div class="hdr-row"><h1 class="h1">Colección</h1><div class="vpill" role="group" aria-label="Cómo ver tus juegos"><button class="vb" aria-pressed="{{ isGrid }}" aria-label="En cuadrícula" onClick="{{ setGrid }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"></rect><rect x="13" y="4" width="7" height="7" rx="1.5"></rect><rect x="4" y="13" width="7" height="7" rx="1.5"></rect><rect x="13" y="13" width="7" height="7" rx="1.5"></rect></svg></button><button class="vb" aria-pressed="{{ isList }}" aria-label="En lista" onClick="{{ setList }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10"></path><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01"></path></svg></button></div></div><p class="sub">{{ summary }}</p></header>
+    <div class="rise srch" style="animation-delay: 60ms"><label for="q" class="sr">Buscar en tu colección</label><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="srch-ic"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input id="q" class="srch-in" type="search" placeholder="Buscar por nombre" autocomplete="off" spellcheck="false" enterkeyhint="search" value="{{ q }}" onChange="{{ onQ }}" onKeyDown="{{ onQKey }}"><sc-if value="{{ hasQ }}" hint-placeholder-val="{{ false }}"><button class="srch-x" aria-label="Borrar la búsqueda" onClick="{{ clearQ }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></sc-if></div>
+    <div class="rise shelves" role="group" aria-label="Estantes" style="animation-delay: 120ms"><sc-for list="{{ shelves }}" as="sh" hint-placeholder-count="6"><button class="shelf" aria-pressed="{{ sh.pressed }}" aria-label="{{ sh.aria }}" onClick="{{ sh.pick }}"><span class="shelf-top" aria-hidden="true"><svg class="shi shi-{{ sh.tone }}" width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges"><path d="{{ sh.icon }}"></path></svg><span class="shelf-n">{{ sh.count }}</span></span><span class="shelf-nm" aria-hidden="true">{{ sh.name }}</span></button></sc-for><button class="shelf shelf-new" aria-expanded="{{ addExp }}" onClick="{{ startAdd }}"><span class="shelf-top" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v12M6 12h12"></path></svg></span><span class="shelf-nm">Nueva lista</span></button></div>
+    <sc-if value="{{ adding }}" hint-placeholder-val="{{ false }}"><div class="newl" role="group" aria-labelledby="nl-l"><label id="nl-l" for="nl" class="newl-l">Nombre de la nueva lista</label><input id="nl" class="field" type="text" maxlength="24" placeholder="Ej. Para jugar con calma" autocomplete="off" enterkeyhint="done" value="{{ newName }}" onChange="{{ onNewName }}" onKeyDown="{{ onNewKey }}" aria-invalid="{{ nameBad }}" aria-describedby="nl-h"><span id="nl-h" class="{{ nlHintCls }}">{{ nlHint }}</span><div class="newl-acts"><button class="ghost" onClick="{{ cancelAdd }}">Cancelar</button><button class="go arcade" onClick="{{ createList }}">Crear y elegir juegos</button></div></div></sc-if>
+    <div class="rise chips" role="group" aria-label="Filtrar por consola" style="animation-delay: 180ms"><sc-for list="{{ chips }}" as="c" hint-placeholder-count="4"><button class="chip" aria-pressed="{{ c.pressed }}" aria-label="{{ c.aria }}" onClick="{{ c.pick }}">{{ c.label }}<span class="chip-n" aria-hidden="true">{{ c.count }}</span></button></sc-for></div>
+    <sc-if value="{{ isCustom }}" hint-placeholder-val="{{ false }}"><div class="lbar" role="group" aria-label="{{ lbarAria }}"><button class="ghost" onClick="{{ editList }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path><path d="M13.5 6.5l4 4"></path></svg><span>Editar juegos</span></button><button class="{{ delCls }}" onClick="{{ delList }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6"></path><path d="M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg><span>{{ delLabel }}</span></button></div></sc-if>
+    <section class="rise" aria-labelledby="res-t" style="display: flex; flex-direction: column; gap: 12px; animation-delay: 220ms"><div class="resb"><h2 id="res-t" class="resb-t"><span class="resb-nm">{{ shelfName }}</span><span class="resb-n">{{ resCount }}</span></h2><div class="sortw"><button class="sortb" aria-expanded="{{ sortExp }}" onClick="{{ toggleSort }}"><span class="sr">Ordenar por: </span>{{ sortName }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button><sc-if value="{{ sortOpen }}" hint-placeholder-val="{{ false }}"><button class="scrim0" aria-label="Cerrar el menú de orden" onClick="{{ closeSort }}"></button><div class="menu" role="group" aria-label="Ordenar por"><span class="menu-h" aria-hidden="true">Ordenar por</span><sc-for list="{{ sorts }}" as="o" hint-placeholder-count="3"><button class="mi" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}"><span>{{ o.label }}</span><span class="mi-ck" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span></button></sc-for></div></sc-if></div></div><p class="sr" role="status">{{ resStatus }}</p><sc-if value="{{ showGrid }}" hint-placeholder-val="{{ true }}"><div class="cgrid"><sc-for list="{{ games }}" as="g" hint-placeholder-count="6"><article class="cart cart-{{ g.kind }}"><span class="cart-grip" aria-hidden="true"></span><span class="cart-label" aria-hidden="true"><span class="cart-sys">{{ g.console }}</span><svg width="52" height="52" viewBox="-1 -1 10 10" shape-rendering="crispEdges" aria-hidden="true"><path d="{{ g.icon }}" style="fill: var(--bg)"></path></svg></span><sc-if value="{{ g.ready }}" hint-placeholder-val="{{ true }}"><a href="Juego.dc.html" class="cart-title stretch" aria-label="{{ g.aria }}" onPointerDown="{{ g.pick }}" onClick="{{ g.pick }}" onKeyDown="{{ g.pick }}">{{ g.title }}</a><span class="st {{ g.stCls }}">{{ g.stLabel }}</span><span class="cart-meta">{{ g.meta }}</span><button class="fav" aria-pressed="{{ g.fav }}" aria-label="{{ g.favLabel }}" onClick="{{ g.toggleFav }}"><span class="fav-c"><svg width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path class="h-full" d="M1 1h2v1h-2zM5 1h2v1h-2zM0 2h8v1h-8zM0 3h8v1h-8zM0 4h8v1h-8zM1 5h6v1h-6zM2 6h4v1h-4zM3 7h2v1h-2z"></path><path class="h-out" d="M1 1h2v1h-2zM5 1h2v1h-2zM0 2h1v1h-1zM3 2h2v1h-2zM7 2h1v1h-1zM0 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM7 4h1v1h-1zM1 5h1v1h-1zM6 5h1v1h-1zM2 6h1v1h-1zM5 6h1v1h-1zM3 7h2v1h-2z"></path></svg></span></button></sc-if><sc-if value="{{ g.importing }}" hint-placeholder-val="{{ false }}"><span class="cart-title">{{ g.title }}</span><span class="prog" role="progressbar" aria-label="{{ g.progLabel }}" aria-valuenow="{{ g.pct }}" aria-valuemin="0" aria-valuemax="100"><span class="prog-in {{ g.pctCls }}"></span></span><span class="cart-meta">{{ g.meta }}</span></sc-if></article></sc-for></div></sc-if><sc-if value="{{ showList }}" hint-placeholder-val="{{ false }}"><div class="clist"><sc-for list="{{ games }}" as="g" hint-placeholder-count="6"><article class="lrow"><span class="mini mini-{{ g.kind }}" aria-hidden="true"><svg width="32" height="32" viewBox="-1 -1 10 10" shape-rendering="crispEdges" aria-hidden="true"><path d="{{ g.icon }}" style="fill: var(--bg)"></path></svg></span><span class="lr-tx"><sc-if value="{{ g.ready }}" hint-placeholder-val="{{ true }}"><a href="Juego.dc.html" class="lr-title stretch" aria-label="{{ g.aria }}" onPointerDown="{{ g.pick }}" onClick="{{ g.pick }}" onKeyDown="{{ g.pick }}">{{ g.title }}</a></sc-if><sc-if value="{{ g.importing }}" hint-placeholder-val="{{ false }}"><span class="lr-title">{{ g.title }}</span></sc-if><span class="st {{ g.stCls }}">{{ g.stLabel }}</span><span class="cart-meta">{{ g.listMeta }}</span></span><sc-if value="{{ g.ready }}" hint-placeholder-val="{{ true }}"><button class="fav" aria-pressed="{{ g.fav }}" aria-label="{{ g.favLabel }}" onClick="{{ g.toggleFav }}"><span class="fav-c"><svg width="16" height="16" viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path class="h-full" d="M1 1h2v1h-2zM5 1h2v1h-2zM0 2h8v1h-8zM0 3h8v1h-8zM0 4h8v1h-8zM1 5h6v1h-6zM2 6h4v1h-4zM3 7h2v1h-2z"></path><path class="h-out" d="M1 1h2v1h-2zM5 1h2v1h-2zM0 2h1v1h-1zM3 2h2v1h-2zM7 2h1v1h-1zM0 3h1v1h-1zM7 3h1v1h-1zM0 4h1v1h-1zM7 4h1v1h-1zM1 5h1v1h-1zM6 5h1v1h-1zM2 6h1v1h-1zM5 6h1v1h-1zM3 7h2v1h-2z"></path></svg></span></button></sc-if></article></sc-for></div></sc-if><sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><div class="empty"><svg class="bob" width="48" height="54" viewBox="0 0 16 18" shape-rendering="crispEdges" aria-hidden="true"><path d="M2 0h10v1h-10zM2 1h1v14h-1zM13 2h1v13h-1zM2 15h12v1h-12zM3 17h3v1h-3zM10 17h3v1h-3zM4 16h2v1h-2zM10 16h2v1h-2z" style="fill: var(--bg)"></path><path fill="#ECE6F7" d="M3 1h9v14h-9zM12 2h1v13h-1z"></path><path d="M5 6h6v6h-6z" style="fill: var(--b)"></path><path d="M6 7h1v2h-1zM9 7h1v2h-1z" style="fill: var(--bg)"></path></svg><h3 class="empty-t">{{ emptyTitle }}</h3><p class="sub">{{ emptyText }}</p><button class="go arcade" onClick="{{ emptyAct }}">{{ emptyBtn }}</button></div></sc-if></section>
+    <aside class="rise help" aria-labelledby="help-t" style="animation-delay: 300ms"><span class="help-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span><div><h2 id="help-t" class="help-t">¿Falta un juego?</h2><p class="sub">Pon tus archivos .gba, .nes o .sfc en Archivos › Kairo › Juegos, o toca + aquí abajo. Kairo no trae juegos: usa copias de los tuyos.</p></div></aside>
+  </div>
+  <nav aria-label="Navegación principal" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; height: 96px; box-sizing: border-box; padding: 6px 14px 32px; background: var(--bg); border-top: 1px solid rgba(248,243,255,0.08); display: flex; align-items: center; justify-content: space-between">
+    <a href="Main.dc.html" class="tab">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg>
+      Inicio
+    </a>
+    <a href="Coleccion.dc.html" class="tab" aria-current="page">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"></path><path d="M8 3v4h7"></path><rect x="8" y="11" width="8" height="6" rx="1"></rect></svg>
+      Colección
+    </a>
+    <button class="arcade imp" aria-label="Importar un juego">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+    </button>
+    <a href="Skins.dc.html" class="tab">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"></rect><path d="M7 10.5v4M5 12.5h4"></path><circle cx="16" cy="11.5" r="1"></circle><circle cx="18" cy="14" r="1"></circle></svg>
+      Skins
+    </a>
+    <a href="Ajustes.dc.html" class="tab">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg>
+      Ajustes
+    </a>
+  </nav>
+  <sc-if value="{{ picking }}" hint-placeholder-val="{{ false }}"><button class="scrim" aria-label="Cerrar" onClick="{{ endPick }}"></button><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pk-t"><span class="grab" aria-hidden="true"></span><div class="sheet-h"><div class="sheet-ht"><span class="sheet-k">TU LISTA</span><h2 id="pk-t" class="sheet-tt">{{ pickTitle }}</h2><p class="sub" role="status">{{ pickSub }}</p></div><button class="go arcade" onClick="{{ endPick }}">Listo</button></div><div class="sheet-l scroll" role="group" aria-label="Juegos de tu colección"><sc-for list="{{ pickGames }}" as="p" hint-placeholder-count="9"><button class="prow" aria-pressed="{{ p.on }}" onClick="{{ p.toggle }}"><span class="mini mini-{{ p.kind }}" aria-hidden="true"><svg width="26" height="26" viewBox="-1 -1 10 10" shape-rendering="crispEdges" aria-hidden="true"><path d="{{ p.icon }}" style="fill: var(--bg)"></path></svg></span><span class="prow-tx"><b>{{ p.title }}</b><span>{{ p.info }}</span></span><span class="box" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></span></button></sc-for></div></div></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+var KAIRO_SKIN_KEY = 'kairo.skin.v1';
+var KAIRO_SKIN_NAMES = {"arcade": "Kairo Arcade", "atardecer": "Atardecer", "selva": "Selva", "glaciar": "Glaciar", "volcan": "Volcán", "neon": "Neón", "oceano": "Océano", "grafito": "Grafito"};
+function kairoSkinDefault() {
+  return { skin: 'arcade', ca: '', cb: '', op: '100', sz: 'm', letters: true };
+}
+function kairoSkinRead() {
+  var d = kairoSkinDefault();
+  try {
+    var raw = window.localStorage.getItem(KAIRO_SKIN_KEY);
+    if (raw) {
+      var v = JSON.parse(raw);
+      if (v && KAIRO_SKIN_NAMES[v.skin]) {
+        d.skin = v.skin;
+        d.ca = KAIRO_SKIN_NAMES[v.ca] ? v.ca : '';
+        d.cb = KAIRO_SKIN_NAMES[v.cb] ? v.cb : '';
+        d.op = (v.op === '50' || v.op === '75') ? v.op : '100';
+        d.sz = (v.sz === 's' || v.sz === 'l') ? v.sz : 'm';
+        d.letters = v.letters !== false;
+      }
+    }
+  } catch (e) {}
+  return d;
+}
+function kairoSkinWrite(v) {
+  try { window.localStorage.setItem(KAIRO_SKIN_KEY, JSON.stringify(v)); } catch (e) {}
+  try { window.dispatchEvent(new CustomEvent('kairo-skin')); } catch (e) {}
+}
+function kairoSkinWatch(cb) {
+  var onStorage = function (e) { if (!e || e.key === null || e.key === KAIRO_SKIN_KEY) { cb(kairoSkinRead()); } };
+  var onLocal = function () { cb(kairoSkinRead()); };
+  try { window.addEventListener('storage', onStorage); window.addEventListener('kairo-skin', onLocal); } catch (e) {}
+  return function () {
+    try { window.removeEventListener('storage', onStorage); window.removeEventListener('kairo-skin', onLocal); } catch (e) {}
+  };
+}
+function kairoSkinCls(k) {
+  return 't-' + k.skin + (k.ca ? ' ca-' + k.ca : '') + (k.cb ? ' cb-' + k.cb : '');
+}
+function kairoSkinName(k) {
+  return KAIRO_SKIN_NAMES[k.skin] + (k.ca || k.cb ? ' · editada' : '');
+}
+var KAIRO_GAME_KEY = 'kairo.game.v1';
+var KAIRO_GAMES = {"anguna": {"t": "Anguna", "k": "gba", "g": "Aventura", "d": "Aventura de acción homebrew para Game Boy Advance. Importado desde Archivos.", "m": 135, "l": "Hoy", "s": 3, "f": true}, "varooom": {"t": "Varooom 3D", "k": "gba", "g": "Carreras", "d": "Carreras homebrew para Game Boy Advance. Importado desde Archivos.", "m": 0, "l": "Nunca", "s": 0, "f": false}, "alterego": {"t": "Alter Ego", "k": "nes", "g": "Puzles", "d": "Puzles homebrew para NES. Importado desde Archivos.", "m": 230, "l": "Ayer", "s": 3, "f": true}, "bossgaiden": {"t": "Super Boss Gaiden", "k": "snes", "g": "Acción", "d": "Acción homebrew para Super Nintendo. Importado desde Archivos.", "m": 130, "l": "3 días", "s": 3, "f": true}, "goodboy": {"t": "Goodboy Galaxy", "k": "gba", "g": "Plataformas", "d": "Plataformas homebrew para Game Boy Advance. Importado desde Archivos.", "m": 570, "l": "5 días", "s": 3, "f": false}, "nekotako": {"t": "Nekotako", "k": "snes", "g": "Plataformas", "d": "Plataformas homebrew para Super Nintendo. Importado desde Archivos.", "m": 0, "l": "Nunca", "s": 0, "f": false}, "micromages": {"t": "Micro Mages", "k": "nes", "g": "Plataformas", "d": "Plataformas homebrew para NES. Importado desde Archivos.", "m": 300, "l": "2 sem.", "s": 3, "f": false}, "lizard": {"t": "Lizard", "k": "nes", "g": "Aventura", "d": "Aventura homebrew para NES. Importado desde Archivos.", "m": 0, "l": "Nunca", "s": 0, "f": false}, "nova": {"t": "Nova the Squirrel", "k": "nes", "g": "Plataformas", "d": "Plataformas homebrew para NES. Importado desde Archivos.", "m": 260, "l": "1 mes", "s": 3, "f": false}};
+var KAIRO_CON = {"gba": ["GBA", "Game Boy Advance", "Jugando.dc.html"], "nes": ["NES", "NES", "JugandoNES.dc.html"], "snes": ["SNES", "Super Nintendo", "JugandoSNES.dc.html"]};
+var KAIRO_DEFAULT = {"gba": "anguna", "nes": "alterego", "snes": "bossgaiden"};
+function kairoGameHas(id) {
+  return typeof id === 'string' && Object.prototype.hasOwnProperty.call(KAIRO_GAMES, id);
+}
+function kairoGameFrom(f) {
+  return f === 'Coleccion.dc.html' ? 'Coleccion.dc.html' : 'Main.dc.html';
+}
+function kairoGameRead() {
+  var d = { id: 'anguna', from: 'Main.dc.html' };
+  try {
+    var raw = window.localStorage.getItem(KAIRO_GAME_KEY);
+    if (raw) {
+      var v = JSON.parse(raw);
+      if (v && kairoGameHas(v.id)) { d.id = v.id; d.from = kairoGameFrom(v.from); }
+    }
+  } catch (e) {}
+  return d;
+}
+function kairoGameWrite(id, from) {
+  if (!kairoGameHas(id)) { return; }
+  try { window.localStorage.setItem(KAIRO_GAME_KEY, JSON.stringify({ id: id, from: kairoGameFrom(from) })); } catch (e) {}
+  try { window.dispatchEvent(new CustomEvent('kairo-game')); } catch (e) {}
+}
+function kairoGameWatch(cb) {
+  var onStorage = function (e) { if (!e || e.key === null || e.key === KAIRO_GAME_KEY) { cb(kairoGameRead()); } };
+  var onLocal = function () { cb(kairoGameRead()); };
+  try { window.addEventListener('storage', onStorage); window.addEventListener('kairo-game', onLocal); } catch (e) {}
+  return function () {
+    try { window.removeEventListener('storage', onStorage); window.removeEventListener('kairo-game', onLocal); } catch (e) {}
+  };
+}
+function kairoGame(g, kind) {
+  var id = g && kairoGameHas(g.id) ? g.id : 'anguna';
+  if (kind && KAIRO_CON[kind] && KAIRO_GAMES[id].k !== kind) { id = KAIRO_DEFAULT[kind]; }
+  var x = KAIRO_GAMES[id];
+  var c = KAIRO_CON[x.k];
+  return { id: id, title: x.t, kind: x.k, con: c[0], conFull: c[1], play: c[2], genre: x.g, desc: x.d,
+    min: x.m, last: x.l, states: x.s, fav: x.f, from: kairoGameFrom(g && g.from) };
+}
+function kairoPick(id, from) {
+  return function (e) {
+    if (e && e.type === 'keydown' && e.key !== 'Enter') { return; }
+    kairoGameWrite(id, from);
+  };
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var st = { con: 'todo', shelf: 'all', sort: 'recent', view: 'grid', q: '', sortOpen: false, favs: { anguna: true, alterego: true, bossgaiden: true }, lists: [{ id: 'viaje', name: 'Para el viaje', games: ['anguna', 'micromages', 'nekotako'] }], adding: false, newName: '', nameErr: '', picking: '', delConfirm: false, nextId: 1 };
+    this.state = st;
+    this.state.kskin = kairoSkinRead();
+  }
+  componentDidMount() {
+    var self = this;
+    this.kairoUnwatch = kairoSkinWatch(function (k) { self.setState({ kskin: k }); });
+  }
+  componentWillUnmount() {
+    if (this.kairoUnwatch) { this.kairoUnwatch(); }
+  }
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var IC = {"all": "M0 0h3v1h-3zM5 0h3v1h-3zM0 1h3v1h-3zM5 1h3v1h-3zM0 2h3v1h-3zM5 2h3v1h-3zM0 5h3v1h-3zM5 5h3v1h-3zM0 6h3v1h-3zM5 6h3v1h-3zM0 7h3v1h-3zM5 7h3v1h-3z", "heart": "M1 1h2v1h-2zM5 1h2v1h-2zM0 2h8v1h-8zM0 3h8v1h-8zM0 4h8v1h-8zM1 5h6v1h-6zM2 6h4v1h-4zM3 7h2v1h-2z", "play": "M1 0h1v1h-1zM1 1h3v1h-3zM1 2h5v1h-5zM1 3h7v1h-7zM1 4h7v1h-7zM1 5h5v1h-5zM1 6h3v1h-3zM1 7h1v1h-1z", "trophy": "M0 0h8v1h-8zM0 1h1v1h-1zM2 1h4v1h-4zM7 1h1v1h-1zM0 2h1v1h-1zM2 2h4v1h-4zM7 2h1v1h-1zM1 3h6v1h-6zM2 4h4v1h-4zM3 5h2v1h-2zM2 6h4v1h-4zM1 7h6v1h-6z", "hourglass": "M0 0h8v1h-8zM1 1h1v1h-1zM6 1h1v1h-1zM2 2h1v1h-1zM5 2h1v1h-1zM3 3h2v1h-2zM3 4h2v1h-2zM2 5h4v1h-4zM1 6h6v1h-6zM0 7h8v1h-8z", "bookmark": "M1 0h6v1h-6zM1 1h6v1h-6zM1 2h6v1h-6zM1 3h6v1h-6zM1 4h6v1h-6zM1 5h2v1h-2zM5 5h2v1h-2zM1 6h1v1h-1zM6 6h1v1h-1z"};
+    var GAMES = [{"id": "nuevo", "title": "nuevo_juego.sfc", "kind": "snes", "icon": "M2 0h4v1h-4zM1 1h2v1h-2zM5 1h2v1h-2zM5 2h2v1h-2zM3 3h3v1h-3zM3 4h2v1h-2zM3 6h2v1h-2z", "st": "importing", "min": 0, "rec": 0, "when": "Verificando el archivo · 78%", "pct": 78}, {"id": "anguna", "title": "Anguna", "kind": "gba", "icon": "M6 0h2v1h-2zM5 1h3v1h-3zM4 2h3v1h-3zM1 3h1v1h-1zM3 3h3v1h-3zM2 4h3v1h-3zM2 5h2v1h-2zM1 6h1v1h-1zM4 6h1v1h-1zM0 7h1v1h-1z", "st": "playing", "min": 135, "rec": 1, "when": "Hoy · 2 h 15 min", "pct": 0}, {"id": "varooom", "title": "Varooom 3D", "kind": "gba", "icon": "M0 0h3v1h-3zM5 0h2v1h-2zM0 1h3v1h-3zM5 1h2v1h-2zM0 2h1v1h-1zM3 2h2v1h-2zM0 3h1v1h-1zM3 3h2v1h-2zM0 4h1v1h-1zM0 5h1v1h-1zM0 6h1v1h-1zM0 7h2v1h-2z", "st": "new", "min": 0, "rec": 2, "when": "Agregado hoy", "pct": 0}, {"id": "alterego", "title": "Alter Ego", "kind": "nes", "icon": "M1 1h2v1h-2zM5 1h2v1h-2zM0 2h8v1h-8zM0 3h8v1h-8zM0 4h8v1h-8zM1 5h6v1h-6zM2 6h4v1h-4zM3 7h2v1h-2z", "st": "playing", "min": 230, "rec": 3, "when": "Ayer · 40 min", "pct": 0}, {"id": "bossgaiden", "title": "Super Boss Gaiden", "kind": "snes", "icon": "M0 1h1v1h-1zM3 1h2v1h-2zM7 1h1v1h-1zM0 2h2v1h-2zM3 2h2v1h-2zM6 2h2v1h-2zM0 3h8v1h-8zM0 4h8v1h-8zM0 5h8v1h-8z", "st": "playing", "min": 130, "rec": 4, "when": "Esta semana", "pct": 0}, {"id": "goodboy", "title": "Goodboy Galaxy", "kind": "gba", "icon": "M3 0h2v1h-2zM2 1h4v1h-4zM0 2h8v1h-8zM1 3h6v1h-6zM2 4h4v1h-4zM1 5h2v1h-2zM5 5h2v1h-2zM1 6h1v1h-1zM6 6h1v1h-1z", "st": "playing", "min": 570, "rec": 5, "when": "Hace 5 días", "pct": 0}, {"id": "nekotako", "title": "Nekotako", "kind": "snes", "icon": "M0 0h1v1h-1zM7 0h1v1h-1zM0 1h2v1h-2zM6 1h2v1h-2zM0 2h8v1h-8zM0 3h2v1h-2zM3 3h2v1h-2zM6 3h2v1h-2zM0 4h8v1h-8zM1 5h6v1h-6zM2 6h4v1h-4z", "st": "unplayed", "min": 0, "rec": 6, "when": "Agregado hace 2 semanas", "pct": 0}, {"id": "micromages", "title": "Micro Mages", "kind": "nes", "icon": "M4 0h1v1h-1zM3 1h2v1h-2zM3 2h3v1h-3zM2 3h4v1h-4zM2 4h5v1h-5zM1 5h6v1h-6zM0 6h8v1h-8z", "st": "done", "min": 300, "rec": 7, "when": "Hace 2 semanas", "pct": 0}, {"id": "lizard", "title": "Lizard", "kind": "nes", "icon": "M2 0h4v1h-4zM1 1h6v1h-6zM0 2h8v1h-8zM1 3h6v1h-6zM2 4h4v1h-4zM3 5h2v1h-2z", "st": "unplayed", "min": 0, "rec": 8, "when": "Agregado hace 3 semanas", "pct": 0}, {"id": "nova", "title": "Nova the Squirrel", "kind": "nes", "icon": "M3 0h2v1h-2zM1 1h6v1h-6zM0 2h8v1h-8zM1 3h6v1h-6zM1 4h6v1h-6zM2 5h4v1h-4zM3 6h2v1h-2z", "st": "done", "min": 260, "rec": 9, "when": "El mes pasado", "pct": 0}];
+    var CON = { gba: 'GBA', nes: 'NES', snes: 'SNES' };
+    var ST = {
+      playing: ['JUGANDO', 'st-play', 'Jugando'],
+      done: ['TERMINADO', 'st-done', 'Terminado'],
+      'new': ['NUEVO', 'st-new', 'Nuevo, sin jugar'],
+      unplayed: ['SIN JUGAR', 'st-none', 'Sin jugar'],
+      importing: ['IMPORTANDO', 'st-imp', 'Importando']
+    };
+    function set(o) { self.setState(o); }
+    function norm(t) {
+      var x = String(t == null ? '' : t);
+      if (x.normalize) { x = x.normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+      return x.toLowerCase();
+    }
+    function hm(min) {
+      var h = Math.floor(min / 60), m = min % 60;
+      return h ? h + ' h' + (m ? ' ' + m + ' min' : '') : m + ' min';
+    }
+    function plural(n) { return n + (n === 1 ? ' juego' : ' juegos'); }
+    function byTitle(a, b) { return a.title.localeCompare(b.title, 'es', { sensitivity: 'base' }); }
+    function findList(id) {
+      for (var i = 0; i < s.lists.length; i++) { if (s.lists[i].id === id) { return s.lists[i]; } }
+      return null;
+    }
+    var SMART = [
+      { id: 'all', name: 'Todos', icon: IC.all, tone: 't', test: function () { return true; } },
+      { id: 'fav', name: 'Favoritos', icon: IC.heart, tone: 'a', test: function (g) { return !!s.favs[g.id]; } },
+      { id: 'playing', name: 'Jugando', icon: IC.play, tone: 'b', test: function (g) { return g.st === 'playing'; } },
+      { id: 'done', name: 'Terminados', icon: IC.trophy, tone: 't', test: function (g) { return g.st === 'done'; } },
+      { id: 'unplayed', name: 'Sin jugar', icon: IC.hourglass, tone: 'm', test: function (g) { return g.st === 'unplayed' || g.st === 'new'; } }
+    ];
+    var defs = SMART.concat(s.lists.map(function (L) {
+      return { id: L.id, name: L.name, icon: IC.bookmark, tone: 'b', custom: true, test: function (g) { return L.games.indexOf(g.id) >= 0; } };
+    }));
+    var cur = defs[0];
+    defs.forEach(function (d) { if (d.id === s.shelf) { cur = d; } });
+    var qRaw = String(s.q || '').trim();
+    var q = norm(qRaw);
+    var inShelf = GAMES.filter(function (g) { return cur.test(g); });
+    var base = inShelf.filter(function (g) { return !q || norm(g.title).indexOf(q) >= 0; });
+    var shown = base.filter(function (g) { return s.con === 'todo' || g.kind === s.con; });
+    shown.sort(function (a, b) {
+      if (s.sort === 'az') { return byTitle(a, b); }
+      if (s.sort === 'most') { return (b.min - a.min) || (a.rec - b.rec); }
+      return a.rec - b.rec;
+    });
+    var games = shown.map(function (g) {
+      var meta = s.sort === 'most' && g.min ? hm(g.min) + ' jugadas' : g.when;
+      var x = ST[g.st];
+      return {
+        pick: kairoPick(g.id, 'Coleccion.dc.html'),
+        kind: g.kind,
+        console: CON[g.kind],
+        title: g.title,
+        icon: g.icon,
+        meta: meta,
+        listMeta: CON[g.kind] + ' · ' + meta,
+        ready: g.st !== 'importing',
+        importing: g.st === 'importing',
+        stLabel: x[0],
+        stCls: x[1],
+        aria: g.title + ', ' + CON[g.kind] + '. ' + x[2] + '. ' + meta,
+        fav: s.favs[g.id] ? 'true' : 'false',
+        favLabel: 'Favorito: ' + g.title,
+        toggleFav: function () {
+          var f = {};
+          for (var k in self.state.favs) { f[k] = self.state.favs[k]; }
+          f[g.id] = !f[g.id];
+          set({ favs: f });
+        },
+        pct: String(g.pct),
+        pctCls: 'p' + g.pct,
+        progLabel: 'Importando ' + g.title
+      };
+    });
+    var shelves = defs.map(function (d) {
+      var n = GAMES.filter(function (g) { return d.test(g); }).length;
+      return {
+        name: d.name,
+        icon: d.icon,
+        tone: d.tone,
+        count: String(n),
+        aria: d.name + ', ' + plural(n),
+        pressed: d.id === cur.id ? 'true' : 'false',
+        pick: function () { set({ shelf: d.id, sortOpen: false, delConfirm: false }); }
+      };
+    });
+    var chips = [['todo', 'Todo'], ['gba', 'GBA'], ['nes', 'NES'], ['snes', 'SNES']].map(function (d) {
+      var n = base.filter(function (g) { return d[0] === 'todo' || g.kind === d[0]; }).length;
+      return {
+        label: d[1],
+        count: String(n),
+        aria: d[1] + ', ' + plural(n),
+        pressed: s.con === d[0] ? 'true' : 'false',
+        pick: function () { set({ con: d[0], sortOpen: false }); }
+      };
+    });
+    var SORTS = [['recent', 'Recientes'], ['az', 'Nombre (A–Z)'], ['most', 'Más jugado']];
+    var sortName = SORTS[0][1];
+    SORTS.forEach(function (d) { if (d[0] === s.sort) { sortName = d[1]; } });
+    var sorts = SORTS.map(function (d) {
+      return { label: d[1], pressed: s.sort === d[0] ? 'true' : 'false', pick: function () { set({ sort: d[0], sortOpen: false }); } };
+    });
+    function create() {
+      var t = self.state;
+      var name = String(t.newName || '').replace(/\s+/g, ' ').trim();
+      if (!name) { set({ nameErr: 'empty' }); return; }
+      var taken = SMART.some(function (d) { return norm(d.name) === norm(name); }) ||
+        t.lists.some(function (L) { return norm(L.name) === norm(name); });
+      if (taken) { set({ nameErr: 'dup' }); return; }
+      var id = 'l' + t.nextId;
+      set({
+        lists: t.lists.concat([{ id: id, name: name, games: [] }]),
+        nextId: t.nextId + 1,
+        shelf: id, con: 'todo', q: '',
+        adding: false, newName: '', nameErr: '',
+        picking: id, sortOpen: false, delConfirm: false
+      });
+    }
+    var pickList = s.picking ? findList(s.picking) : null;
+    var pickGames = [];
+    if (pickList) {
+      pickGames = GAMES.filter(function (g) { return g.st !== 'importing'; }).sort(byTitle).map(function (g) {
+        var on = pickList.games.indexOf(g.id) >= 0;
+        return {
+          kind: g.kind,
+          title: g.title,
+          icon: g.icon,
+          info: CON[g.kind] + ' · ' + ST[g.st][2],
+          on: on ? 'true' : 'false',
+          toggle: function () {
+            var lists = self.state.lists.map(function (L) {
+              if (L.id !== pickList.id) { return L; }
+              var has = L.games.indexOf(g.id) >= 0;
+              var games2 = has ? L.games.filter(function (x) { return x !== g.id; }) : L.games.concat([g.id]);
+              return { id: L.id, name: L.name, games: games2 };
+            });
+            set({ lists: lists });
+          }
+        };
+      });
+    }
+    var total = 0;
+    GAMES.forEach(function (g) { total += g.min; });
+    var isEmpty = shown.length === 0;
+    var listEmpty = !!cur.custom && inShelf.length === 0;
+    var shelfEmpty = !cur.custom && inShelf.length === 0;
+    var emptyTitle = listEmpty ? 'Esta lista está vacía' : 'No hay juegos aquí';
+    var emptyText, emptyBtn, emptyAct;
+    if (listEmpty) {
+      emptyText = 'Elige qué juegos quieres guardar en “' + cur.name + '”.';
+      emptyBtn = 'Agregar juegos';
+      emptyAct = function () { set({ picking: cur.id, sortOpen: false }); };
+    } else if (shelfEmpty) {
+      emptyText = cur.id === 'fav' ? 'Toca el corazón de un juego para tenerlo siempre a mano aquí.' : 'Todavía no tienes juegos en ' + cur.name + '.';
+      emptyBtn = 'Ver todos';
+      emptyAct = function () { set({ shelf: 'all', q: '', con: 'todo' }); };
+    } else {
+      emptyText = qRaw
+        ? 'Ningún juego coincide con “' + qRaw + '” en ' + cur.name + (s.con !== 'todo' ? ' de ' + CON[s.con] : '') + '.'
+        : 'No tienes juegos de ' + CON[s.con] + ' en ' + cur.name + '.';
+      emptyBtn = 'Quitar filtros';
+      emptyAct = function () { set({ q: '', con: 'todo' }); };
+    }
+    var errs = { empty: 'Escribe un nombre para tu lista.', dup: 'Ya tienes una lista con ese nombre.' };
+    return {
+      skinCls: kairoSkinCls(this.state.kskin),
+      skinName: kairoSkinName(this.state.kskin),
+      summary: plural(GAMES.length) + ' · 3 consolas · ' + Math.floor(total / 60) + ' h jugadas',
+      isGrid: s.view === 'grid' ? 'true' : 'false',
+      isList: s.view === 'list' ? 'true' : 'false',
+      setGrid: function () { set({ view: 'grid', sortOpen: false }); },
+      setList: function () { set({ view: 'list', sortOpen: false }); },
+      q: s.q,
+      hasQ: s.q.length > 0,
+      onQ: function (e) { set({ q: e && e.target ? e.target.value : '' }); },
+      onQKey: function (e) { if (e && e.key === 'Escape') { set({ q: '' }); } },
+      clearQ: function () { set({ q: '' }); },
+      shelves: shelves,
+      addExp: s.adding ? 'true' : 'false',
+      startAdd: function () { set({ adding: !self.state.adding, newName: '', nameErr: '', sortOpen: false }); },
+      adding: s.adding,
+      newName: s.newName,
+      onNewName: function (e) { set({ newName: e && e.target ? e.target.value : '', nameErr: '' }); },
+      onNewKey: function (e) {
+        if (!e) { return; }
+        if (e.key === 'Enter') { create(); }
+        if (e.key === 'Escape') { set({ adding: false, newName: '', nameErr: '' }); }
+      },
+      nameBad: s.nameErr ? 'true' : 'false',
+      nlHintCls: s.nameErr ? 'nl-err' : 'nl-h',
+      nlHint: s.nameErr ? errs[s.nameErr] : 'Después eliges qué juegos guardar en ella.',
+      cancelAdd: function () { set({ adding: false, newName: '', nameErr: '' }); },
+      createList: create,
+      chips: chips,
+      isCustom: !!cur.custom,
+      lbarAria: 'Lista ' + cur.name,
+      editList: function () { set({ picking: cur.id, sortOpen: false, delConfirm: false }); },
+      delCls: s.delConfirm ? 'ghost warn' : 'ghost',
+      delLabel: s.delConfirm ? 'Sí, borrarla' : 'Borrar lista',
+      delList: function () {
+        if (!self.state.delConfirm) { set({ delConfirm: true }); return; }
+        set({ lists: self.state.lists.filter(function (L) { return L.id !== cur.id; }), shelf: 'all', delConfirm: false });
+      },
+      shelfName: cur.name,
+      resCount: plural(shown.length),
+      resStatus: plural(shown.length) + ' en ' + cur.name + (s.con !== 'todo' ? ', ' + CON[s.con] : '') + (qRaw ? ', con “' + qRaw + '”' : ''),
+      sortName: sortName,
+      sortExp: s.sortOpen ? 'true' : 'false',
+      sortOpen: s.sortOpen,
+      toggleSort: function () { set({ sortOpen: !self.state.sortOpen }); },
+      closeSort: function () { set({ sortOpen: false }); },
+      sorts: sorts,
+      games: games,
+      showGrid: !isEmpty && s.view === 'grid',
+      showList: !isEmpty && s.view === 'list',
+      empty: isEmpty,
+      emptyTitle: emptyTitle,
+      emptyText: emptyText,
+      emptyBtn: emptyBtn,
+      emptyAct: emptyAct,
+      picking: !!pickList,
+      pickTitle: pickList ? pickList.name : '',
+      pickSub: pickList ? plural(pickList.games.length) + ' en la lista · toca para agregar o quitar' : '',
+      pickGames: pickGames,
+      endPick: function () { set({ picking: '' }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

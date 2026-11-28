@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Kairo · Jugando GBA</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;family=Silkscreen:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+.t-arcade{--bg:#050816;--a:#FF2E63;--ad:#A3103A;--ai:#FF6B8F;--aon:#330818;--al:#FF7A9C;--a0:#FF2E63;--b:#08D9D6;--b0:#08D9D6;--bd:#068F8D;--s:#252A34;--sd:#12161F;--ln:#3B4150;--lo:#6B7085;--t:#F8F3FF;--m:#A5A1BA}
+.t-atardecer{--bg:#120A1A;--a:#FF7A2F;--ad:#B84A0E;--ai:#FF7A2F;--aon:#42200C;--al:#FFA572;--a0:#FF7A2F;--b:#C69CFF;--b0:#C69CFF;--bd:#7E52C9;--s:#2C2333;--sd:#17111C;--ln:#433A47;--lo:#786E75;--t:#FFF4EA;--m:#B9AAB8}
+.t-selva{--bg:#04140D;--a:#FFB21E;--ad:#A86C00;--ai:#FFB21E;--aon:#422E08;--al:#FFCB66;--a0:#FFB21E;--b:#3DF2A0;--b0:#3DF2A0;--bd:#12A065;--s:#1C2C25;--sd:#0C1712;--ln:#33433C;--lo:#687870;--t:#F0FFF6;--m:#9DB8AB}
+.t-glaciar{--bg:#040E1C;--a:#4F8DFF;--ad:#1F55C2;--ai:#4F8DFF;--aon:#13223D;--al:#87B1FF;--a0:#4F8DFF;--b:#A6F0FF;--b0:#A6F0FF;--bd:#4FB2CC;--s:#1A2638;--sd:#0B1320;--ln:#323D4E;--lo:#687280;--t:#F2F8FF;--m:#9DB0C6}
+.t-volcan{--bg:#150707;--a:#FF4122;--ad:#A8200A;--ai:#FF4526;--aon:#380E07;--al:#FF7E69;--a0:#FF4122;--b:#FFD23F;--b0:#FFD23F;--bd:#B38A00;--s:#301E1D;--sd:#1A0F0E;--ln:#473534;--lo:#7B6B68;--t:#FFF3EE;--m:#C4A7A2}
+.t-neon{--bg:#0B0616;--a:#C24DFF;--ad:#7A1FB8;--ai:#C454FF;--aon:#270F33;--al:#D686FF;--a0:#C24DFF;--b:#C8FF3C;--b0:#C8FF3C;--bd:#82AD10;--s:#251E34;--sd:#120E1C;--ln:#3D364A;--lo:#726C7D;--t:#FBF7FF;--m:#ADA3C0}
+.t-oceano{--bg:#021417;--a:#FF7559;--ad:#B8432C;--ai:#FF7559;--aon:#421E17;--al:#FFA18E;--a0:#FF7559;--b:#2FE3CF;--b0:#2FE3CF;--bd:#13968A;--s:#15292D;--sd:#081619;--ln:#2D4144;--lo:#637678;--t:#EEFFFC;--m:#9DB9B6}
+.t-grafito{--bg:#0B0B0E;--a:#F2F2F5;--ad:#9A9AA5;--ai:#F2F2F5;--aon:#3F3F40;--al:#F6F6F8;--a0:#F2F2F5;--b:#9CA3B4;--b0:#9CA3B4;--bd:#5E6575;--s:#242429;--sd:#121215;--ln:#3C3C40;--lo:#717175;--t:#FAFAFB;--m:#A5A5AE}
+.ca-arcade{--a:#FF2E63;--ad:#A3103A;--ai:#FF6B8F;--aon:#330818;--al:#FF7A9C}
+.ca-atardecer{--a:#FF7A2F;--ad:#B84A0E;--ai:#FF7A2F;--aon:#42200C;--al:#FFA572}
+.ca-selva{--a:#FFB21E;--ad:#A86C00;--ai:#FFB21E;--aon:#422E08;--al:#FFCB66}
+.ca-glaciar{--a:#4F8DFF;--ad:#1F55C2;--ai:#4F8DFF;--aon:#13223D;--al:#87B1FF}
+.ca-volcan{--a:#FF4122;--ad:#A8200A;--ai:#FF4526;--aon:#380E07;--al:#FF7E69}
+.ca-neon{--a:#C24DFF;--ad:#7A1FB8;--ai:#C454FF;--aon:#270F33;--al:#D686FF}
+.ca-oceano{--a:#FF7559;--ad:#B8432C;--ai:#FF7559;--aon:#421E17;--al:#FFA18E}
+.ca-grafito{--a:#F2F2F5;--ad:#9A9AA5;--ai:#F2F2F5;--aon:#3F3F40;--al:#F6F6F8}
+.cb-arcade{--b:#08D9D6;--bd:#068F8D}
+.cb-atardecer{--b:#C69CFF;--bd:#7E52C9}
+.cb-selva{--b:#3DF2A0;--bd:#12A065}
+.cb-glaciar{--b:#A6F0FF;--bd:#4FB2CC}
+.cb-volcan{--b:#FFD23F;--bd:#B38A00}
+.cb-neon{--b:#C8FF3C;--bd:#82AD10}
+.cb-oceano{--b:#2FE3CF;--bd:#13968A}
+.cb-grafito{--b:#9CA3B4;--bd:#5E6575}
+body{margin:0;background:#050816}
+a{color:var(--b);text-decoration:none}
+button{font-family:inherit}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer;-webkit-user-select:none;user-select:none;transition:transform .12s cubic-bezier(.2,.8,.2,1),box-shadow .12s cubic-bezier(.2,.8,.2,1),background-color .12s ease,color .12s ease}
+:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+.pad{position:absolute;border:0;padding:0;background:var(--s);color:var(--m);box-shadow:0 4px 0 var(--sd);display:flex;align-items:center;justify-content:center}
+.pad:active{background:var(--b);color:var(--bg);transform:translateY(3px);box-shadow:0 1px 0 var(--sd)}
+.shoulder{position:absolute;top:372px;width:128px;height:46px;border:0;background:var(--s);color:var(--t);font-family:'Chakra Petch',sans-serif;font-size:18px;font-weight:700;box-shadow:0 4px 0 var(--sd)}
+.shoulder:active{transform:translateY(3px);box-shadow:0 1px 0 var(--sd);background:var(--ln)}
+.face{position:absolute;width:80px;height:80px;border-radius:40px;border:0;color:var(--bg);font-family:'Chakra Petch',sans-serif;font-size:28px;font-weight:700}
+.face-a{background:var(--a);box-shadow:0 6px 0 var(--ad)}
+.face-a:active{transform:translateY(5px);box-shadow:0 1px 0 var(--ad)}
+.face-b{background:var(--b);box-shadow:0 6px 0 var(--bd)}
+.face-b:active{transform:translateY(5px);box-shadow:0 1px 0 var(--bd)}
+.mini{position:absolute;top:676px;width:72px;height:44px;border:0;padding:0;background:transparent;display:flex;align-items:center;justify-content:center}
+.mini span{width:58px;height:20px;border-radius:10px;background:var(--s);box-shadow:0 3px 0 var(--sd);transition:transform .12s ease,box-shadow .12s ease}
+.mini:active span{transform:translateY(2px);box-shadow:0 1px 0 var(--sd)}
+.menu-k:active{transform:translateY(3px);box-shadow:0 1px 0 var(--sd)!important}
+.ff:active{transform:scale(.95)}
+.cap{position:absolute;top:724px;width:72px;text-align:center;font-family:Silkscreen,monospace;font-size:11px;color:var(--m)}
+@keyframes crt{0%{transform:scale(1,.006);filter:brightness(5)}45%{transform:scale(1,.006);filter:brightness(5)}75%{transform:scale(1,1);filter:brightness(1.7)}100%{transform:scale(1,1);filter:brightness(1)}}
+.crt{transform-origin:50% 50%;animation:crt .95s cubic-bezier(.2,.8,.2,1) .2s backwards}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,-10px)}10%,82%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-10px)}}
+.toast{animation:toast 4.4s ease 1.6s both}
+@keyframes cloud{from{transform:translateX(-40px)}to{transform:translateX(260px)}}
+.cloud{animation:cloud 26s linear infinite}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.15}}
+.tw{animation:twinkle 2.4s steps(2,jump-none) infinite}
+@keyframes spin{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.2)}}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin 1.1s steps(3,jump-none) infinite}
+@keyframes blink{0%,91%,100%{opacity:0}93%,97%{opacity:1}}
+.lid{animation:blink 4.2s steps(1,end) infinite}
+@keyframes jumpA{0%{transform:translateY(0);animation-timing-function:cubic-bezier(.2,.6,.4,1)}45%{transform:translateY(-30px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}100%{transform:translateY(0)}}
+@keyframes jumpB{0%{transform:translateY(0);animation-timing-function:cubic-bezier(.2,.6,.4,1)}45%{transform:translateY(-30px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}100%{transform:translateY(0)}}
+.jump-a{animation:jumpA .52s}
+.jump-b{animation:jumpB .52s}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.ctl{position:absolute;left:0;top:0;width:390px;height:844px;pointer-events:none;transform-origin:50% 66%;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .3s ease}
+.ctl button,.ctl a{pointer-events:auto}
+.op-50{opacity:.5}.op-75{opacity:.75}
+.sz-s{transform:scale(.9)}.sz-l{transform:scale(1.06)}
+.lt-off .shoulder,.lt-off .face{color:transparent}
+</style>
+</helmet>
+<div class="{{ skinCls }}" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: var(--bg); font-family: Manrope, system-ui, sans-serif; color: var(--t)">
+  <h1 style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Jugando {{ gTitle }}</h1>
+
+  <div style="position: absolute; left: 20px; right: 20px; top: 54px; height: 32px; display: flex; align-items: center; justify-content: space-between">
+    <div style="display: flex; align-items: center; gap: 10px">
+      <span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 4px; background: var(--b); box-shadow: 0 0 10px var(--b)"></span>
+      <span style="font-family: Silkscreen, monospace; font-size: 16px; font-weight: 700; letter-spacing: 3px; color: var(--t); text-shadow: -1.5px 0 var(--b), 1.5px 0 var(--a)">KAIRO</span>
+      <span style="height: 22px; padding: 0 7px; border-radius: 6px; background: var(--s); color: var(--m); font-family: Silkscreen, monospace; font-size: 11px; line-height: 1; display: flex; align-items: center">GBA</span>
+    </div>
+    <button class="ff" aria-label="{{ speedAria }}" onClick="{{ cycleSpeed }}" style="height: 44px; margin: -6px 0; padding: 0 14px; border-radius: 22px; border: 1.5px solid var(--ln); background: var(--bg); color: var(--t); font-family: Silkscreen, monospace; font-size: 13px; display: flex; align-items: center; gap: 8px">
+      <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="fill: var(--b)"><path d="M3 5l9 7-9 7zM12 5l9 7-9 7z"></path></svg>
+      {{ speedLabel }}
+    </button>
+  </div>
+
+  <div style="position: absolute; left: 12px; right: 12px; top: 96px; height: 252px; box-sizing: border-box; padding: 12px; border-radius: 22px; background: var(--s)">
+    <div class="crt" style="position: relative; width: 342px; height: 228px; border-radius: 8px; overflow: hidden; background: #000000">
+      <svg role="img" aria-label="Pantalla del juego: el personaje está de pie sobre el pasto, de noche" width="342" height="228" viewBox="0 0 240 160" shape-rendering="crispEdges" style="display: block">
+        <rect width="240" height="50" fill="#0B1233"></rect>
+        <rect y="50" width="240" height="30" fill="#141C4A"></rect>
+        <rect y="80" width="240" height="20" fill="#24205C"></rect>
+        <rect y="100" width="240" height="12" fill="#4A2068"></rect>
+        <rect y="112" width="240" height="16" fill="#8A2366"></rect>
+        <path fill="#F8F3FF" d="M20 14h1v1h-1zM48 30h1v1h-1zM132 24h1v1h-1zM226 40h1v1h-1zM66 52h1v1h-1zM110 40h1v1h-1z"></path>
+        <rect class="tw" x="90" y="10" width="2" height="2" fill="#F8F3FF"></rect>
+        <rect class="tw" x="170" y="14" width="2" height="2" fill="#F8F3FF" style="animation-delay: -1.2s"></rect>
+        <circle cx="200" cy="30" r="10" fill="#F8F3FF"></circle>
+        <circle cx="205" cy="26" r="9" fill="#0B1233"></circle>
+        <g class="cloud" style="animation-delay: -6s"><path fill="#2E3570" transform="translate(0 40) scale(2)" d="M4 0h6v1h-6zM2 1h10v1h-10zM0 2h16v1h-16zM1 3h14v1h-14zM3 4h10v1h-10z"></path></g>
+        <g class="cloud" style="animation-duration: 38s; animation-delay: -24s"><path fill="#2E3570" transform="translate(0 64) scale(2)" d="M3 0h6v1h-6zM1 1h10v1h-10zM0 2h12v1h-12zM2 3h8v1h-8z"></path></g>
+        <path fill="#2B2458" d="M0 128V104H8V100H16V96H24V92H32V88H40V92H48V96H56V100H64V96H72V92H80V88H88V84H96V88H104V92H112V96H120V100H128V104H136V100H144V96H152V92H160V96H168V100H176V104H184V108H192V104H200V100H208V96H216V100H224V104H232V108H240V128Z"></path>
+        <path fill="#1A1E33" d="M0 128V116H8V112H16V112H24V108H32V104H40V108H48V112H56V116H64V112H72V108H80V108H88V112H96V116H104V120H112V116H120V112H128V108H136V104H144V108H152V112H160V116H168V120H176V116H184V112H192V112H200V116H208V120H216V116H224V112H232V116H240V128Z"></path>
+        <rect x="120" y="96" width="48" height="8" fill="#FF2E63"></rect>
+        <path fill="#A3103A" d="M120 100h48v1h-48zM128 96h1v4h-1zM136 96h1v4h-1zM144 96h1v4h-1zM152 96h1v4h-1zM160 96h1v4h-1zM124 101h1v3h-1zM132 101h1v3h-1zM140 101h1v3h-1zM148 101h1v3h-1zM156 101h1v3h-1zM164 101h1v3h-1z"></path>
+        <g transform="translate(138 82)"><path class="spin" fill="#F8F3FF" d="M1 0h2v1h-2zM0 1h4v1h-4zM0 2h4v1h-4zM0 3h4v1h-4zM0 4h4v1h-4zM1 5h2v1h-2z"></path></g>
+        <g transform="translate(150 82)"><path class="spin" fill="#F8F3FF" style="animation-delay: -.4s" d="M1 0h2v1h-2zM0 1h4v1h-4zM0 2h4v1h-4zM0 3h4v1h-4zM0 4h4v1h-4zM1 5h2v1h-2z"></path></g>
+        <rect y="128" width="240" height="32" fill="#141A2E"></rect>
+        <path fill="#252A34" d="M0 145h240v1h-240zM8 133h1v12h-1zM24 133h1v12h-1zM40 133h1v12h-1zM56 133h1v12h-1zM72 133h1v12h-1zM88 133h1v12h-1zM104 133h1v12h-1zM120 133h1v12h-1zM136 133h1v12h-1zM152 133h1v12h-1zM168 133h1v12h-1zM184 133h1v12h-1zM200 133h1v12h-1zM216 133h1v12h-1zM232 133h1v12h-1zM16 146h1v14h-1zM32 146h1v14h-1zM48 146h1v14h-1zM64 146h1v14h-1zM80 146h1v14h-1zM96 146h1v14h-1zM112 146h1v14h-1zM128 146h1v14h-1zM144 146h1v14h-1zM160 146h1v14h-1zM176 146h1v14h-1zM192 146h1v14h-1zM208 146h1v14h-1zM224 146h1v14h-1z"></path>
+        <rect y="128" width="240" height="3" fill="#08D9D6"></rect>
+        <rect y="131" width="240" height="2" fill="#067F86"></rect>
+        <g transform="{{ spriteT }}">
+          <g class="{{ jumpCls }}">
+            <path fill="#050816" d="M2 0h10v1h-10zM2 1h1v1h-1zM12 1h1v1h-1zM2 2h1v1h-1zM13 2h1v1h-1zM2 3h1v1h-1zM13 3h1v1h-1zM2 4h1v1h-1zM13 4h1v1h-1zM2 5h1v1h-1zM4 5h8v1h-8zM13 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM1 8h2v1h-2zM4 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM13 8h2v1h-2zM2 9h1v1h-1zM4 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM7 10h2v1h-2zM11 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM11 11h1v1h-1zM13 11h1v1h-1zM2 12h1v1h-1zM4 12h8v1h-8zM13 12h1v1h-1zM2 13h1v1h-1zM13 13h1v1h-1zM2 14h1v1h-1zM13 14h1v1h-1zM2 15h12v1h-12zM4 16h2v1h-2zM10 16h2v1h-2zM3 17h3v1h-3zM10 17h3v1h-3z"></path>
+            <path fill="#ECE6F7" d="M4 1h8v1h-8zM4 2h9v1h-9zM3 3h1v1h-1zM12 3h1v1h-1zM3 4h10v1h-10zM3 5h1v1h-1zM12 5h1v1h-1zM3 6h1v1h-1zM12 6h1v1h-1zM3 7h1v1h-1zM12 7h1v1h-1zM3 8h1v1h-1zM12 8h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM3 10h1v1h-1zM12 10h1v1h-1zM3 11h1v1h-1zM12 11h1v1h-1zM3 12h1v1h-1zM12 12h1v1h-1zM3 13h10v1h-10zM3 14h1v1h-1zM12 14h1v1h-1z"></path>
+            <path fill="#FFFFFF" d="M3 1h1v1h-1zM3 2h1v1h-1z"></path>
+            <path fill="#B8B0CF" d="M4 3h8v1h-8zM4 14h8v1h-8z"></path>
+            <path fill="#08D9D6" d="M5 6h6v1h-6zM5 7h1v1h-1zM7 7h2v1h-2zM10 7h1v1h-1zM5 8h1v1h-1zM7 8h2v1h-2zM10 8h1v1h-1zM5 9h6v1h-6zM6 10h1v1h-1zM9 10h1v1h-1zM5 11h6v1h-6z"></path>
+            <path fill="#FF2E63" d="M5 10h1v1h-1zM10 10h1v1h-1z"></path>
+            <path class="lid" fill="#08D9D6" d="M6 7h1v1h-1zM9 7h1v1h-1z"></path>
+          </g>
+        </g>
+        <g fill="#FF2E63"><path transform="translate(8 7)" d="M1 1h2v1h-2zM5 1h2v1h-2zM0 2h8v1h-8zM0 3h8v1h-8zM0 4h8v1h-8zM1 5h6v1h-6zM2 6h4v1h-4zM3 7h2v1h-2z"></path><path transform="translate(18 7)" d="M1 1h2v1h-2zM5 1h2v1h-2zM0 2h8v1h-8zM0 3h8v1h-8zM0 4h8v1h-8zM1 5h6v1h-6zM2 6h4v1h-4zM3 7h2v1h-2z"></path><path transform="translate(28 7)" d="M1 1h2v1h-2zM5 1h2v1h-2zM0 2h8v1h-8zM0 3h8v1h-8zM0 4h8v1h-8zM1 5h6v1h-6zM2 6h4v1h-4zM3 7h2v1h-2z"></path></g>
+        <path fill="#F8F3FF" transform="translate(206 9)" d="M1 0h2v1h-2zM0 1h4v1h-4zM0 2h4v1h-4zM0 3h4v1h-4zM0 4h4v1h-4zM1 5h2v1h-2z"></path>
+        <text x="213" y="15" font-family="Silkscreen, monospace" font-size="8" fill="#F8F3FF">x12</text>
+      </svg>
+      <div aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(5,8,22,0.22) 0px, rgba(5,8,22,0.22) 1px, rgba(5,8,22,0) 1px, rgba(5,8,22,0) 3px); box-shadow: inset 0 0 40px rgba(5,8,22,0.55)"></div>
+    </div>
+    <div class="toast" role="status" style="position: absolute; left: 50%; top: 22px; height: 34px; padding: 0 14px; border-radius: 17px; background: rgba(5,8,22,0.9); border: 1px solid var(--b); display: flex; align-items: center; gap: 8px; white-space: nowrap; font-size: 13px; font-weight: 700">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--b)"><path d="M5 12l5 5 9-10"></path></svg>
+      Guardado automático
+    </div>
+  </div>
+
+  <div class="{{ ctlCls }}">
+  <button class="shoulder" aria-label="Botón L" style="left: 12px; border-radius: 24px 12px 12px 24px">L</button>
+  <button class="shoulder" aria-label="Botón R" style="right: 12px; border-radius: 12px 24px 24px 12px">R</button>
+
+  <div style="position: absolute; left: 26px; top: 470px; width: 156px; height: 156px">
+    <button class="pad" aria-label="Arriba" onClick="{{ jump }}" style="left: 52px; top: 0; width: 52px; height: 56px; border-radius: 12px 12px 4px 4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 5l9 13H3z"></path></svg></button>
+    <button class="pad" aria-label="Abajo" style="left: 52px; top: 100px; width: 52px; height: 56px; border-radius: 4px 4px 12px 12px"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 19L3 6h18z"></path></svg></button>
+    <button class="pad" aria-label="Izquierda" onClick="{{ left }}" style="left: 0; top: 52px; width: 56px; height: 52px; border-radius: 12px 4px 4px 12px"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 12l13-9v18z"></path></svg></button>
+    <button class="pad" aria-label="Derecha" onClick="{{ right }}" style="left: 100px; top: 52px; width: 56px; height: 52px; border-radius: 4px 12px 12px 4px"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 12L6 21V3z"></path></svg></button>
+    <div aria-hidden="true" style="position: absolute; left: 52px; top: 52px; width: 52px; height: 52px; background: var(--s); display: flex; align-items: center; justify-content: center"><span style="width: 20px; height: 20px; border-radius: 10px; background: var(--sd)"></span></div>
+  </div>
+
+  <button class="face face-a" aria-label="Botón A, saltar" onClick="{{ jump }}" style="left: 276px; top: 488px">A</button>
+  <button class="face face-b" aria-label="Botón B" onClick="{{ jump }}" style="left: 188px; top: 552px">B</button>
+
+  <button class="mini" aria-label="Select" style="left: 76px"><span></span></button>
+  <span class="cap" aria-hidden="true" style="left: 76px">SELECT</span>
+  <a href="Menu.dc.html" class="menu-k" aria-label="Abrir el menú de pausa" onPointerDown="{{ pickSelf }}" onClick="{{ pickSelf }}" onKeyDown="{{ pickSelf }}" style="position: absolute; left: 169px; top: 670px; width: 52px; height: 52px; box-sizing: border-box; border-radius: 26px; background: var(--s); border: 2px solid var(--a); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 0 var(--sd)">
+    <svg width="24" height="24" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true"><g transform="translate(2 1)"><path transform="translate(-0.6 0)" d="M0 0h1v1h-1zM4 0h1v1h-1zM0 1h1v1h-1zM3 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM0 3h2v1h-2zM0 4h1v1h-1zM2 4h1v1h-1zM0 5h1v1h-1zM3 5h1v1h-1zM0 6h1v1h-1zM4 6h1v1h-1z" style="fill: var(--b)"></path><path d="M0 0h1v1h-1zM4 0h1v1h-1zM0 1h1v1h-1zM3 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM0 3h2v1h-2zM0 4h1v1h-1zM2 4h1v1h-1zM0 5h1v1h-1zM3 5h1v1h-1zM0 6h1v1h-1zM4 6h1v1h-1z" style="fill: var(--a)"></path></g></svg>
+  </a>
+  <span class="cap" aria-hidden="true" style="left: 159px">MENÚ</span>
+  <button class="mini" aria-label="Start" style="left: 242px"><span></span></button>
+  <span class="cap" aria-hidden="true" style="left: 242px">START</span>
+  </div>
+
+  <div aria-hidden="true" style="position: absolute; right: 28px; top: 760px; width: 64px; height: 36px; background-image: radial-gradient(var(--s) 2.5px, transparent 3px); background-size: 9px 9px"></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+var KAIRO_SKIN_KEY = 'kairo.skin.v1';
+var KAIRO_SKIN_NAMES = {"arcade": "Kairo Arcade", "atardecer": "Atardecer", "selva": "Selva", "glaciar": "Glaciar", "volcan": "Volcán", "neon": "Neón", "oceano": "Océano", "grafito": "Grafito"};
+function kairoSkinDefault() {
+  return { skin: 'arcade', ca: '', cb: '', op: '100', sz: 'm', letters: true };
+}
+function kairoSkinRead() {
+  var d = kairoSkinDefault();
+  try {
+    var raw = window.localStorage.getItem(KAIRO_SKIN_KEY);
+    if (raw) {
+      var v = JSON.parse(raw);
+      if (v && KAIRO_SKIN_NAMES[v.skin]) {
+        d.skin = v.skin;
+        d.ca = KAIRO_SKIN_NAMES[v.ca] ? v.ca : '';
+        d.cb = KAIRO_SKIN_NAMES[v.cb] ? v.cb : '';
+        d.op = (v.op === '50' || v.op === '75') ? v.op : '100';
+        d.sz = (v.sz === 's' || v.sz === 'l') ? v.sz : 'm';
+        d.letters = v.letters !== false;
+      }
+    }
+  } catch (e) {}
+  return d;
+}
+function kairoSkinWrite(v) {
+  try { window.localStorage.setItem(KAIRO_SKIN_KEY, JSON.stringify(v)); } catch (e) {}
+  try { window.dispatchEvent(new CustomEvent('kairo-skin')); } catch (e) {}
+}
+function kairoSkinWatch(cb) {
+  var onStorage = function (e) { if (!e || e.key === null || e.key === KAIRO_SKIN_KEY) { cb(kairoSkinRead()); } };
+  var onLocal = function () { cb(kairoSkinRead()); };
+  try { window.addEventListener('storage', onStorage); window.addEventListener('kairo-skin', onLocal); } catch (e) {}
+  return function () {
+    try { window.removeEventListener('storage', onStorage); window.removeEventListener('kairo-skin', onLocal); } catch (e) {}
+  };
+}
+function kairoSkinCls(k) {
+  return 't-' + k.skin + (k.ca ? ' ca-' + k.ca : '') + (k.cb ? ' cb-' + k.cb : '');
+}
+function kairoSkinName(k) {
+  return KAIRO_SKIN_NAMES[k.skin] + (k.ca || k.cb ? ' · editada' : '');
+}
+var KAIRO_GAME_KEY = 'kairo.game.v1';
+var KAIRO_GAMES = {"anguna": {"t": "Anguna", "k": "gba", "g": "Aventura", "d": "Aventura de acción homebrew para Game Boy Advance. Importado desde Archivos.", "m": 135, "l": "Hoy", "s": 3, "f": true}, "varooom": {"t": "Varooom 3D", "k": "gba", "g": "Carreras", "d": "Carreras homebrew para Game Boy Advance. Importado desde Archivos.", "m": 0, "l": "Nunca", "s": 0, "f": false}, "alterego": {"t": "Alter Ego", "k": "nes", "g": "Puzles", "d": "Puzles homebrew para NES. Importado desde Archivos.", "m": 230, "l": "Ayer", "s": 3, "f": true}, "bossgaiden": {"t": "Super Boss Gaiden", "k": "snes", "g": "Acción", "d": "Acción homebrew para Super Nintendo. Importado desde Archivos.", "m": 130, "l": "3 días", "s": 3, "f": true}, "goodboy": {"t": "Goodboy Galaxy", "k": "gba", "g": "Plataformas", "d": "Plataformas homebrew para Game Boy Advance. Importado desde Archivos.", "m": 570, "l": "5 días", "s": 3, "f": false}, "nekotako": {"t": "Nekotako", "k": "snes", "g": "Plataformas", "d": "Plataformas homebrew para Super Nintendo. Importado desde Archivos.", "m": 0, "l": "Nunca", "s": 0, "f": false}, "micromages": {"t": "Micro Mages", "k": "nes", "g": "Plataformas", "d": "Plataformas homebrew para NES. Importado desde Archivos.", "m": 300, "l": "2 sem.", "s": 3, "f": false}, "lizard": {"t": "Lizard", "k": "nes", "g": "Aventura", "d": "Aventura homebrew para NES. Importado desde Archivos.", "m": 0, "l": "Nunca", "s": 0, "f": false}, "nova": {"t": "Nova the Squirrel", "k": "nes", "g": "Plataformas", "d": "Plataformas homebrew para NES. Importado desde Archivos.", "m": 260, "l": "1 mes", "s": 3, "f": false}};
+var KAIRO_CON = {"gba": ["GBA", "Game Boy Advance", "Jugando.dc.html"], "nes": ["NES", "NES", "JugandoNES.dc.html"], "snes": ["SNES", "Super Nintendo", "JugandoSNES.dc.html"]};
+var KAIRO_DEFAULT = {"gba": "anguna", "nes": "alterego", "snes": "bossgaiden"};
+function kairoGameHas(id) {
+  return typeof id === 'string' && Object.prototype.hasOwnProperty.call(KAIRO_GAMES, id);
+}
+function kairoGameFrom(f) {
+  return f === 'Coleccion.dc.html' ? 'Coleccion.dc.html' : 'Main.dc.html';
+}
+function kairoGameRead() {
+  var d = { id: 'anguna', from: 'Main.dc.html' };
+  try {
+    var raw = window.localStorage.getItem(KAIRO_GAME_KEY);
+    if (raw) {
+      var v = JSON.parse(raw);
+      if (v && kairoGameHas(v.id)) { d.id = v.id; d.from = kairoGameFrom(v.from); }
+    }
+  } catch (e) {}
+  return d;
+}
+function kairoGameWrite(id, from) {
+  if (!kairoGameHas(id)) { return; }
+  try { window.localStorage.setItem(KAIRO_GAME_KEY, JSON.stringify({ id: id, from: kairoGameFrom(from) })); } catch (e) {}
+  try { window.dispatchEvent(new CustomEvent('kairo-game')); } catch (e) {}
+}
+function kairoGameWatch(cb) {
+  var onStorage = function (e) { if (!e || e.key === null || e.key === KAIRO_GAME_KEY) { cb(kairoGameRead()); } };
+  var onLocal = function () { cb(kairoGameRead()); };
+  try { window.addEventListener('storage', onStorage); window.addEventListener('kairo-game', onLocal); } catch (e) {}
+  return function () {
+    try { window.removeEventListener('storage', onStorage); window.removeEventListener('kairo-game', onLocal); } catch (e) {}
+  };
+}
+function kairoGame(g, kind) {
+  var id = g && kairoGameHas(g.id) ? g.id : 'anguna';
+  if (kind && KAIRO_CON[kind] && KAIRO_GAMES[id].k !== kind) { id = KAIRO_DEFAULT[kind]; }
+  var x = KAIRO_GAMES[id];
+  var c = KAIRO_CON[x.k];
+  return { id: id, title: x.t, kind: x.k, con: c[0], conFull: c[1], play: c[2], genre: x.g, desc: x.d,
+    min: x.m, last: x.l, states: x.s, fav: x.f, from: kairoGameFrom(g && g.from) };
+}
+function kairoPick(id, from) {
+  return function (e) {
+    if (e && e.type === 'keydown' && e.key !== 'Enter') { return; }
+    kairoGameWrite(id, from);
+  };
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { x: 56, facing: 1, jumps: 0, speed: 0 };
+    this.state.kskin = kairoSkinRead();
+    this.state.kgame = kairoGameRead();
+  }
+  componentDidMount() {
+    var self = this;
+    this.kairoUnwatch = kairoSkinWatch(function (k) { self.setState({ kskin: k }); });
+    this.kairoGameUnwatch = kairoGameWatch(function (g) { self.setState({ kgame: g }); });
+  }
+  componentWillUnmount() {
+    if (this.kairoUnwatch) { this.kairoUnwatch(); }
+    if (this.kairoGameUnwatch) { this.kairoGameUnwatch(); }
+  }
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var speeds = ['1x', '2x', '4x'];
+    var spriteT = s.facing > 0
+      ? 'translate(' + s.x + ' 110)'
+      : 'translate(' + (s.x + 16) + ' 110) scale(-1 1)';
+    var move = function (dx) {
+      var nx = Math.max(4, Math.min(220, self.state.x + dx));
+      self.setState({ x: nx, facing: dx > 0 ? 1 : -1 });
+    };
+    var kg = kairoGame(this.state.kgame, 'gba');
+    return {
+      skinCls: kairoSkinCls(this.state.kskin),
+      skinName: kairoSkinName(this.state.kskin),
+      ctlCls: 'ctl op-' + this.state.kskin.op + ' sz-' + this.state.kskin.sz + (this.state.kskin.letters ? '' : ' lt-off'),
+      gTitle: kg.title,
+      pickSelf: kairoPick(kg.id, kg.from),
+      spriteT: spriteT,
+      jumpCls: s.jumps === 0 ? '' : (s.jumps % 2 === 1 ? 'jump-a' : 'jump-b'),
+      left: function () { move(-14); },
+      right: function () { move(14); },
+      jump: function () { self.setState({ jumps: self.state.jumps + 1 }); },
+      speedLabel: speeds[s.speed],
+      speedAria: 'Avance rápido: ' + speeds[s.speed] + '. Toca para cambiar',
+      cycleSpeed: function () { self.setState({ speed: (self.state.speed + 1) % speeds.length }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

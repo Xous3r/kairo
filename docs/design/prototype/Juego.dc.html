@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Kairo · Ficha del juego</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;family=Silkscreen:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+.t-arcade{--bg:#050816;--a:#FF2E63;--ad:#A3103A;--ai:#FF6B8F;--aon:#330818;--al:#FF7A9C;--a0:#FF2E63;--b:#08D9D6;--b0:#08D9D6;--bd:#068F8D;--s:#252A34;--sd:#12161F;--ln:#3B4150;--lo:#6B7085;--t:#F8F3FF;--m:#A5A1BA}
+.t-atardecer{--bg:#120A1A;--a:#FF7A2F;--ad:#B84A0E;--ai:#FF7A2F;--aon:#42200C;--al:#FFA572;--a0:#FF7A2F;--b:#C69CFF;--b0:#C69CFF;--bd:#7E52C9;--s:#2C2333;--sd:#17111C;--ln:#433A47;--lo:#786E75;--t:#FFF4EA;--m:#B9AAB8}
+.t-selva{--bg:#04140D;--a:#FFB21E;--ad:#A86C00;--ai:#FFB21E;--aon:#422E08;--al:#FFCB66;--a0:#FFB21E;--b:#3DF2A0;--b0:#3DF2A0;--bd:#12A065;--s:#1C2C25;--sd:#0C1712;--ln:#33433C;--lo:#687870;--t:#F0FFF6;--m:#9DB8AB}
+.t-glaciar{--bg:#040E1C;--a:#4F8DFF;--ad:#1F55C2;--ai:#4F8DFF;--aon:#13223D;--al:#87B1FF;--a0:#4F8DFF;--b:#A6F0FF;--b0:#A6F0FF;--bd:#4FB2CC;--s:#1A2638;--sd:#0B1320;--ln:#323D4E;--lo:#687280;--t:#F2F8FF;--m:#9DB0C6}
+.t-volcan{--bg:#150707;--a:#FF4122;--ad:#A8200A;--ai:#FF4526;--aon:#380E07;--al:#FF7E69;--a0:#FF4122;--b:#FFD23F;--b0:#FFD23F;--bd:#B38A00;--s:#301E1D;--sd:#1A0F0E;--ln:#473534;--lo:#7B6B68;--t:#FFF3EE;--m:#C4A7A2}
+.t-neon{--bg:#0B0616;--a:#C24DFF;--ad:#7A1FB8;--ai:#C454FF;--aon:#270F33;--al:#D686FF;--a0:#C24DFF;--b:#C8FF3C;--b0:#C8FF3C;--bd:#82AD10;--s:#251E34;--sd:#120E1C;--ln:#3D364A;--lo:#726C7D;--t:#FBF7FF;--m:#ADA3C0}
+.t-oceano{--bg:#021417;--a:#FF7559;--ad:#B8432C;--ai:#FF7559;--aon:#421E17;--al:#FFA18E;--a0:#FF7559;--b:#2FE3CF;--b0:#2FE3CF;--bd:#13968A;--s:#15292D;--sd:#081619;--ln:#2D4144;--lo:#637678;--t:#EEFFFC;--m:#9DB9B6}
+.t-grafito{--bg:#0B0B0E;--a:#F2F2F5;--ad:#9A9AA5;--ai:#F2F2F5;--aon:#3F3F40;--al:#F6F6F8;--a0:#F2F2F5;--b:#9CA3B4;--b0:#9CA3B4;--bd:#5E6575;--s:#242429;--sd:#121215;--ln:#3C3C40;--lo:#717175;--t:#FAFAFB;--m:#A5A5AE}
+.ca-arcade{--a:#FF2E63;--ad:#A3103A;--ai:#FF6B8F;--aon:#330818;--al:#FF7A9C}
+.ca-atardecer{--a:#FF7A2F;--ad:#B84A0E;--ai:#FF7A2F;--aon:#42200C;--al:#FFA572}
+.ca-selva{--a:#FFB21E;--ad:#A86C00;--ai:#FFB21E;--aon:#422E08;--al:#FFCB66}
+.ca-glaciar{--a:#4F8DFF;--ad:#1F55C2;--ai:#4F8DFF;--aon:#13223D;--al:#87B1FF}
+.ca-volcan{--a:#FF4122;--ad:#A8200A;--ai:#FF4526;--aon:#380E07;--al:#FF7E69}
+.ca-neon{--a:#C24DFF;--ad:#7A1FB8;--ai:#C454FF;--aon:#270F33;--al:#D686FF}
+.ca-oceano{--a:#FF7559;--ad:#B8432C;--ai:#FF7559;--aon:#421E17;--al:#FFA18E}
+.ca-grafito{--a:#F2F2F5;--ad:#9A9AA5;--ai:#F2F2F5;--aon:#3F3F40;--al:#F6F6F8}
+.cb-arcade{--b:#08D9D6;--bd:#068F8D}
+.cb-atardecer{--b:#C69CFF;--bd:#7E52C9}
+.cb-selva{--b:#3DF2A0;--bd:#12A065}
+.cb-glaciar{--b:#A6F0FF;--bd:#4FB2CC}
+.cb-volcan{--b:#FFD23F;--bd:#B38A00}
+.cb-neon{--b:#C8FF3C;--bd:#82AD10}
+.cb-oceano{--b:#2FE3CF;--bd:#13968A}
+.cb-grafito{--b:#9CA3B4;--bd:#5E6575}
+body{margin:0;background:#050816}
+a{color:var(--b);text-decoration:none}a:hover{color:var(--t)}
+button{font-family:inherit}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer;transition:transform .16s cubic-bezier(.2,.8,.2,1),box-shadow .16s cubic-bezier(.2,.8,.2,1),background-color .2s ease,border-color .2s ease,color .2s ease}
+button:active,a:active{transform:scale(.96)}
+:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+.scroll{scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.arcade{box-shadow:0 5px 0 var(--ad)}
+.arcade:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ad)}
+.dots{background-image:radial-gradient(rgba(5,8,22,.16) 1.2px,transparent 1.5px);background-size:7px 7px}
+.fav[aria-pressed="true"] .heart{fill:var(--a);stroke:var(--a)}
+.tabbtn{flex:1;height:44px;border:0;border-radius:12px;background:transparent;color:var(--m);font-size:14px;font-weight:800}
+.tabbtn:hover{color:var(--t)}
+.tabbtn[aria-selected="true"]{background:var(--b);color:var(--bg)}
+.rail{display:flex;gap:12px;overflow-x:auto;margin:0 -20px;padding:2px 20px 8px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.state{flex:0 0 140px;box-sizing:border-box;padding:8px;border-radius:16px;background:var(--s);color:var(--t);display:flex;flex-direction:column;gap:8px;scroll-snap-align:start}
+.state:hover{color:var(--t)}
+.row{min-height:56px;padding:0 14px;display:flex;align-items:center;gap:12px;color:var(--t);font-size:15px;font-weight:600}
+.row:hover{color:var(--t)}
+.switch{position:relative;flex-shrink:0;width:52px;height:32px;box-sizing:border-box;border-radius:16px;border:2px solid var(--lo);padding:0;background:var(--bg)}
+.switch::before{content:"";position:absolute;inset:-8px}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:11px;background:var(--t);transition:transform .22s cubic-bezier(.2,.8,.2,1),background-color .2s ease}
+.switch[aria-checked="true"]{background:var(--b);border-color:var(--b)}
+.switch[aria-checked="true"]::after{transform:translateX(20px);background:var(--bg)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.rise{animation:rise .6s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes drop{0%{transform:translateY(-190px)}70%{transform:translateY(6px)}100%{transform:translateY(0)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.spawn{animation:drop .75s cubic-bezier(.3,1.2,.5,1) .15s backwards,bob 1.4s steps(2,jump-none) .9s infinite}
+@keyframes blink{0%,91%,100%{opacity:0}93%,97%{opacity:1}}
+.lid{animation:blink 4.2s steps(1,end) infinite}
+@keyframes drift{from{transform:translateX(-120px)}to{transform:translateX(430px)}}
+.drift{animation:drift 30s linear infinite}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.gcon-gba{background:var(--a)}.gcon-nes{background:var(--b)}.gcon-snes{background:var(--t)}
+</style>
+</helmet>
+<div class="{{ skinCls }}" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: var(--bg); font-family: Manrope, system-ui, sans-serif; color: var(--t)">
+  <div class="scroll" style="position: absolute; inset: 0; overflow-y: auto; box-sizing: border-box; padding-bottom: 130px">
+
+    <div class="dots" style="position: relative; height: 350px; overflow: hidden; background-color: var(--a)">
+      <svg aria-hidden="true" class="drift" width="96" height="30" viewBox="0 0 16 5" shape-rendering="crispEdges" style="position: absolute; left: 0; top: 128px; animation-delay: -9s"><path d="M4 0h6v1h-6zM2 1h10v1h-10zM0 2h16v1h-16zM1 3h14v1h-14zM3 4h10v1h-10z" style="fill: var(--al)"></path></svg>
+      <svg aria-hidden="true" class="drift" width="72" height="24" viewBox="0 0 12 4" shape-rendering="crispEdges" style="position: absolute; left: 0; top: 196px; animation-duration: 42s; animation-delay: -30s"><path d="M3 0h6v1h-6zM1 1h10v1h-10zM0 2h12v1h-12zM2 3h8v1h-8z" style="fill: var(--al)"></path></svg>
+      <svg aria-hidden="true" width="390" height="60" viewBox="0 0 39 6" shape-rendering="crispEdges" style="position: absolute; left: 0; bottom: 0"><path d="M0 6V3H4V4H7V3H9V2H11V4H29V3H31V2H33V3H35V4H37V3H39V6Z" style="fill: var(--bg)"></path><path d="M0 3h4v0.4h-4zM4 4h3v0.4h-3zM7 3h2v0.4h-2zM9 2h2v0.4h-2zM11 4h18v0.4h-18zM29 3h2v0.4h-2zM31 2h2v0.4h-2zM33 3h2v0.4h-2zM35 4h2v0.4h-2zM37 3h2v0.4h-2z" style="fill: var(--b)"></path></svg>
+      <div aria-hidden="true" class="spawn" style="position: absolute; left: 99px; bottom: 20px; width: 192px; height: 216px">
+        <svg width="192" height="216" viewBox="0 0 16 18" shape-rendering="crispEdges">
+          <path d="M2 0h10v1h-10zM2 1h1v1h-1zM12 1h1v1h-1zM2 2h1v1h-1zM13 2h1v1h-1zM2 3h1v1h-1zM13 3h1v1h-1zM2 4h1v1h-1zM13 4h1v1h-1zM2 5h1v1h-1zM4 5h8v1h-8zM13 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM1 8h2v1h-2zM4 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM13 8h2v1h-2zM2 9h1v1h-1zM4 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM7 10h2v1h-2zM11 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM11 11h1v1h-1zM13 11h1v1h-1zM2 12h1v1h-1zM4 12h8v1h-8zM13 12h1v1h-1zM2 13h1v1h-1zM13 13h1v1h-1zM2 14h1v1h-1zM13 14h1v1h-1zM2 15h12v1h-12zM4 16h2v1h-2zM10 16h2v1h-2zM3 17h3v1h-3zM10 17h3v1h-3z" style="fill: var(--bg)"></path>
+          <path fill="#ECE6F7" d="M4 1h8v1h-8zM4 2h9v1h-9zM3 3h1v1h-1zM12 3h1v1h-1zM3 4h10v1h-10zM3 5h1v1h-1zM12 5h1v1h-1zM3 6h1v1h-1zM12 6h1v1h-1zM3 7h1v1h-1zM12 7h1v1h-1zM3 8h1v1h-1zM12 8h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM3 10h1v1h-1zM12 10h1v1h-1zM3 11h1v1h-1zM12 11h1v1h-1zM3 12h1v1h-1zM12 12h1v1h-1zM3 13h10v1h-10zM3 14h1v1h-1zM12 14h1v1h-1z"></path>
+          <path fill="#FFFFFF" d="M3 1h1v1h-1zM3 2h1v1h-1z"></path>
+          <path fill="#B8B0CF" d="M4 3h8v1h-8zM4 14h8v1h-8z"></path>
+          <path d="M5 6h6v1h-6zM5 7h1v1h-1zM7 7h2v1h-2zM10 7h1v1h-1zM5 8h1v1h-1zM7 8h2v1h-2zM10 8h1v1h-1zM5 9h6v1h-6zM6 10h1v1h-1zM9 10h1v1h-1zM5 11h6v1h-6z" style="fill: var(--b)"></path>
+          <path d="M5 10h1v1h-1zM10 10h1v1h-1z" style="fill: var(--a)"></path>
+          <path class="lid" d="M6 7h1v1h-1zM9 7h1v1h-1z" style="fill: var(--b)"></path>
+        </svg>
+      </div>
+      <a href="{{ backHref }}" aria-label="{{ backAria }}" style="position: absolute; left: 16px; top: 54px; width: 44px; height: 44px; border-radius: 22px; background: var(--bg); color: var(--t); display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg>
+      </a>
+      <button class="fav" aria-label="Favorito" aria-pressed="{{ fav }}" onClick="{{ toggleFav }}" style="position: absolute; right: 16px; top: 54px; width: 44px; height: 44px; border-radius: 22px; border: 0; background: var(--bg); color: var(--t); display: flex; align-items: center; justify-content: center">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path class="heart" fill="none" stroke-width="2.2" stroke-linejoin="round" d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z" style="stroke: var(--t)"></path></svg>
+      </button>
+    </div>
+
+    <div style="padding: 8px 20px 0; display: flex; flex-direction: column; gap: 18px">
+      <div class="rise" style="display: flex; flex-direction: column; gap: 10px; animation-delay: 120ms">
+        <div style="display: flex; gap: 8px; flex-wrap: wrap">
+          <span class="{{ conCls }}" style="height: 28px; padding: 0 10px; border-radius: 8px; color: var(--bg); font-family: Silkscreen, monospace; font-size: 12px; display: flex; align-items: center">{{ conName }}</span>
+          <span style="height: 28px; padding: 0 10px; box-sizing: border-box; border-radius: 8px; border: 1.5px solid var(--ln); color: var(--t); font-size: 13px; font-weight: 700; display: flex; align-items: center">{{ genre }}</span>
+          <span style="height: 28px; padding: 0 10px; box-sizing: border-box; border-radius: 8px; border: 1.5px solid var(--ln); color: var(--t); font-size: 13px; font-weight: 700; display: flex; align-items: center">Homebrew</span>
+        </div>
+        <h1 style="margin: 0; font-family: 'Chakra Petch', sans-serif; font-size: 38px; font-weight: 700; line-height: 1">{{ gTitle }}</h1>
+        <p style="margin: 0; font-size: 15px; line-height: 1.5; color: var(--m)">{{ desc }}</p>
+      </div>
+
+      <div class="rise" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; animation-delay: 180ms">
+        <div style="padding: 12px; border-radius: 18px; background: var(--s); display: flex; flex-direction: column; gap: 2px">
+          <span style="font-family: 'Chakra Petch', sans-serif; font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums">{{ hours }}</span>
+          <span style="font-size: 12px; font-weight: 600; color: var(--m)">horas jugadas</span>
+        </div>
+        <div style="padding: 12px; border-radius: 18px; background: var(--s); display: flex; flex-direction: column; gap: 2px">
+          <span style="font-family: 'Chakra Petch', sans-serif; font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums">{{ states }}</span>
+          <span style="font-size: 12px; font-weight: 600; color: var(--m)">{{ statesLabel }}</span>
+        </div>
+        <div style="padding: 12px; border-radius: 18px; background: var(--s); display: flex; flex-direction: column; gap: 2px">
+          <span style="font-family: 'Chakra Petch', sans-serif; font-size: 22px; font-weight: 700">{{ last }}</span>
+          <span style="font-size: 12px; font-weight: 600; color: var(--m)">última partida</span>
+        </div>
+      </div>
+
+      <div class="rise" style="display: flex; flex-direction: column; gap: 14px; animation-delay: 240ms">
+        <div role="tablist" aria-label="Secciones del juego" style="display: flex; gap: 4px; padding: 4px; border-radius: 16px; background: var(--s)">
+          <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3">
+            <button role="tab" class="tabbtn" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}">{{ t.label }}</button>
+          </sc-for>
+        </div>
+
+        <sc-if value="{{ showStates }}" hint-placeholder-val="{{ true }}">
+          <div class="rise rail" role="tabpanel" aria-label="Estados guardados" style="animation-duration: .35s">
+            <a href="{{ playHref }}" class="state" aria-label="Cargar estado automático de hoy a las 14:02">
+              <svg width="124" height="83" viewBox="0 0 240 160" shape-rendering="crispEdges" aria-hidden="true" style="border-radius: 10px; display: block">
+                <rect width="240" height="160" fill="#0B1233"></rect><rect y="80" width="240" height="40" fill="#24205C"></rect>
+                <path fill="#1A2040" d="M0 128V104H8V100H16V96H24V92H32V88H40V92H48V96H56V100H64V96H72V92H80V88H88V84H96V88H104V92H112V96H120V100H128V104H136V100H144V96H152V92H160V96H168V100H176V104H184V108H192V104H200V100H208V96H216V100H224V104H232V108H240V128Z"></path>
+                <path fill="#252A34" d="M0 128V116H8V112H16V112H24V108H32V104H40V108H48V112H56V116H64V112H72V108H80V108H88V112H96V116H104V120H112V116H120V112H128V108H136V104H144V108H152V112H160V116H168V120H176V116H184V112H192V112H200V116H208V120H216V116H224V112H232V116H240V128Z"></path>
+                <rect y="128" width="240" height="32" fill="#141A2E"></rect><rect y="128" width="240" height="4" fill="#08D9D6"></rect>
+                <g transform="translate(64 92) scale(2)"><path fill="#050816" d="M2 0h10v1h-10zM2 1h1v14h-1zM13 2h1v13h-1zM2 15h12v1h-12zM3 17h3v1h-3zM10 17h3v1h-3zM4 16h2v1h-2zM10 16h2v1h-2z"></path><path fill="#ECE6F7" d="M3 1h9v14h-9zM12 2h1v13h-1z"></path><path fill="#08D9D6" d="M5 6h6v6h-6z"></path><path fill="#050816" d="M6 7h1v2h-1zM9 7h1v2h-1z"></path></g>
+              </svg>
+              <span style="display: flex; align-items: center; gap: 6px">
+                <span style="padding: 3px 6px; border-radius: 6px; background: var(--b); color: var(--bg); font-family: Silkscreen, monospace; font-size: 11px; line-height: 1">AUTO</span>
+                <span style="font-size: 12px; font-weight: 700; color: var(--m)">Hoy 14:02</span>
+              </span>
+            </a>
+            <a href="{{ playHref }}" class="state" aria-label="Cargar ranura 1, hoy a las 13:40">
+              <svg width="124" height="83" viewBox="0 0 240 160" shape-rendering="crispEdges" aria-hidden="true" style="border-radius: 10px; display: block">
+                <rect width="240" height="160" fill="#2A1550"></rect><rect y="80" width="240" height="40" fill="#8A2366"></rect>
+                <path fill="#4A2068" d="M0 128V104H8V100H16V96H24V92H32V88H40V92H48V96H56V100H64V96H72V92H80V88H88V84H96V88H104V92H112V96H120V100H128V104H136V100H144V96H152V92H160V96H168V100H176V104H184V108H192V104H200V100H208V96H216V100H224V104H232V108H240V128Z"></path>
+                <path fill="#252A34" d="M0 128V116H8V112H16V112H24V108H32V104H40V108H48V112H56V116H64V112H72V108H80V108H88V112H96V116H104V120H112V116H120V112H128V108H136V104H144V108H152V112H160V116H168V120H176V116H184V112H192V112H200V116H208V120H216V116H224V112H232V116H240V128Z"></path>
+                <rect y="128" width="240" height="32" fill="#141A2E"></rect><rect y="128" width="240" height="4" fill="#08D9D6"></rect>
+                <g transform="translate(150 92) scale(2)"><path fill="#050816" d="M2 0h10v1h-10zM2 1h1v14h-1zM13 2h1v13h-1zM2 15h12v1h-12zM3 17h3v1h-3zM10 17h3v1h-3zM4 16h2v1h-2zM10 16h2v1h-2z"></path><path fill="#ECE6F7" d="M3 1h9v14h-9zM12 2h1v13h-1z"></path><path fill="#08D9D6" d="M5 6h6v6h-6z"></path><path fill="#050816" d="M6 7h1v2h-1zM9 7h1v2h-1z"></path></g>
+              </svg>
+              <span style="display: flex; align-items: center; gap: 6px">
+                <span style="padding: 3px 6px; border-radius: 6px; background: var(--t); color: var(--bg); font-family: Silkscreen, monospace; font-size: 11px; line-height: 1">R1</span>
+                <span style="font-size: 12px; font-weight: 700; color: var(--m)">Hoy 13:40</span>
+              </span>
+            </a>
+            <a href="{{ playHref }}" class="state" aria-label="Cargar ranura 2, ayer a las 22:15">
+              <svg width="124" height="83" viewBox="0 0 240 160" shape-rendering="crispEdges" aria-hidden="true" style="border-radius: 10px; display: block">
+                <rect width="240" height="160" fill="#062A33"></rect><rect y="80" width="240" height="40" fill="#0B4A52"></rect>
+                <path fill="#0E5961" d="M0 128V104H8V100H16V96H24V92H32V88H40V92H48V96H56V100H64V96H72V92H80V88H88V84H96V88H104V92H112V96H120V100H128V104H136V100H144V96H152V92H160V96H168V100H176V104H184V108H192V104H200V100H208V96H216V100H224V104H232V108H240V128Z"></path>
+                <path fill="#123038" d="M0 128V116H8V112H16V112H24V108H32V104H40V108H48V112H56V116H64V112H72V108H80V108H88V112H96V116H104V120H112V116H120V112H128V108H136V104H144V108H152V112H160V116H168V120H176V116H184V112H192V112H200V116H208V120H216V116H224V112H232V116H240V128Z"></path>
+                <rect y="128" width="240" height="32" fill="#141A2E"></rect><rect y="128" width="240" height="4" fill="#FF2E63"></rect>
+                <g transform="translate(104 92) scale(2)"><path fill="#050816" d="M2 0h10v1h-10zM2 1h1v14h-1zM13 2h1v13h-1zM2 15h12v1h-12zM3 17h3v1h-3zM10 17h3v1h-3zM4 16h2v1h-2zM10 16h2v1h-2z"></path><path fill="#ECE6F7" d="M3 1h9v14h-9zM12 2h1v13h-1z"></path><path fill="#08D9D6" d="M5 6h6v6h-6z"></path><path fill="#050816" d="M6 7h1v2h-1zM9 7h1v2h-1z"></path></g>
+              </svg>
+              <span style="display: flex; align-items: center; gap: 6px">
+                <span style="padding: 3px 6px; border-radius: 6px; background: var(--t); color: var(--bg); font-family: Silkscreen, monospace; font-size: 11px; line-height: 1">R2</span>
+                <span style="font-size: 12px; font-weight: 700; color: var(--m)">Ayer 22:15</span>
+              </span>
+            </a>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ showNoStates }}" hint-placeholder-val="{{ false }}">
+          <div class="rise" role="tabpanel" aria-label="Estados guardados" style="padding: 16px; border-radius: 18px; background: var(--s); display: flex; flex-direction: column; gap: 4px; animation-duration: .35s">
+            <span style="font-size: 15px; font-weight: 700">Todavía no hay estados guardados</span>
+            <span style="font-size: 14px; line-height: 1.5; color: var(--m)">Cuando juegues, Kairo guarda tu avance solo. También puedes guardar desde la pausa.</span>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ showAjustes }}" hint-placeholder-val="{{ false }}">
+          <div class="rise" role="tabpanel" aria-label="Ajustes de este juego" style="border-radius: 18px; background: var(--s); display: flex; flex-direction: column; animation-duration: .35s">
+            <a href="Skins.dc.html" class="row" style="border-bottom: 1px solid rgba(248,243,255,0.07)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--b)"><rect x="2" y="7" width="20" height="11" rx="5"></rect><path d="M7 10.5v4M5 12.5h4"></path></svg>
+              <span style="flex: 1">Skin del control</span><span style="font-size: 14px; color: var(--m)">{{ skinName }}</span>
+            </a>
+            <a href="Ajustes.dc.html" class="row" style="border-bottom: 1px solid rgba(248,243,255,0.07)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--b)"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>
+              <span style="flex: 1">Filtro de pantalla</span><span style="font-size: 14px; color: var(--m)">{{ fxName }}</span>
+            </a>
+            <a href="Ajustes.dc.html" class="row" style="border-bottom: 1px solid rgba(248,243,255,0.07)">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linejoin="round" aria-hidden="true" style="stroke: var(--b)"><path d="M4 6l7 6-7 6zM13 6l7 6-7 6z"></path></svg>
+              <span style="flex: 1">Velocidad al iniciar</span><span style="font-size: 14px; color: var(--m)">1x</span>
+            </a>
+            <a href="Ajustes.dc.html" class="row">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="stroke: var(--b)"><rect x="7" y="2" width="10" height="20" rx="2"></rect><path d="M11 18h2"></path></svg>
+              <span style="flex: 1">Control</span><span style="font-size: 14px; color: var(--m)">Táctil y mando</span>
+            </a>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ showTrucos }}" hint-placeholder-val="{{ false }}">
+          <div class="rise" role="tabpanel" aria-label="Trucos" style="display: flex; flex-direction: column; gap: 10px; animation-duration: .35s">
+            <div style="border-radius: 18px; background: var(--s); display: flex; flex-direction: column">
+              <div class="row" style="border-bottom: 1px solid rgba(248,243,255,0.07)">
+                <span style="flex: 1; display: flex; flex-direction: column"><span>Vida infinita</span><span style="font-size: 12px; font-weight: 600; color: var(--m); font-family: Silkscreen, monospace">{{ cheatA }}</span></span>
+                <button role="switch" class="switch" aria-label="Vida infinita" aria-checked="{{ cheatLife }}" onClick="{{ toggleLife }}"></button>
+              </div>
+              <div class="row">
+                <span style="flex: 1; display: flex; flex-direction: column"><span>Dinero al máximo</span><span style="font-size: 12px; font-weight: 600; color: var(--m); font-family: Silkscreen, monospace">{{ cheatB }}</span></span>
+                <button role="switch" class="switch" aria-label="Dinero al máximo" aria-checked="{{ cheatMoney }}" onClick="{{ toggleMoney }}"></button>
+              </div>
+            </div>
+            <button style="height: 48px; border-radius: 16px; border: 1.5px dashed var(--b); background: transparent; color: var(--b); font-size: 15px; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 8px">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+              Agregar código
+            </button>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; box-sizing: border-box; padding: 14px 20px 34px; background: var(--bg); border-top: 1px solid rgba(248,243,255,0.08)">
+    <a href="{{ playHref }}" class="arcade" style="height: 56px; border-radius: 18px; background: var(--a); color: var(--bg); display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 18px; font-weight: 800">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="fill: var(--bg)"><path d="M7 4v16l13-8z"></path></svg>
+      Jugar
+    </a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+var KAIRO_SKIN_KEY = 'kairo.skin.v1';
+var KAIRO_SKIN_NAMES = {"arcade": "Kairo Arcade", "atardecer": "Atardecer", "selva": "Selva", "glaciar": "Glaciar", "volcan": "Volcán", "neon": "Neón", "oceano": "Océano", "grafito": "Grafito"};
+function kairoSkinDefault() {
+  return { skin: 'arcade', ca: '', cb: '', op: '100', sz: 'm', letters: true };
+}
+function kairoSkinRead() {
+  var d = kairoSkinDefault();
+  try {
+    var raw = window.localStorage.getItem(KAIRO_SKIN_KEY);
+    if (raw) {
+      var v = JSON.parse(raw);
+      if (v && KAIRO_SKIN_NAMES[v.skin]) {
+        d.skin = v.skin;
+        d.ca = KAIRO_SKIN_NAMES[v.ca] ? v.ca : '';
+        d.cb = KAIRO_SKIN_NAMES[v.cb] ? v.cb : '';
+        d.op = (v.op === '50' || v.op === '75') ? v.op : '100';
+        d.sz = (v.sz === 's' || v.sz === 'l') ? v.sz : 'm';
+        d.letters = v.letters !== false;
+      }
+    }
+  } catch (e) {}
+  return d;
+}
+function kairoSkinWrite(v) {
+  try { window.localStorage.setItem(KAIRO_SKIN_KEY, JSON.stringify(v)); } catch (e) {}
+  try { window.dispatchEvent(new CustomEvent('kairo-skin')); } catch (e) {}
+}
+function kairoSkinWatch(cb) {
+  var onStorage = function (e) { if (!e || e.key === null || e.key === KAIRO_SKIN_KEY) { cb(kairoSkinRead()); } };
+  var onLocal = function () { cb(kairoSkinRead()); };
+  try { window.addEventListener('storage', onStorage); window.addEventListener('kairo-skin', onLocal); } catch (e) {}
+  return function () {
+    try { window.removeEventListener('storage', onStorage); window.removeEventListener('kairo-skin', onLocal); } catch (e) {}
+  };
+}
+function kairoSkinCls(k) {
+  return 't-' + k.skin + (k.ca ? ' ca-' + k.ca : '') + (k.cb ? ' cb-' + k.cb : '');
+}
+function kairoSkinName(k) {
+  return KAIRO_SKIN_NAMES[k.skin] + (k.ca || k.cb ? ' · editada' : '');
+}
+var KAIRO_GAME_KEY = 'kairo.game.v1';
+var KAIRO_GAMES = {"anguna": {"t": "Anguna", "k": "gba", "g": "Aventura", "d": "Aventura de acción homebrew para Game Boy Advance. Importado desde Archivos.", "m": 135, "l": "Hoy", "s": 3, "f": true}, "varooom": {"t": "Varooom 3D", "k": "gba", "g": "Carreras", "d": "Carreras homebrew para Game Boy Advance. Importado desde Archivos.", "m": 0, "l": "Nunca", "s": 0, "f": false}, "alterego": {"t": "Alter Ego", "k": "nes", "g": "Puzles", "d": "Puzles homebrew para NES. Importado desde Archivos.", "m": 230, "l": "Ayer", "s": 3, "f": true}, "bossgaiden": {"t": "Super Boss Gaiden", "k": "snes", "g": "Acción", "d": "Acción homebrew para Super Nintendo. Importado desde Archivos.", "m": 130, "l": "3 días", "s": 3, "f": true}, "goodboy": {"t": "Goodboy Galaxy", "k": "gba", "g": "Plataformas", "d": "Plataformas homebrew para Game Boy Advance. Importado desde Archivos.", "m": 570, "l": "5 días", "s": 3, "f": false}, "nekotako": {"t": "Nekotako", "k": "snes", "g": "Plataformas", "d": "Plataformas homebrew para Super Nintendo. Importado desde Archivos.", "m": 0, "l": "Nunca", "s": 0, "f": false}, "micromages": {"t": "Micro Mages", "k": "nes", "g": "Plataformas", "d": "Plataformas homebrew para NES. Importado desde Archivos.", "m": 300, "l": "2 sem.", "s": 3, "f": false}, "lizard": {"t": "Lizard", "k": "nes", "g": "Aventura", "d": "Aventura homebrew para NES. Importado desde Archivos.", "m": 0, "l": "Nunca", "s": 0, "f": false}, "nova": {"t": "Nova the Squirrel", "k": "nes", "g": "Plataformas", "d": "Plataformas homebrew para NES. Importado desde Archivos.", "m": 260, "l": "1 mes", "s": 3, "f": false}};
+var KAIRO_CON = {"gba": ["GBA", "Game Boy Advance", "Jugando.dc.html"], "nes": ["NES", "NES", "JugandoNES.dc.html"], "snes": ["SNES", "Super Nintendo", "JugandoSNES.dc.html"]};
+var KAIRO_DEFAULT = {"gba": "anguna", "nes": "alterego", "snes": "bossgaiden"};
+function kairoGameHas(id) {
+  return typeof id === 'string' && Object.prototype.hasOwnProperty.call(KAIRO_GAMES, id);
+}
+function kairoGameFrom(f) {
+  return f === 'Coleccion.dc.html' ? 'Coleccion.dc.html' : 'Main.dc.html';
+}
+function kairoGameRead() {
+  var d = { id: 'anguna', from: 'Main.dc.html' };
+  try {
+    var raw = window.localStorage.getItem(KAIRO_GAME_KEY);
+    if (raw) {
+      var v = JSON.parse(raw);
+      if (v && kairoGameHas(v.id)) { d.id = v.id; d.from = kairoGameFrom(v.from); }
+    }
+  } catch (e) {}
+  return d;
+}
+function kairoGameWrite(id, from) {
+  if (!kairoGameHas(id)) { return; }
+  try { window.localStorage.setItem(KAIRO_GAME_KEY, JSON.stringify({ id: id, from: kairoGameFrom(from) })); } catch (e) {}
+  try { window.dispatchEvent(new CustomEvent('kairo-game')); } catch (e) {}
+}
+function kairoGameWatch(cb) {
+  var onStorage = function (e) { if (!e || e.key === null || e.key === KAIRO_GAME_KEY) { cb(kairoGameRead()); } };
+  var onLocal = function () { cb(kairoGameRead()); };
+  try { window.addEventListener('storage', onStorage); window.addEventListener('kairo-game', onLocal); } catch (e) {}
+  return function () {
+    try { window.removeEventListener('storage', onStorage); window.removeEventListener('kairo-game', onLocal); } catch (e) {}
+  };
+}
+function kairoGame(g, kind) {
+  var id = g && kairoGameHas(g.id) ? g.id : 'anguna';
+  if (kind && KAIRO_CON[kind] && KAIRO_GAMES[id].k !== kind) { id = KAIRO_DEFAULT[kind]; }
+  var x = KAIRO_GAMES[id];
+  var c = KAIRO_CON[x.k];
+  return { id: id, title: x.t, kind: x.k, con: c[0], conFull: c[1], play: c[2], genre: x.g, desc: x.d,
+    min: x.m, last: x.l, states: x.s, fav: x.f, from: kairoGameFrom(g && g.from) };
+}
+function kairoPick(id, from) {
+  return function (e) {
+    if (e && e.type === 'keydown' && e.key !== 'Enter') { return; }
+    kairoGameWrite(id, from);
+  };
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tab: 'estados', favs: {}, life: true, money: false };
+    this.state.kskin = kairoSkinRead();
+    this.state.kgame = kairoGameRead();
+  }
+  componentDidMount() {
+    var self = this;
+    this.kairoUnwatch = kairoSkinWatch(function (k) { self.setState({ kskin: k }); });
+    this.kairoGameUnwatch = kairoGameWatch(function (g) { self.setState({ kgame: g }); });
+  }
+  componentWillUnmount() {
+    if (this.kairoUnwatch) { this.kairoUnwatch(); }
+    if (this.kairoGameUnwatch) { this.kairoGameUnwatch(); }
+  }
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    var defs = [['estados', 'Estados'], ['ajustes', 'Ajustes'], ['trucos', 'Trucos']];
+    var tabs = defs.map(function (d) {
+      return {
+        label: d[1],
+        sel: s.tab === d[0] ? 'true' : 'false',
+        pick: function () { self.setState({ tab: d[0] }); }
+      };
+    });
+    var kg = kairoGame(this.state.kgame);
+    var kgFav = Object.prototype.hasOwnProperty.call(s.favs, kg.id) ? s.favs[kg.id] : kg.fav;
+    var CHEATS = { gba: ['GameShark', 'Action Replay'], nes: ['Game Genie', 'Game Genie'], snes: ['Pro Action Replay', 'Game Genie'] };
+    return {
+      skinCls: kairoSkinCls(this.state.kskin),
+      skinName: kairoSkinName(this.state.kskin),
+      gTitle: kg.title,
+      conName: kg.con,
+      conCls: 'gcon-' + kg.kind,
+      genre: kg.genre,
+      desc: kg.desc,
+      hours: Math.floor(kg.min / 60) + ':' + ('0' + (kg.min % 60)).slice(-2),
+      states: String(kg.states),
+      statesLabel: kg.states === 1 ? 'estado guardado' : 'estados guardados',
+      last: kg.last,
+      playHref: kg.play,
+      backHref: kg.from,
+      backAria: kg.from === 'Coleccion.dc.html' ? 'Volver a Colección' : 'Volver al inicio',
+      fxName: kg.kind === 'gba' ? 'LCD' : 'Tele antigua',
+      cheatA: CHEATS[kg.kind][0],
+      cheatB: CHEATS[kg.kind][1],
+      tabs: tabs,
+      showStates: s.tab === 'estados' && kg.states > 0,
+      showNoStates: s.tab === 'estados' && kg.states === 0,
+      showAjustes: s.tab === 'ajustes',
+      showTrucos: s.tab === 'trucos',
+      fav: kgFav ? 'true' : 'false',
+      toggleFav: function () {
+        var f = {};
+        for (var k in self.state.favs) { f[k] = self.state.favs[k]; }
+        f[kg.id] = !kgFav;
+        self.setState({ favs: f });
+      },
+      cheatLife: s.life ? 'true' : 'false',
+      cheatMoney: s.money ? 'true' : 'false',
+      toggleLife: function () { self.setState({ life: !s.life }); },
+      toggleMoney: function () { self.setState({ money: !s.money }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

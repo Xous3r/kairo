@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Kairo · Ajustes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;family=Silkscreen:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+.t-arcade{--bg:#050816;--a:#FF2E63;--ad:#A3103A;--ai:#FF6B8F;--aon:#330818;--al:#FF7A9C;--a0:#FF2E63;--b:#08D9D6;--b0:#08D9D6;--bd:#068F8D;--s:#252A34;--sd:#12161F;--ln:#3B4150;--lo:#6B7085;--t:#F8F3FF;--m:#A5A1BA}
+.t-atardecer{--bg:#120A1A;--a:#FF7A2F;--ad:#B84A0E;--ai:#FF7A2F;--aon:#42200C;--al:#FFA572;--a0:#FF7A2F;--b:#C69CFF;--b0:#C69CFF;--bd:#7E52C9;--s:#2C2333;--sd:#17111C;--ln:#433A47;--lo:#786E75;--t:#FFF4EA;--m:#B9AAB8}
+.t-selva{--bg:#04140D;--a:#FFB21E;--ad:#A86C00;--ai:#FFB21E;--aon:#422E08;--al:#FFCB66;--a0:#FFB21E;--b:#3DF2A0;--b0:#3DF2A0;--bd:#12A065;--s:#1C2C25;--sd:#0C1712;--ln:#33433C;--lo:#687870;--t:#F0FFF6;--m:#9DB8AB}
+.t-glaciar{--bg:#040E1C;--a:#4F8DFF;--ad:#1F55C2;--ai:#4F8DFF;--aon:#13223D;--al:#87B1FF;--a0:#4F8DFF;--b:#A6F0FF;--b0:#A6F0FF;--bd:#4FB2CC;--s:#1A2638;--sd:#0B1320;--ln:#323D4E;--lo:#687280;--t:#F2F8FF;--m:#9DB0C6}
+.t-volcan{--bg:#150707;--a:#FF4122;--ad:#A8200A;--ai:#FF4526;--aon:#380E07;--al:#FF7E69;--a0:#FF4122;--b:#FFD23F;--b0:#FFD23F;--bd:#B38A00;--s:#301E1D;--sd:#1A0F0E;--ln:#473534;--lo:#7B6B68;--t:#FFF3EE;--m:#C4A7A2}
+.t-neon{--bg:#0B0616;--a:#C24DFF;--ad:#7A1FB8;--ai:#C454FF;--aon:#270F33;--al:#D686FF;--a0:#C24DFF;--b:#C8FF3C;--b0:#C8FF3C;--bd:#82AD10;--s:#251E34;--sd:#120E1C;--ln:#3D364A;--lo:#726C7D;--t:#FBF7FF;--m:#ADA3C0}
+.t-oceano{--bg:#021417;--a:#FF7559;--ad:#B8432C;--ai:#FF7559;--aon:#421E17;--al:#FFA18E;--a0:#FF7559;--b:#2FE3CF;--b0:#2FE3CF;--bd:#13968A;--s:#15292D;--sd:#081619;--ln:#2D4144;--lo:#637678;--t:#EEFFFC;--m:#9DB9B6}
+.t-grafito{--bg:#0B0B0E;--a:#F2F2F5;--ad:#9A9AA5;--ai:#F2F2F5;--aon:#3F3F40;--al:#F6F6F8;--a0:#F2F2F5;--b:#9CA3B4;--b0:#9CA3B4;--bd:#5E6575;--s:#242429;--sd:#121215;--ln:#3C3C40;--lo:#717175;--t:#FAFAFB;--m:#A5A5AE}
+.ca-arcade{--a:#FF2E63;--ad:#A3103A;--ai:#FF6B8F;--aon:#330818;--al:#FF7A9C}
+.ca-atardecer{--a:#FF7A2F;--ad:#B84A0E;--ai:#FF7A2F;--aon:#42200C;--al:#FFA572}
+.ca-selva{--a:#FFB21E;--ad:#A86C00;--ai:#FFB21E;--aon:#422E08;--al:#FFCB66}
+.ca-glaciar{--a:#4F8DFF;--ad:#1F55C2;--ai:#4F8DFF;--aon:#13223D;--al:#87B1FF}
+.ca-volcan{--a:#FF4122;--ad:#A8200A;--ai:#FF4526;--aon:#380E07;--al:#FF7E69}
+.ca-neon{--a:#C24DFF;--ad:#7A1FB8;--ai:#C454FF;--aon:#270F33;--al:#D686FF}
+.ca-oceano{--a:#FF7559;--ad:#B8432C;--ai:#FF7559;--aon:#421E17;--al:#FFA18E}
+.ca-grafito{--a:#F2F2F5;--ad:#9A9AA5;--ai:#F2F2F5;--aon:#3F3F40;--al:#F6F6F8}
+.cb-arcade{--b:#08D9D6;--bd:#068F8D}
+.cb-atardecer{--b:#C69CFF;--bd:#7E52C9}
+.cb-selva{--b:#3DF2A0;--bd:#12A065}
+.cb-glaciar{--b:#A6F0FF;--bd:#4FB2CC}
+.cb-volcan{--b:#FFD23F;--bd:#B38A00}
+.cb-neon{--b:#C8FF3C;--bd:#82AD10}
+.cb-oceano{--b:#2FE3CF;--bd:#13968A}
+.cb-grafito{--b:#9CA3B4;--bd:#5E6575}
+body{margin:0;background:#050816}
+a{color:var(--b);text-decoration:none}a:hover{color:var(--t)}
+button{font-family:inherit}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer;transition:transform .16s cubic-bezier(.2,.8,.2,1),box-shadow .16s cubic-bezier(.2,.8,.2,1),background-color .2s ease,border-color .2s ease,color .2s ease}
+button:active,a:active{transform:scale(.96)}
+:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+.scroll{scrollbar-width:none}.scroll::-webkit-scrollbar{display:none}
+.grp{display:flex;flex-direction:column;gap:10px}
+.gl{margin-left:4px;display:flex;align-items:center;gap:8px;font-family:Silkscreen,monospace;font-size:12px;font-weight:400;letter-spacing:1px;color:var(--m)}
+.gl::before{content:"";width:6px;height:6px;background:var(--b)}
+.card{border-radius:20px;background:var(--s);display:flex;flex-direction:column;overflow:hidden}
+.set{box-sizing:border-box;width:100%;margin:0;border:0;border-bottom:1px solid rgba(248,243,255,.07);background:transparent;text-align:left;font:inherit;color:var(--t);display:flex;align-items:flex-start;gap:12px;padding:14px}
+.end{border-bottom:0}
+a.set:hover,button.set:hover{color:var(--t);background:rgba(248,243,255,.03)}
+a.set:active,button.set:active{transform:none;background:rgba(248,243,255,.07)}
+.set:focus-visible{outline-offset:-3px}
+.col{flex-direction:column;align-items:stretch;gap:12px}
+.hd{display:flex;align-items:flex-start;gap:12px}
+.ico{width:36px;height:36px;flex-shrink:0;border-radius:11px;background:var(--bg);color:var(--b);display:flex;align-items:center;justify-content:center}
+.tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;padding-top:1px}
+.tt{font-size:15px;font-weight:700;line-height:1.3;color:var(--t)}
+.hl{font-size:13px;font-weight:600;line-height:1.45;color:var(--m)}
+.vl{align-self:center;flex-shrink:0;font-size:14px;font-weight:700;color:var(--m);white-space:nowrap}
+.chev{align-self:center;flex-shrink:0;color:var(--m);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+[aria-expanded="true"] .chev{transform:rotate(90deg)}
+.switch{position:relative;flex-shrink:0;margin-top:2px;width:52px;height:32px;box-sizing:border-box;border-radius:16px;border:2px solid var(--lo);padding:0;background:var(--bg)}
+.switch::before{content:"";position:absolute;inset:-8px}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:11px;background:var(--t);transition:transform .22s cubic-bezier(.2,.8,.2,1),background-color .2s ease}
+.switch[aria-checked="true"]{background:var(--b);border-color:var(--b)}
+.switch[aria-checked="true"]::after{transform:translateX(20px);background:var(--bg)}
+.segs{display:flex;gap:4px;padding:4px;border-radius:15px;background:var(--bg)}
+.sg{flex:1;min-width:0;height:44px;padding:0 4px;border:0;border-radius:11px;background:transparent;color:var(--m);font-size:14px;font-weight:800;white-space:nowrap}
+.sg:hover{color:var(--t)}
+.sg[aria-pressed="true"],.sg[aria-selected="true"]{background:var(--b);color:var(--bg)}
+.tag{align-self:flex-start;flex-shrink:0;font-family:Silkscreen,monospace;font-size:10px;line-height:1;letter-spacing:.5px;padding:5px 7px;border-radius:6px;background:var(--s);color:var(--b)}
+.more{padding:0 16px 16px 62px;border-bottom:1px solid rgba(248,243,255,.07);display:flex;flex-direction:column;gap:8px;font-size:13px;font-weight:600;line-height:1.5;color:var(--m)}
+.more ol{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.more b{color:var(--t);font-weight:700}
+.lic{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed rgba(248,243,255,.12);color:var(--t)}
+.lic span:last-child{font-family:Silkscreen,monospace;font-size:11px;color:var(--b)}
+.tip{display:flex;align-items:flex-end;gap:10px}
+.bubble{position:relative;flex:1;box-sizing:border-box;padding:12px 14px;border-radius:18px 18px 18px 6px;background:var(--s);border:1.5px solid var(--b);display:flex;flex-direction:column;gap:7px}
+.bubble p{font-size:14px;font-weight:600;line-height:1.45;color:var(--t)}
+.fx{display:flex;align-items:center;gap:14px}
+.fxp{position:relative;width:120px;height:80px;flex-shrink:0;border-radius:8px;overflow:hidden;background:#000000}
+.fxp svg{display:block;transition:filter .3s ease}
+.ov{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s ease}
+.ov-lcd{background-image:linear-gradient(rgba(5,8,22,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(5,8,22,.5) 1px,transparent 1px);background-size:2px 2px}
+.ov-crt{background:repeating-linear-gradient(0deg,rgba(5,8,22,.55) 0 1px,transparent 1px 3px);box-shadow:inset 0 0 22px rgba(5,8,22,.9)}
+.ov-div{left:59px;right:auto;width:2px;background:var(--t)}
+.fx-lcd .ov-lcd,.fx-crt .ov-crt,.fx-auto .ov-lcd,.fx-auto .ov-crt,.fx-auto .ov-div{opacity:1}
+.fx-auto .ov-lcd{clip-path:inset(0 50% 0 0)}
+.fx-auto .ov-crt{clip-path:inset(0 0 0 50%)}
+.fx-crt svg{filter:saturate(1.35) brightness(1.15) blur(.35px)}
+.fxn{font-family:'Chakra Petch',sans-serif;font-size:17px;font-weight:700;line-height:1.2;color:var(--t)}
+.vol{display:flex;align-items:center;gap:10px}
+.step{width:44px;height:44px;flex-shrink:0;border-radius:14px;border:0;background:var(--bg);color:var(--t);display:flex;align-items:center;justify-content:center}
+.meter{flex:1;height:28px;display:flex;align-items:flex-end;gap:4px}
+.bar{flex:1;border-radius:2px;background:var(--ln);transition:background-color .2s ease}
+.bar-on{background:var(--b)}
+.h1{height:8px}.h2{height:10px}.h3{height:12px}.h4{height:14px}.h5{height:16px}.h6{height:18px}.h7{height:20px}.h8{height:22px}.h9{height:25px}.h10{height:28px}
+.vv{width:40px;text-align:right;font-family:Silkscreen,monospace;font-size:13px;color:var(--b);font-variant-numeric:tabular-nums}
+.bios{display:flex;gap:8px}
+.bchip{flex:1;display:flex;flex-direction:column;gap:3px;padding:10px;border-radius:12px;background:var(--bg);font-size:12px;font-weight:700;color:var(--m)}
+.bchip b{font-family:Silkscreen,monospace;font-size:12px;font-weight:400;color:var(--t)}
+.teaser{border-radius:20px;border:1.5px dashed var(--ln);padding:16px;display:flex;flex-direction:column;gap:10px}
+.ghost{height:46px;border-radius:14px;border:1.5px solid var(--b);background:transparent;color:var(--b);font-size:15px;font-weight:800}
+.ghost:hover{background:rgba(248,243,255,.05)}
+.rst{height:50px;border-radius:16px;border:1.5px solid var(--a);background:transparent;color:var(--ai);font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px}
+.rst-on{background:var(--a);color:var(--bg)}
+.toast{position:absolute;left:50%;bottom:112px;z-index:5;height:40px;padding:0 16px;border-radius:20px;background:var(--s);border:1px solid var(--b);display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:14px;font-weight:700;color:var(--t);opacity:0;pointer-events:none;transform:translateX(-50%)}
+.ka{animation:tA 2.8s ease both}.kb{animation:tB 2.8s ease both}
+@keyframes tA{0%{opacity:0;transform:translate(-50%,12px)}12%,82%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,0)}}
+@keyframes tB{0%{opacity:0;transform:translate(-50%,12px)}12%,82%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,0)}}
+.arcade{box-shadow:0 5px 0 var(--ad)}
+.arcade:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ad)}
+.tab{width:62px;height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--m);font-size:11px;font-weight:700}
+.tab:hover{color:var(--t)}
+.tab::before{content:"";width:18px;height:3px;border-radius:2px;background:transparent;margin-bottom:1px}
+.tab[aria-current="page"]{color:var(--b)}
+.tab[aria-current="page"]::before{background:var(--b)}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.rise{animation:rise .55s cubic-bezier(.2,.8,.2,1) backwards}
+.fast{animation-duration:.35s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.bob{animation:bob 1.4s steps(2,jump-none) infinite}
+@keyframes blink{0%,91%,100%{opacity:0}93%,97%{opacity:1}}
+.lid{animation:blink 4.2s steps(1,end) infinite}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</helmet>
+<div class="{{ skinCls }}" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: var(--bg); font-family: Manrope, system-ui, sans-serif; color: var(--t)">
+  <div class="scroll" style="position: absolute; inset: 0; overflow-y: auto; box-sizing: border-box; padding: 58px 20px 128px; display: flex; flex-direction: column; gap: 24px">
+    <header class="rise" style="display: flex; align-items: center; justify-content: space-between; gap: 12px"><h1 style="font-family: 'Chakra Petch', sans-serif; font-size: 32px; font-weight: 700; line-height: 1">Ajustes</h1><span class="tag" style="align-self: center">KAIRO 0.1</span></header>
+    <section class="tip rise" aria-label="Consejo" style="animation-delay: 60ms"><div class="bob" aria-hidden="true" style="width: 64px; height: 72px; flex-shrink: 0"><svg width="64" height="72" viewBox="0 0 16 18" shape-rendering="crispEdges"><path d="M2 0h10v1h-10zM2 1h1v1h-1zM12 1h1v1h-1zM2 2h1v1h-1zM13 2h1v1h-1zM2 3h1v1h-1zM13 3h1v1h-1zM2 4h1v1h-1zM13 4h1v1h-1zM2 5h1v1h-1zM4 5h8v1h-8zM13 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM2 7h1v1h-1zM4 7h1v1h-1zM6 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM1 8h2v1h-2zM4 8h1v1h-1zM6 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM13 8h2v1h-2zM2 9h1v1h-1zM4 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM2 10h1v1h-1zM4 10h1v1h-1zM7 10h2v1h-2zM11 10h1v1h-1zM13 10h1v1h-1zM2 11h1v1h-1zM4 11h1v1h-1zM11 11h1v1h-1zM13 11h1v1h-1zM2 12h1v1h-1zM4 12h8v1h-8zM13 12h1v1h-1zM2 13h1v1h-1zM13 13h1v1h-1zM2 14h1v1h-1zM13 14h1v1h-1zM2 15h12v1h-12zM4 16h2v1h-2zM10 16h2v1h-2zM3 17h3v1h-3zM10 17h3v1h-3z" style="fill: var(--bg)"></path><path fill="#ECE6F7" d="M4 1h8v1h-8zM4 2h9v1h-9zM3 3h1v1h-1zM12 3h1v1h-1zM3 4h10v1h-10zM3 5h1v1h-1zM12 5h1v1h-1zM3 6h1v1h-1zM12 6h1v1h-1zM3 7h1v1h-1zM12 7h1v1h-1zM3 8h1v1h-1zM12 8h1v1h-1zM1 9h1v1h-1zM3 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM3 10h1v1h-1zM12 10h1v1h-1zM3 11h1v1h-1zM12 11h1v1h-1zM3 12h1v1h-1zM12 12h1v1h-1zM3 13h10v1h-10zM3 14h1v1h-1zM12 14h1v1h-1z"></path><path fill="#FFFFFF" d="M3 1h1v1h-1zM3 2h1v1h-1z"></path><path fill="#B8B0CF" d="M4 3h8v1h-8zM4 14h8v1h-8z"></path><path d="M5 6h6v1h-6zM5 7h1v1h-1zM7 7h2v1h-2zM10 7h1v1h-1zM5 8h1v1h-1zM7 8h2v1h-2zM10 8h1v1h-1zM5 9h6v1h-6zM6 10h1v1h-1zM9 10h1v1h-1zM5 11h6v1h-6z" style="fill: var(--b)"></path><path d="M5 10h1v1h-1zM10 10h1v1h-1z" style="fill: var(--a)"></path><path class="lid" d="M6 7h1v1h-1zM9 7h1v1h-1z" style="fill: var(--b)"></path></svg></div><div class="bubble"><span class="tag" style="background: var(--b); color: var(--bg)">TIP</span><p>Lo recomendado ya viene activado. Cada ajuste te dice qué hace, así que prueba sin miedo.</p></div></section>
+    <div class="rise" style="display: flex; flex-direction: column; gap: 8px; animation-delay: 120ms"><div class="segs" role="group" aria-label="Cuántos ajustes mostrar"><sc-for list="{{ modes }}" as="o" hint-placeholder-count="2"><button class="sg" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}">{{ o.label }}</button></sc-for></div><p class="hl" style="padding: 0 4px">{{ modeHelp }}</p></div>
+    <section class="grp rise" aria-labelledby="g-pan" style="animation-delay: 180ms"><h2 id="g-pan" class="gl">PANTALLA</h2><div class="card"><div class="set col"><div class="hd"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg></span><span class="tx"><span class="tt">Filtro de pantalla</span><span class="hl">Imita cómo se veía la consola original.</span></span></div><div class="{{ fxCls }}"><div class="fxp" aria-hidden="true"><svg width="120" height="80" viewBox="0 0 60 40" shape-rendering="crispEdges"><rect width="60" height="40" fill="#141C4A"></rect><rect width="60" height="12" fill="#0B1233"></rect><rect y="22" width="60" height="4" fill="#4A2068"></rect><rect y="26" width="60" height="5" fill="#8A2366"></rect><path fill="#F8F3FF" d="M6 4h1v1h-1zM20 8h1v1h-1zM31 3h1v1h-1zM27 14h1v1h-1zM56 15h1v1h-1z"></path><path fill="#F8F3FF" d="M48 3h3v1h-3zM47 4h2v4h-2zM48 8h3v1h-3z"></path><path fill="#2B2458" d="M0 31V25H4V23H8V21H12V23H16V25H20V23H24V20H28V22H32V25H38V23H42V21H46V23H50V25H54V27H60V31Z"></path><rect x="34" y="17" width="12" height="2" fill="#FF2E63"></rect><rect x="39" y="13" width="2" height="3" fill="#F8F3FF"></rect><rect y="31" width="60" height="9" fill="#141A2E"></rect><rect y="31" width="60" height="1" fill="#08D9D6"></rect><g transform="translate(14 22) scale(.5)"><path fill="#050816" d="M2 0h10v1h-10zM2 1h1v14h-1zM13 2h1v13h-1zM2 15h12v1h-12zM3 17h3v1h-3zM10 17h3v1h-3zM4 16h2v1h-2zM10 16h2v1h-2z"></path><path fill="#ECE6F7" d="M3 1h9v14h-9zM12 2h1v13h-1z"></path><path fill="#08D9D6" d="M5 6h6v6h-6z"></path><path fill="#050816" d="M6 7h1v2h-1zM9 7h1v2h-1z"></path></g><path fill="#FF2E63" d="M2 2h1v1h-1zM4 2h1v1h-1zM2 3h3v1h-3zM3 4h1v1h-1zM7 2h1v1h-1zM9 2h1v1h-1zM7 3h3v1h-3zM8 4h1v1h-1z"></path></svg><span class="ov ov-lcd"></span><span class="ov ov-crt"></span><span class="ov ov-div"></span></div><div class="tx" aria-live="polite"><span class="fxn">{{ fxName }}</span><span class="hl">{{ fxHelp }}</span></div></div><div class="segs" role="group" aria-label="Filtro de pantalla"><sc-for list="{{ filters }}" as="o" hint-placeholder-count="4"><button class="sg" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}">{{ o.label }}</button></sc-for></div></div><div class="set"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"></path></svg></span><span class="tx"><span class="tt" id="t-exact">Píxeles exactos</span><span class="hl" id="h-exact">Agranda la imagen sin deformar ningún píxel. A veces deja bordes negros.</span></span><button role="switch" class="switch" aria-labelledby="t-exact" aria-describedby="h-exact" aria-checked="{{ exact }}" onClick="{{ tExact }}"></button></div><sc-if value="{{ adv }}" hint-placeholder-val="{{ false }}"><div class="set end"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 17a9 9 0 1 1 17 0"></path><path d="M12 13l4-4"></path></svg></span><span class="tx"><span class="tt" id="t-fps">Mostrar FPS</span><span class="hl" id="h-fps">Cuántas imágenes por segundo dibuja el juego. 60 es perfecto.</span></span><button role="switch" class="switch" aria-labelledby="t-fps" aria-describedby="h-fps" aria-checked="{{ fps }}" onClick="{{ tFps }}"></button></div></sc-if></div></section>
+    <section class="grp rise" aria-labelledby="g-son" style="animation-delay: 240ms"><h2 id="g-son" class="gl">SONIDO</h2><div class="card"><div class="set col"><div class="hd"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"></path><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"></path></svg></span><span class="tx"><span class="tt">Volumen del juego</span><span class="hl">Solo el de los juegos. No cambia el volumen de tu iPhone.</span></span></div><div class="vol"><button class="step" aria-label="Bajar volumen" onClick="{{ volDown }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12h12"></path></svg></button><div class="meter" role="img" aria-label="{{ volAria }}"><sc-for list="{{ bars }}" as="b" hint-placeholder-count="10"><span class="{{ b.cls }}"></span></sc-for></div><span class="vv" aria-hidden="true">{{ volTxt }}</span><button class="step" aria-label="Subir volumen" onClick="{{ volUp }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v12M6 12h12"></path></svg></button></div></div><div class="set end"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"></path><path d="M17 9.5l5 5M22 9.5l-5 5"></path></svg></span><span class="tx"><span class="tt" id="t-silent">Respetar el modo silencio</span><span class="hl" id="h-silent">Si tu iPhone está en silencio, los juegos tampoco suenan.</span></span><button role="switch" class="switch" aria-labelledby="t-silent" aria-describedby="h-silent" aria-checked="{{ silent }}" onClick="{{ tSilent }}"></button></div></div></section>
+    <section class="grp rise" aria-labelledby="g-ctl" style="animation-delay: 300ms"><h2 id="g-ctl" class="gl">CONTROLES</h2><div class="card"><a href="Skins.dc.html" class="set"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"></rect><path d="M7 10.5v4M5 12.5h4"></path><path d="M16 11.5h.01M18 14h.01"></path></svg></span><span class="tx"><span class="tt">Skin del control</span><span class="hl">Los colores y el tamaño de los botones en pantalla.</span></span><span class="vl">{{ skinName }}</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></a><div class="set"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="3" width="8" height="18" rx="2"></rect><path d="M4 8v8M20 8v8"></path></svg></span><span class="tx"><span class="tt" id="t-haptic">Vibración al tocar</span><span class="hl" id="h-haptic">Una vibración suave cada vez que presionas un botón.</span></span><button role="switch" class="switch" aria-labelledby="t-haptic" aria-describedby="h-haptic" aria-checked="{{ haptic }}" onClick="{{ tHaptic }}"></button></div><button class="set" aria-expanded="{{ mando.exp }}" aria-controls="m-mando" onClick="{{ mando.toggle }}"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10-5 4V3l5 4L7 17"></path></svg></span><span class="tx"><span class="tt">Mando Bluetooth</span><span class="hl">Juega con un mando de consola o uno MFi.</span></span><span class="vl">Ninguno</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button><sc-if value="{{ mando.show }}" hint-placeholder-val="{{ false }}"><div id="m-mando" class="more rise fast"><ol><li>Pon tu mando en modo de emparejar.</li><li>En el iPhone, ve a <b>Ajustes › Bluetooth</b> y elígelo.</li><li>Vuelve a Kairo: lo reconoce solo.</li></ol></div></sc-if><div class="set end"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"></path><path d="M10.6 5.1A10 10 0 0 1 22 12a14 14 0 0 1-2.6 3.4M6.6 6.6A14 14 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path></svg></span><span class="tx"><span class="tt" id="t-hideTouch">Esconder botones con mando</span><span class="hl" id="h-hideTouch">Si conectas un mando, los botones de la pantalla desaparecen.</span></span><button role="switch" class="switch" aria-labelledby="t-hideTouch" aria-describedby="h-hideTouch" aria-checked="{{ hideTouch }}" onClick="{{ tHideTouch }}"></button></div></div></section>
+    <section class="grp rise" aria-labelledby="g-par"><h2 id="g-par" class="gl">PARTIDAS</h2><div class="card"><div class="set"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"></path><path d="M8 3v5h7V3M8 21v-7h8v7"></path></svg></span><span class="tx"><span class="tt" id="t-autosave">Guardado automático</span><span class="hl" id="h-autosave">Guarda tu avance cada vez que sales de un juego. Así no pierdes nada.</span></span><button role="switch" class="switch" aria-labelledby="t-autosave" aria-describedby="h-autosave" aria-checked="{{ autosave }}" onClick="{{ tAutosave }}"></button></div><div class="set"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 6l-7 6 7 6zM20 6l-7 6 7 6z"></path></svg></span><span class="tx"><span class="tt" id="t-rewind">Rebobinar</span><span class="hl" id="h-rewind">Vuelve unos segundos atrás si te equivocas. Gasta un poco más de batería.</span></span><button role="switch" class="switch" aria-labelledby="t-rewind" aria-describedby="h-rewind" aria-checked="{{ rewind }}" onClick="{{ tRewind }}"></button></div><div class="set col end"><div class="hd"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l7 6-7 6zM13 6l7 6-7 6z"></path></svg></span><span class="tx"><span class="tt">Avance rápido máximo</span><span class="hl">Hasta qué velocidad puedes acelerar las partes lentas.</span></span></div><div class="segs" role="group" aria-label="Avance rápido máximo"><sc-for list="{{ ffs }}" as="o" hint-placeholder-count="3"><button class="sg" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}">{{ o.label }}</button></sc-for></div></div></div></section>
+    <section class="grp rise" aria-labelledby="g-jue"><h2 id="g-jue" class="gl">TUS JUEGOS</h2><div class="card"><button class="set" aria-expanded="{{ carpeta.exp }}" aria-controls="m-carpeta" onClick="{{ carpeta.toggle }}"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span><span class="tx"><span class="tt">Carpeta de juegos</span><span class="hl">Kairo no trae juegos. Pon ahí los tuyos y aparecen solos.</span></span><span class="vl">Archivos</span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button><sc-if value="{{ carpeta.show }}" hint-placeholder-val="{{ false }}"><div id="m-carpeta" class="more rise fast"><p>Kairo no descarga ni trae juegos. Tú copias los tuyos:</p><ol><li>Abre la app <b>Archivos</b>.</li><li>Entra a <b>En mi iPhone › Kairo › Juegos</b>.</li><li>Copia ahí tus archivos <b>.gba</b>, <b>.nes</b> o <b>.sfc</b>. Aparecen solos en tu colección.</li></ol></div></sc-if><div class="set end"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9.5a4.25 4.25 0 0 1-.5 8.5z"></path></svg></span><span class="tx"><span class="tt" id="t-icloud">Copia en iCloud</span><span class="hl" id="h-icloud">Respalda tus partidas guardadas para seguir en otro iPhone o iPad.</span></span><button role="switch" class="switch" aria-labelledby="t-icloud" aria-describedby="h-icloud" aria-checked="{{ icloud }}" onClick="{{ tIcloud }}"></button></div></div></section>
+    <sc-if value="{{ adv }}" hint-placeholder-val="{{ false }}"><section class="grp rise fast" aria-labelledby="g-con"><h2 id="g-con" class="gl">POR CONSOLA</h2><div class="segs" role="tablist" aria-label="Consola"><sc-for list="{{ cons }}" as="o" hint-placeholder-count="3"><button role="tab" class="sg" aria-selected="{{ o.pressed }}" onClick="{{ o.pick }}">{{ o.label }}</button></sc-for></div><sc-if value="{{ isGba }}" hint-placeholder-val="{{ true }}"><div class="card" role="tabpanel" aria-label="Ajustes de GBA"><div class="set col"><div class="hd"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"></rect><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"></path></svg></span><span class="tx"><span class="tt">Motor</span><span class="hl">El programa que imita la consola por dentro. Recomendado: mGBA.</span></span></div><div class="segs" role="group" aria-label="Motor de GBA"><sc-for list="{{ gbaCores }}" as="o" hint-placeholder-count="2"><button class="sg" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}">{{ o.label }}</button></sc-for></div></div><div class="set"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z"></path></svg></span><span class="tx"><span class="tt" id="t-gbaColor">Colores de la pantalla original</span><span class="hl" id="h-gbaColor">La GBA tenía una pantalla más apagada. Esto imita sus colores reales.</span></span><button role="switch" class="switch" aria-labelledby="t-gbaColor" aria-describedby="h-gbaColor" aria-checked="{{ gbaColor }}" onClick="{{ tGbaColor }}"></button></div><div class="set end"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v4M12 18v4M2 12h4M18 12h4"></path></svg></span><span class="tx"><span class="tt" id="t-gbaSensors">Sensores del iPhone</span><span class="hl" id="h-gbaSensors">Para los juegos que se controlan inclinando la consola.</span></span><button role="switch" class="switch" aria-labelledby="t-gbaSensors" aria-describedby="h-gbaSensors" aria-checked="{{ gbaSensors }}" onClick="{{ tGbaSensors }}"></button></div></div></sc-if><sc-if value="{{ isNes }}" hint-placeholder-val="{{ false }}"><div class="card" role="tabpanel" aria-label="Ajustes de NES"><div class="set col"><div class="hd"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"></rect><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"></path></svg></span><span class="tx"><span class="tt">Motor</span><span class="hl">Recomendado: Nestopia UE. Si un juego falla, prueba con FCEUmm.</span></span></div><div class="segs" role="group" aria-label="Motor de NES"><sc-for list="{{ nesCores }}" as="o" hint-placeholder-count="2"><button class="sg" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}">{{ o.label }}</button></sc-for></div></div><div class="set col"><div class="hd"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"></path></svg></span><span class="tx"><span class="tt">Región</span><span class="hl">NTSC es la versión de América y Japón (60 Hz) y PAL la europea (50 Hz). Auto la detecta sola.</span></span></div><div class="segs" role="group" aria-label="Región de NES"><sc-for list="{{ nesRegions }}" as="o" hint-placeholder-count="3"><button class="sg" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}">{{ o.label }}</button></sc-for></div></div><div class="set end"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"></path></svg></span><span class="tx"><span class="tt" id="t-nesFlicker">Sin parpadeo</span><span class="hl" id="h-nesFlicker">La NES hacía parpadear a los personajes cuando había muchos juntos. Esto lo evita.</span></span><button role="switch" class="switch" aria-labelledby="t-nesFlicker" aria-describedby="h-nesFlicker" aria-checked="{{ nesFlicker }}" onClick="{{ tNesFlicker }}"></button></div></div></sc-if><sc-if value="{{ isSnes }}" hint-placeholder-val="{{ false }}"><div class="card" role="tabpanel" aria-label="Ajustes de SNES"><div class="set col"><div class="hd"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"></rect><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"></path></svg></span><span class="tx"><span class="tt">Motor</span><span class="hl">Recomendado: bsnes, el más fiel a la consola original.</span></span></div><div class="segs" role="group" aria-label="Motor de SNES"><sc-for list="{{ snesCores }}" as="o" hint-placeholder-count="2"><button class="sg" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}">{{ o.label }}</button></sc-for></div></div><div class="set col"><div class="hd"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"></path></svg></span><span class="tx"><span class="tt">Región</span><span class="hl">NTSC es la versión de América y Japón (60 Hz) y PAL la europea (50 Hz). Auto la detecta sola.</span></span></div><div class="segs" role="group" aria-label="Región de SNES"><sc-for list="{{ snesRegions }}" as="o" hint-placeholder-count="3"><button class="sg" aria-pressed="{{ o.pressed }}" onClick="{{ o.pick }}">{{ o.label }}</button></sc-for></div></div><div class="set end"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg></span><span class="tx"><span class="tt" id="t-snesFast">Menos lentitud</span><span class="hl" id="h-snesFast">Acelera la consola en escenas con mucha acción. Algunos juegos pueden fallar.</span></span><button role="switch" class="switch" aria-labelledby="t-snesFast" aria-describedby="h-snesFast" aria-checked="{{ snesFast }}" onClick="{{ tSnesFast }}"></button></div></div></sc-if></section><section class="grp rise fast" aria-labelledby="g-sys"><h2 id="g-sys" class="gl">ARCHIVOS DE SISTEMA</h2><div class="card"><div class="set col"><div class="hd"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v4h4M9 13h6M9 17h4"></path></svg></span><span class="tx"><span class="tt">BIOS</span><span class="hl">Son archivos de la consola original. Kairo no los incluye, y GBA, NES y SNES funcionan sin ellos.</span></span></div><div class="bios"><span class="bchip"><b>GBA</b>Opcional</span><span class="bchip"><b>NES</b>No la usa</span><span class="bchip"><b>SNES</b>No la usa</span></div></div><button class="set end" aria-expanded="{{ bios.exp }}" aria-controls="m-bios" onClick="{{ bios.toggle }}"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></span><span class="tx"><span class="tt">Agregar mi BIOS</span><span class="hl">Solo si tienes la de tu propia consola.</span></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button><sc-if value="{{ bios.show }}" hint-placeholder-val="{{ false }}"><div id="m-bios" class="more rise fast"><p>Si tienes el archivo de tu propia consola, ponlo en <b>Archivos › Kairo › BIOS</b>. Kairo revisa que sea el correcto antes de usarlo.</p></div></sc-if></div></section></sc-if>
+    <sc-if value="{{ basic }}" hint-placeholder-val="{{ true }}"><section class="teaser rise fast" aria-labelledby="t-adv"><div style="display: flex; align-items: center; gap: 10px"><span class="tag">AVANZADO</span><h2 id="t-adv" class="tt">Hay más ajustes si los necesitas</h2></div><p class="hl">El motor de cada consola, la región y la BIOS. No hace falta tocarlos para jugar.</p><button class="ghost" onClick="{{ showAdv }}">Ver ajustes avanzados</button></section></sc-if>
+    <section class="grp rise" aria-labelledby="g-acd"><h2 id="g-acd" class="gl">ACERCA DE KAIRO</h2><div class="card"><div class="set"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7.5v.01"></path></svg></span><span class="tx"><span class="tt">Versión</span><span class="hl">Prototipo de la interfaz.</span></span><span class="vl">0.1</span></div><button class="set" aria-expanded="{{ lic.exp }}" aria-controls="m-lic" onClick="{{ lic.toggle }}"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"></path></svg></span><span class="tx"><span class="tt">Licencias de código abierto</span><span class="hl">Kairo es libre y usa motores libres.</span></span><svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg></button><sc-if value="{{ lic.show }}" hint-placeholder-val="{{ false }}"><div id="m-lic" class="more rise fast"><div class="lic"><span>mGBA</span><span>MPL 2.0</span></div><div class="lic"><span>VBA-M</span><span>GPL 2.0</span></div><div class="lic"><span>Nestopia UE</span><span>GPL 2.0</span></div><div class="lic"><span>FCEUmm</span><span>GPL 2.0</span></div><div class="lic"><span>bsnes</span><span>GPL 3.0</span></div><div class="lic"><span>Mesen-S</span><span>GPL 3.0</span></div><p>El código de Kairo también es abierto, con licencia GPL 3.0.</p></div></sc-if><div class="set end"><span class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M9 12l2 2 4-4"></path></svg></span><span class="tx"><span class="tt">Kairo no incluye juegos ni BIOS</span><span class="hl">Usa solo copias de juegos que te pertenezcan.</span></span></div></div></section>
+    <div style="display: flex; flex-direction: column; gap: 10px"><button class="{{ rstCls }}" onClick="{{ reset }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5"></path></svg><span>{{ rstLabel }}</span></button><p class="hl" style="text-align: center">Deja todo como venía. Tus juegos y partidas no se borran.</p></div>
+  </div>
+  <div class="{{ toastCls }}" role="status"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--b)"><path d="M5 12l5 5 9-10"></path></svg><span>{{ toastTxt }}</span></div>
+  <nav aria-label="Navegación principal" style="position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; height: 96px; box-sizing: border-box; padding: 6px 14px 32px; background: var(--bg); border-top: 1px solid rgba(248,243,255,0.08); display: flex; align-items: center; justify-content: space-between">
+    <a href="Main.dc.html" class="tab">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"></path></svg>
+      Inicio
+    </a>
+    <a href="Coleccion.dc.html" class="tab">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"></path><path d="M8 3v4h7"></path><rect x="8" y="11" width="8" height="6" rx="1"></rect></svg>
+      Colección
+    </a>
+    <button class="arcade" aria-label="Importar un juego" style="width: 58px; height: 50px; margin-top: -10px; border-radius: 16px; border: 0; background: var(--a); color: var(--bg); display: flex; align-items: center; justify-content: center">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+    </button>
+    <a href="Skins.dc.html" class="tab">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"></rect><path d="M7 10.5v4M5 12.5h4"></path><circle cx="16" cy="11.5" r="1"></circle><circle cx="18" cy="14" r="1"></circle></svg>
+      Skins
+    </a>
+    <a href="Ajustes.dc.html" class="tab" aria-current="page">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"></path><circle cx="16" cy="6" r="2"></circle><circle cx="10" cy="12" r="2"></circle><circle cx="18" cy="18" r="2"></circle></svg>
+      Ajustes
+    </a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+var KAIRO_SKIN_KEY = 'kairo.skin.v1';
+var KAIRO_SKIN_NAMES = {"arcade": "Kairo Arcade", "atardecer": "Atardecer", "selva": "Selva", "glaciar": "Glaciar", "volcan": "Volcán", "neon": "Neón", "oceano": "Océano", "grafito": "Grafito"};
+function kairoSkinDefault() {
+  return { skin: 'arcade', ca: '', cb: '', op: '100', sz: 'm', letters: true };
+}
+function kairoSkinRead() {
+  var d = kairoSkinDefault();
+  try {
+    var raw = window.localStorage.getItem(KAIRO_SKIN_KEY);
+    if (raw) {
+      var v = JSON.parse(raw);
+      if (v && KAIRO_SKIN_NAMES[v.skin]) {
+        d.skin = v.skin;
+        d.ca = KAIRO_SKIN_NAMES[v.ca] ? v.ca : '';
+        d.cb = KAIRO_SKIN_NAMES[v.cb] ? v.cb : '';
+        d.op = (v.op === '50' || v.op === '75') ? v.op : '100';
+        d.sz = (v.sz === 's' || v.sz === 'l') ? v.sz : 'm';
+        d.letters = v.letters !== false;
+      }
+    }
+  } catch (e) {}
+  return d;
+}
+function kairoSkinWrite(v) {
+  try { window.localStorage.setItem(KAIRO_SKIN_KEY, JSON.stringify(v)); } catch (e) {}
+  try { window.dispatchEvent(new CustomEvent('kairo-skin')); } catch (e) {}
+}
+function kairoSkinWatch(cb) {
+  var onStorage = function (e) { if (!e || e.key === null || e.key === KAIRO_SKIN_KEY) { cb(kairoSkinRead()); } };
+  var onLocal = function () { cb(kairoSkinRead()); };
+  try { window.addEventListener('storage', onStorage); window.addEventListener('kairo-skin', onLocal); } catch (e) {}
+  return function () {
+    try { window.removeEventListener('storage', onStorage); window.removeEventListener('kairo-skin', onLocal); } catch (e) {}
+  };
+}
+function kairoSkinCls(k) {
+  return 't-' + k.skin + (k.ca ? ' ca-' + k.ca : '') + (k.cb ? ' cb-' + k.cb : '');
+}
+function kairoSkinName(k) {
+  return KAIRO_SKIN_NAMES[k.skin] + (k.ca || k.cb ? ' · editada' : '');
+}
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var d = this.kairoDefaults();
+    d.mode = 'basico';
+    d.con = 'gba';
+    d.open = '';
+    d.confirm = false;
+    d.toastN = 0;
+    this.state = d;
+    this.state.kskin = kairoSkinRead();
+  }
+  kairoDefaults() {
+    return {
+      filter: 'auto', exact: true, fps: false, vol: 7, silent: true,
+      haptic: true, hideTouch: true, autosave: true, rewind: true, ff: '4x', icloud: false,
+      gbaCore: 'mgba', gbaColor: true, gbaSensors: false,
+      nesCore: 'nestopia', nesRegion: 'auto', nesFlicker: true,
+      snesCore: 'bsnes', snesRegion: 'auto', snesFast: false
+    };
+  }
+  componentDidMount() {
+    var self = this;
+    this.kairoUnwatch = kairoSkinWatch(function (k) { self.setState({ kskin: k }); });
+  }
+  componentWillUnmount() {
+    if (this.kairoUnwatch) { this.kairoUnwatch(); }
+  }
+  renderVals() {
+    var self = this;
+    var s = this.state;
+    function on(k) { return s[k] ? 'true' : 'false'; }
+    function tg(k) {
+      return function () { var o = { confirm: false }; o[k] = !self.state[k]; self.setState(o); };
+    }
+    function opts(k, list) {
+      return list.map(function (d) {
+        return {
+          label: d[1],
+          pressed: s[k] === d[0] ? 'true' : 'false',
+          pick: function () { var o = { confirm: false }; o[k] = d[0]; self.setState(o); }
+        };
+      });
+    }
+    function acc(id) {
+      return {
+        exp: s.open === id ? 'true' : 'false',
+        show: s.open === id,
+        toggle: function () { self.setState({ open: self.state.open === id ? '' : id }); }
+      };
+    }
+    var FX = {
+      auto: ['Automático', 'LCD en GBA y tele antigua en NES y SNES, como eran de verdad.'],
+      none: ['Ninguno', 'Píxeles limpios y nítidos, sin ningún efecto.'],
+      lcd: ['LCD', 'La rejilla de puntos de una pantalla portátil.'],
+      crt: ['Tele antigua', 'Las líneas y el brillo de una tele de tubo (CRT).']
+    };
+    var bars = [];
+    for (var i = 0; i < 10; i++) {
+      bars.push({ cls: 'bar h' + (i + 1) + (i < s.vol ? ' bar-on' : '') });
+    }
+    var adv = s.mode === 'avanzado';
+    return {
+      skinCls: kairoSkinCls(this.state.kskin),
+      skinName: kairoSkinName(this.state.kskin),
+      modes: opts('mode', [['basico', 'Básico'], ['avanzado', 'Avanzado']]),
+      modeHelp: adv
+        ? 'Avanzado: además eliges el motor de cada consola, la región y la BIOS.'
+        : 'Básico: solo lo esencial para jugar. Cambia a Avanzado cuando quieras.',
+      adv: adv,
+      basic: !adv,
+      showAdv: function () { self.setState({ mode: 'avanzado' }); },
+      filters: opts('filter', [['auto', 'Auto'], ['none', 'Ninguno'], ['lcd', 'LCD'], ['crt', 'CRT']]),
+      fxCls: 'fx fx-' + s.filter,
+      fxName: FX[s.filter][0],
+      fxHelp: FX[s.filter][1],
+      exact: on('exact'), tExact: tg('exact'),
+      fps: on('fps'), tFps: tg('fps'),
+      bars: bars,
+      volTxt: (s.vol * 10) + '%',
+      volAria: 'Volumen del juego: ' + (s.vol * 10) + ' por ciento',
+      volDown: function () { self.setState({ vol: Math.max(0, self.state.vol - 1), confirm: false }); },
+      volUp: function () { self.setState({ vol: Math.min(10, self.state.vol + 1), confirm: false }); },
+      silent: on('silent'), tSilent: tg('silent'),
+      haptic: on('haptic'), tHaptic: tg('haptic'),
+      hideTouch: on('hideTouch'), tHideTouch: tg('hideTouch'),
+      autosave: on('autosave'), tAutosave: tg('autosave'),
+      rewind: on('rewind'), tRewind: tg('rewind'),
+      ffs: opts('ff', [['2x', '2x'], ['4x', '4x'], ['8x', '8x']]),
+      icloud: on('icloud'), tIcloud: tg('icloud'),
+      cons: opts('con', [['gba', 'GBA'], ['nes', 'NES'], ['snes', 'SNES']]),
+      isGba: s.con === 'gba',
+      isNes: s.con === 'nes',
+      isSnes: s.con === 'snes',
+      gbaCores: opts('gbaCore', [['mgba', 'mGBA'], ['vbam', 'VBA-M']]),
+      gbaColor: on('gbaColor'), tGbaColor: tg('gbaColor'),
+      gbaSensors: on('gbaSensors'), tGbaSensors: tg('gbaSensors'),
+      nesCores: opts('nesCore', [['nestopia', 'Nestopia UE'], ['fceumm', 'FCEUmm']]),
+      nesRegions: opts('nesRegion', [['auto', 'Auto'], ['ntsc', 'NTSC'], ['pal', 'PAL']]),
+      nesFlicker: on('nesFlicker'), tNesFlicker: tg('nesFlicker'),
+      snesCores: opts('snesCore', [['bsnes', 'bsnes'], ['mesens', 'Mesen-S']]),
+      snesRegions: opts('snesRegion', [['auto', 'Auto'], ['ntsc', 'NTSC'], ['pal', 'PAL']]),
+      snesFast: on('snesFast'), tSnesFast: tg('snesFast'),
+      carpeta: acc('carpeta'),
+      mando: acc('mando'),
+      bios: acc('bios'),
+      lic: acc('lic'),
+      rstCls: s.confirm ? 'rst rst-on' : 'rst',
+      rstLabel: s.confirm ? '¿Seguro? Toca otra vez para confirmar' : 'Volver a lo recomendado',
+      reset: function () {
+        if (!self.state.confirm) { self.setState({ confirm: true }); return; }
+        var d = self.kairoDefaults();
+        d.confirm = false;
+        d.toastN = self.state.toastN + 1;
+        self.setState(d);
+      },
+      toastCls: s.toastN ? (s.toastN % 2 ? 'toast ka' : 'toast kb') : 'toast',
+      toastTxt: s.toastN ? 'Listo, todo quedó como recomendado' : ''
+    };
+  }
+}
+</script>
+</body>
+</html>
