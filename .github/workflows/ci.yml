@@ -18,5 +18,32 @@ jobs:
         with: { submodules: recursive }
       - name: Versiones
         run: sw_vers && xcodebuild -version && cmake --version
+      - name: Clave de núcleos
+        id: key
+        run: echo "key=cores-v1-$(git submodule status | shasum | cut -c1-12)-$(shasum Cores/build-cores.sh | cut -c1-12)-$(xcodebuild -version | shasum | cut -c1-12)" >> "$GITHUB_OUTPUT"
+      - name: Traer núcleos de la caché
+        id: restore
+        uses: actions/cache/restore@v4
+        with: { path: Cores/build, key: "${{ steps.key.outputs.key }}" }
+      - name: Núcleos
+        run: Cores/build-cores.sh
+      # Se guarda apenas terminan de compilar, aunque falle una prueba después.
+      - name: Guardar núcleos en la caché
+        if: steps.restore.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with: { path: Cores/build, key: "${{ steps.key.outputs.key }}" }
       - name: Verificar núcleos
         run: Cores/verify-cores.sh
+      - name: Núcleos al día (segunda pasada)
+        run: |
+          mkdir -p build
+          Cores/build-cores.sh | tee build/segunda.txt
+          test "$(grep -c ': al día' build/segunda.txt)" -eq 3
+      - name: Aviso si faltan núcleos
+        run: |
+          if KAIRO_CORES_BUILD_DIR="$RUNNER_TEMP/vacio" Cores/build-cores.sh --xcode 2> build/aviso.txt; then exit 1; fi
+          grep -q "Scripts/bootstrap.sh" build/aviso.txt
+      - name: Registros de los núcleos
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with: { name: registros-nucleos, path: Cores/build/logs, if-no-files-found: ignore }

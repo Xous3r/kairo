@@ -157,7 +157,7 @@ se programan una vez para todas.
 | Consola | Núcleo | Repositorio | Licencia | Cómo se compila |
 |---|---|---|---|---|
 | GBA | mGBA | `libretro/mgba` | MPL-2.0 | CMake con `BUILD_LIBRETRO=ON` y lo demás apagado |
-| NES | Nestopia UE | `libretro/nestopia` | GPL-2.0+ | `libretro/Makefile` con `platform=ios-arm64` |
+| NES | Nestopia UE | `libretro/nestopia` | GPL-2.0+ | `libretro/Makefile` con `platform=osx CROSS_COMPILE=1` y el destino de cada parte |
 | SNES | bsnes | `libretro/bsnes` | GPL-3.0 | `Makefile` con `platform=ios-arm64` |
 
 Respaldo si un núcleo falla: NES con FCEUmm (GPL-2.0+) o QuickNES (LGPL-2.1+); SNES con
@@ -168,10 +168,11 @@ commit elegido.
   sumar otros después (de respaldo o para elegir en Avanzado) sin tocar el resto.
 - Cada núcleo entra como **submódulo de git** en `Cores/<núcleo>/src`, fijado a un commit.
 - `Cores/build-cores.sh` compila cada núcleo como biblioteca dinámica y la envuelve en un
-  **XCFramework** con tres partes: iPhone (`ios-arm64`), simulador (`ios-arm64-simulator`)
-  y Mac (`macos-arm64`, para las pruebas automáticas). Basta con Apple Silicon: la Mac del
-  dueño y las Mac estándar de GitHub Actions lo son. El resultado queda en `Cores/build/`
-  (fuera de git) y solo se recompila si cambia el commit del núcleo o el script.
+  **XCFramework** con dos partes: iPhone (`ios-arm64`) y simulador (`ios-arm64-simulator`).
+  Para las pruebas automáticas en Mac deja además un dylib suelto por núcleo en
+  `Cores/build/macos/`. Basta con Apple Silicon: la Mac del dueño y las Mac estándar de
+  GitHub Actions lo son. El resultado queda en `Cores/build/` (fuera de git) y solo se
+  recompila si cambia el commit del núcleo, el script o la versión de Xcode.
 - La app **incrusta y firma** los tres frameworks pero **no los enlaza**: los abre al jugar
   con `dlopen` y busca sus funciones con `dlsym`. Así cada núcleo vive en su propio espacio
   y no chocan sus funciones `retro_*`, que se llaman igual en todos. Abrir frameworks
@@ -407,8 +408,10 @@ tiene que ser único en Apple (por ejemplo `com.<nombre>.kairo`).
   de Remote Control (la app de escritorio de Claude con Remote Control encendido y la
   carpeta del repositorio en la Mac) o el dueño apretando Run en Xcode. Hace falta al final
   de cada hito, o cuando el dueño quiera probar.
-- **Cada paso en GitHub:** una rama por hito, un commit por tarea del plan, push después de
-  cada tarea y un pull request por hito con la descripción en español.
+- **Cada paso en GitHub:** una rama por hito, dos commits por tarea del plan (primero la
+  prueba, que CI muestra en rojo, y después lo que la hace pasar), push después de cada
+  commit y un pull request por hito con la descripción en español. El pull request se une a
+  `main` con un commit de unión, sin aplastar, para que cada paso quede en la historia.
 - **Capturas:** en cada hito, capturas del simulador de cada pantalla (desde GitHub Actions)
   para compararlas con el lienzo antes de pedirle al dueño que pruebe en su iPhone.
 
