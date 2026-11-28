@@ -59,6 +59,17 @@ jobs:
           xcodebuild test -project Kairo.xcodeproj -scheme Kairo \
             -destination "platform=iOS Simulator,id=$(Scripts/ci-simulator.sh)" \
             -resultBundlePath build/Kairo.xcresult CODE_SIGNING_ALLOWED=NO
+      - name: Firma local
+        run: |
+          Scripts/bootstrap.sh --help | grep -q "Uso:"
+          Scripts/bootstrap.sh --team ABCDE12345 --bundle-id app.kairo.prueba
+          grep -qx "KAIRO_TEAM = ABCDE12345" Config/Signing.local.xcconfig
+          grep -qx "KAIRO_BUNDLE_ID = app.kairo.prueba" Config/Signing.local.xcconfig
+          if Scripts/bootstrap.sh --team abc --bundle-id x 2> build/team.txt; then exit 1; fi
+          grep -q "El Team ID tiene 10 letras o números" build/team.txt
+          if Scripts/bootstrap.sh --team ABCDE12345 2> build/juntos.txt; then exit 1; fi
+          grep -q "Usa --team y --bundle-id juntos" build/juntos.txt
+          rm Config/Signing.local.xcconfig
       # Las capturas que guardan las pruebas de interfaz, para compararlas con el lienzo.
       - name: Capturas de la app
         if: ${{ !cancelled() }}
