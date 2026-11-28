@@ -143,6 +143,10 @@ build_part() {
       DYLIB="$w/libretro/nestopia_libretro.dylib"
       ;;
     bsnes)
+      # nall especializa std::is_signed e is_unsigned para los enteros de 128 bits, y la
+      # libc++ de Xcode 26 lo marca como error (-Winvalid-specialization). La respuesta de
+      # libc++ para esos tipos es la misma, así que basta con apagar el aviso.
+      cxx="$cxx -Wno-invalid-specialization"
       mkdir -p "$w"
       rsync -a --delete --exclude .git "$ROOT/Cores/bsnes/src/" "$w/"
       if [ "$part" = mac ]; then
