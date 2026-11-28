@@ -1,36 +1,38 @@
 # Kairo para iPhone: diseño de la fase 1 (GBA, NES y SNES)
 
 - Fecha: 2026-11-28
-- Estado: borrador para que Gabriel lo apruebe
+- Estado: borrador para aprobar (ya pasó la revisión de un segundo lector)
 - Prototipo aprobado (lienzo, versión 13): https://claude.ai/artifact/BxPtF2MDndjMapMxkzFUbW
   (copia de referencia en `docs/design/prototype/` y colores en `docs/design/skins.json`)
 - Investigación previa: https://claude.ai/artifact/NzXEvjm7SLUhQegmYWKmyf
 
 ## 1. Intención
 
-Gabriel quiere **Kairo**, su propio emulador para su iPhone 15 (chip A16), con el diseño
-"v2" que ya aprobó: fondo oscuro tipo panel gamer, rosado `#FF2E63` para jugar y acciones,
+**Kairo** es un emulador personal para un iPhone 15 (chip A16), con el diseño "v2" que su
+dueño ya aprobó: fondo oscuro tipo panel gamer, rosado `#FF2E63` para jugar y acciones,
 cian `#08D9D6` para lo activo, mascota pixel, tarjetas con forma de cartucho y skins que
 cambian el color de toda la app.
 
 Esta fase convierte el prototipo en una app real que corre juegos de **Game Boy Advance,
-NES y Super Nintendo** que el propio usuario importa. Después vendrán DS, N64, PSP, 3DS y
-PS2 (ver la investigación), así que la base tiene que permitir sumar consolas sin rehacerla.
+NES y Super Nintendo** que el propio usuario importa. Después vendrán más consolas (DS,
+N64, PSP, 3DS y PS2, ver la investigación), así que la base tiene que permitir sumarlas sin
+rehacerla.
 
 Kairo es solo el emulador. Nunca trae, descarga ni enlaza juegos, BIOS ni firmware.
 
-Por qué ahora: el prototipo ya está aprobado y Gabriel quiere jugar en su iPhone con su
-propia app. Pidió además que cada paso quede guardado en su GitHub (`Xous3r/kairo`).
+Por qué ahora: el prototipo ya está aprobado y el dueño quiere jugar en su iPhone con su
+propia app. Pidió además que cada paso quede guardado en GitHub (`Xous3r/kairo`).
 
 ## 2. Qué significa "listo" en esta fase
 
-En el iPhone 15 de Gabriel, instalada desde su Mac con Xcode:
+En el iPhone 15 del dueño, instalada desde su Mac con Xcode:
 
 1. Importa un archivo `.gba`, `.nes`, `.sfc`/`.smc` (o un `.zip` con uno de ellos) desde
    la app Archivos, desde "Compartir" o dejándolo en la carpeta Kairo › Juegos, y aparece en
    Colección con su consola.
-2. Abre la ficha, toca **Jugar** y el juego corre a velocidad completa (60 cuadros por
-   segundo) con sonido y los controles de su consola en pantalla, como en el lienzo.
+2. Abre la ficha, toca **Jugar** y el juego corre a su velocidad completa (60 cuadros por
+   segundo, o 50 si es una versión europea) con sonido y los controles de su consola en
+   pantalla, como en el lienzo.
 3. Pausa, guarda y carga estados, y usa el avance rápido.
 4. Cierra la app (incluso a la fuerza) y al volver sigue donde quedó.
 5. La skin elegida pinta toda la app y los controles.
@@ -41,29 +43,42 @@ En el iPhone 15 de Gabriel, instalada desde su Mac con Xcode:
 - App iOS nativa en SwiftUI para iPhone, en vertical.
 - Pantallas del lienzo: Inicio, Colección, Ficha del juego, Jugando (GBA, NES, SNES),
   Pausa, Ajustes (Básico y Avanzado) y Skins.
-- Emulación de GBA, NES y SNES con núcleos open source a través de la API de libretro.
+- Emulación de GBA, NES y SNES con núcleos open source a través de la API de libretro, un
+  núcleo por consola.
 - Importar juegos desde Archivos, desde "Compartir/Abrir en", desde la carpeta
   Kairo › Juegos visible en la app Archivos, y desde `.zip`.
+- Traer partidas de batería de otro emulador (`.sav` o `.srm`).
 - Biblioteca guardada en el teléfono: favoritos, listas propias, estados (Nuevo, Sin jugar,
   Jugando, Terminado), tiempo jugado, última partida, búsqueda, filtros y orden.
-- Partidas de batería (`.srm`) guardadas solas; estados guardados manuales y automático,
-  con miniatura; reanudar al abrir.
+- Partidas de batería guardadas solas; estados guardados manuales y automático, con
+  miniatura; reanudar al abrir.
 - Avance rápido 1x, 2x, 4x y 8x.
 - Controles táctiles por consola, multitáctiles, con vibración suave; mandos físicos
   (MFi, Xbox, PlayStation) con un mapeo por defecto.
 - Las 8 skins del prototipo, colores A/B propios, transparencia, tamaño y letras.
 - Filtros de pantalla: ninguno, LCD y tele antigua (CRT), con "Automático" como en Ajustes.
+- Los ajustes por consola del lienzo que no dependen de tener otro motor: colores de la
+  pantalla original y sensores del iPhone (GBA), región (NES y SNES), sin parpadeo (NES) y
+  menos lentitud (SNES).
 - Todo en español.
 
 ## 4. No-objetivos (quedan para después)
 
 - DS, N64, PSP, 3DS y PS2.
+- **Game Boy y Game Boy Color.** mGBA ya los corre, pero necesitan su propia pantalla
+  (10:9), sus controles y su lugar en Colección, y el lienzo no los tiene. Pueden entrar
+  justo después de esta fase con poco trabajo.
 - Publicar en el App Store o TestFlight.
-- Rebobinar, trucos, traducir pantalla, transmitir a la TV, iCloud, portadas descargadas,
-  modo horizontal e inglés. El prototipo muestra algunas de estas funciones; en esta fase
-  **se esconden** hasta que existan, para no mostrar botones que no hacen nada.
-- Importar BIOS. GBA funciona sin BIOS gracias al BIOS libre que trae mGBA; NES y SNES no
-  la necesitan.
+- Elegir otro motor por consola (VBA-M, FCEUmm, Mesen-S). El lienzo lo muestra en
+  Ajustes › Avanzado; en esta fase cada consola trae un solo motor y ese selector se
+  esconde.
+- Rebobinar, trucos, traducir pantalla, transmitir a la TV, copia en iCloud, portadas
+  descargadas, modo horizontal (también con mando) e inglés. El prototipo muestra algunas de
+  estas funciones; en esta fase **se esconden** hasta que existan, para no mostrar botones
+  que no hacen nada.
+- Importar BIOS: "Agregar mi BIOS" se esconde. GBA funciona sin BIOS gracias al BIOS libre
+  que trae mGBA; NES y SNES no la necesitan. La tarjeta del lienzo que explica esto sí se
+  muestra.
 
 ## 5. Anti-objetivos (cosas que harían fracasar la fase aunque "funcione")
 
@@ -77,20 +92,31 @@ En el iPhone 15 de Gabriel, instalada desde su Mac con Xcode:
 
 ## 6. Restricciones
 
-- **Teléfono:** iPhone 15, iOS 17 o más nuevo (versión exacta por confirmar). Pantalla de
-  393 × 852 puntos a 3x, 60 Hz, con Dynamic Island.
-- **Compilar:** solo en macOS con Xcode. Gabriel tiene una Mac (modelo, macOS y versión de
-  Xcode por confirmar). Mínimo previsto: Xcode 16.
-- **Ambiente de Claude:** Linux, sin Swift ni herramientas de Apple. Claude no puede
-  compilar la app aquí: compila y prueba en la Mac de Gabriel con Remote Control, o en
-  GitHub Actions (macOS), que en un repositorio privado tiene pocos minutos al mes.
-- **Firma:** con el Apple ID de Gabriel. Si es gratuito, la app dura 7 días instalada y se
+- **Teléfono:** iPhone 15 con iOS 17 o más nuevo (la versión exacta se revisa en la
+  primera tarea del plan). Pantalla de 393 × 852 puntos a 3x, 60 Hz, con Dynamic Island.
+- **Compilar:** solo en macOS con Xcode. El dueño tiene una Mac con Apple Silicon
+  (confirmado); las versiones de macOS y de Xcode se revisan en la primera tarea del plan.
+  Para instalar en el iPhone, Xcode tiene que ser compatible con su versión de iOS (por
+  ejemplo, un iPhone con iOS 26 pide Xcode 26 o más nuevo); si no lo es, el plan empieza
+  por actualizarlo.
+- **Ambiente de Claude:** Linux, sin Swift ni herramientas de Apple. Claude no compila la
+  app aquí: compila y prueba en las Mac de GitHub Actions y, para instalar en el iPhone, en
+  la Mac del dueño.
+- **GitHub:** el repositorio es **público**. En repositorios públicos las Mac estándar de
+  GitHub Actions son gratis. Si pasara a privado, la cuenta gratuita trae unos USD 12 al
+  mes (cerca de 190 minutos de Mac) y casi todo se compilaría en la Mac del dueño. Mientras
+  sea público, los documentos no llevan datos personales.
+- **Firma:** con el Apple ID del dueño. Si es gratuito, la app dura 7 días instalada y se
   vuelve a instalar desde Xcode; si es de pago (USD 99/año), dura un año.
 - **Licencias:** mGBA es MPL-2.0, Nestopia UE es GPL-2.0 o posterior, bsnes es GPL-3.0
   (solo versión 3). Por eso Kairo se publica como **GPL-3.0**, con los avisos de terceros y
   una pantalla de Licencias en Ajustes. Snes9x queda fuera: su licencia no comercial no se
   puede mezclar con la GPL.
 - **Sin red:** en esta fase Kairo no usa internet (ni analíticas, ni descargas).
+- **Aspecto en iOS 26 o más nuevo:** al compilar con Xcode 26 o más nuevo, las barras,
+  pestañas, interruptores y hojas estándar de iOS toman el nuevo estilo de vidrio del
+  sistema. Para que Kairo se vea como el lienzo, esos componentes se dibujan a mano (ver
+  8.6).
 
 ## 7. Enfoques que consideramos
 
@@ -101,8 +127,8 @@ En el iPhone 15 de Gabriel, instalada desde su Mac con Xcode:
 | C. Escribir los emuladores desde cero | Control total | Meses por consola y peor compatibilidad (descartado) |
 | D. Usar RetroArch | Muchísimos núcleos | No se puede dejar con el diseño de Kairo (descartado) |
 
-Gabriel habló del resultado y no del cómo, así que Claude eligió **A** (le avisó en el hilo
-el 2026-11-28; puede cambiarlo al aprobar este documento).
+El dueño habló del resultado y no del cómo, así que Claude eligió **A** (lo avisó en el
+hilo el 2026-11-28; se puede cambiar al aprobar este documento).
 
 ## 8. Diseño
 
@@ -138,17 +164,20 @@ Respaldo si un núcleo falla: NES con FCEUmm (GPL-2.0+) o QuickNES (LGPL-2.1+); 
 Mesen-S (GPL-3.0). Antes de fijar un núcleo hay que revisar su archivo de licencia en el
 commit elegido.
 
+- Un solo núcleo por consola en esta fase. La forma de cargar núcleos queda lista para
+  sumar otros después (de respaldo o para elegir en Avanzado) sin tocar el resto.
 - Cada núcleo entra como **submódulo de git** en `Cores/<núcleo>/src`, fijado a un commit.
 - `Cores/build-cores.sh` compila cada núcleo como biblioteca dinámica y la envuelve en un
   **XCFramework** con tres partes: iPhone (`ios-arm64`), simulador (`ios-arm64-simulator`)
-  y Mac (`macos-arm64`, para las pruebas automáticas). El resultado queda en `Cores/build/`
+  y Mac (`macos-arm64`, para las pruebas automáticas). Basta con Apple Silicon: la Mac del
+  dueño y las Mac estándar de GitHub Actions lo son. El resultado queda en `Cores/build/`
   (fuera de git) y solo se recompila si cambia el commit del núcleo o el script.
 - La app **incrusta y firma** los tres frameworks pero **no los enlaza**: los abre al jugar
   con `dlopen` y busca sus funciones con `dlsym`. Así cada núcleo vive en su propio espacio
   y no chocan sus funciones `retro_*`, que se llaman igual en todos. Abrir frameworks
   incluidos en la app está permitido en iOS; nada se descarga.
 - Una fase de compilación de Xcode llama a `build-cores.sh` antes de compilar la app, así
-  Gabriel solo abre el proyecto y aprieta Run.
+  basta con abrir el proyecto y apretar Run.
 - Requisitos en la Mac: Xcode y Homebrew con `cmake` (mGBA lo necesita) y `xcodegen`.
   `Scripts/bootstrap.sh` revisa e instala lo que falte.
 
@@ -164,26 +193,41 @@ apuntan a la sesión activa (solo corre un juego a la vez).
 partidas, formato de píxel (RGB565 y XRGB8888), opciones del núcleo en su forma clásica
 (`SET_VARIABLES`, `GET_VARIABLE`, `GET_VARIABLE_UPDATE`; versión de opciones 0), interfaz
 de log, `GET_CAN_DUPE`, `GET_INPUT_BITMASKS`, `SET_GEOMETRY`, `SET_SYSTEM_AV_INFO`,
-idioma español. Lo desconocido responde "no".
+interfaz de sensores e idioma español. Lo desconocido responde "no".
 
-**Opciones por defecto de Kairo:** mGBA sin BIOS externa; bsnes con PPU y DSP rápidos (para
-cuidar batería); el resto, lo que traiga cada núcleo. Quien construye confirma los nombres
-exactos de cada opción en el código del núcleo.
+**Opciones del núcleo.** Por defecto: mGBA sin BIOS externa; bsnes con PPU y DSP rápidos
+(para cuidar batería); el resto, lo que traiga cada núcleo. Los ajustes por consola del
+lienzo se traducen a opciones del núcleo:
+
+- Colores de la pantalla original (GBA) → corrección de color de mGBA.
+- Región (NES y SNES: Auto, NTSC, PAL) → región de Nestopia y de bsnes.
+- Sin parpadeo (NES) → quitar el límite de sprites por línea de Nestopia.
+- Menos lentitud (SNES) → acelerar la CPU de bsnes.
+
+Quien construye confirma los nombres exactos de cada opción en el código del núcleo.
 
 **Hilo y tiempos.** Todo lo que toca al núcleo corre en un hilo propio de alta prioridad,
-nunca en el principal. La pantalla manda el ritmo: un `CADisplayLink` en ese hilo corre un
-cuadro del núcleo por refresco (60 Hz). Como las consolas no van exactamente a 60
-(GBA ~59,73; NES y SNES ~60,10), el audio se ajusta a esa diferencia y además usa
-**control dinámico de tasa** (±0,5 % según qué tan lleno esté el búfer) para no cortarse
-nunca. Avance rápido: varios cuadros por refresco y audio en silencio mientras dure. La UI
-manda órdenes por una cola (pausar, seguir, guardar estado, cargar, reiniciar, velocidad).
+nunca en el principal. La pantalla manda el ritmo con un `CADisplayLink` en ese hilo:
+
+- Si el juego va cerca de 60 cuadros por segundo (GBA ~59,73; NES y SNES de América y
+  Japón ~60,10), corre un cuadro del núcleo por refresco y el audio absorbe la pequeña
+  diferencia con **control dinámico de tasa** (±0,5 % según qué tan lleno esté el búfer)
+  para no cortarse nunca.
+- Si va lejos de 60 (versiones europeas PAL, ~50 cuadros por segundo), Kairo corre los
+  cuadros a la velocidad del juego con un acumulador de tiempo: algunos cuadros se ven dos
+  veces, pero el juego va a su velocidad real y el sonido no se acelera.
+
+Avance rápido: varios cuadros por refresco y audio en silencio mientras dure. La UI manda
+órdenes por una cola (pausar, seguir, guardar estado, cargar, reiniciar, velocidad).
 
 **Video.** El núcleo entrega cada cuadro; se copia a un búfer triple y una vista Metal
 (`MTKView`) dibuja el último completo. RGB565 se sube como textura `b5g6r5Unorm` y
 XRGB8888 como `bgra8Unorm`. El tamaño en pantalla sigue al lienzo (GBA 3:2, NES y SNES
-4:3) usando la relación de aspecto que informa el núcleo. Para que los píxeles no se vean
-disparejos con un tamaño no entero se usa "bilineal nítido" (agrandar a un entero y luego
-suavizar apenas). Los filtros LCD y CRT son shaders de Metal encima.
+4:3) usando la relación de aspecto que informa el núcleo. Con "Píxeles exactos" prendido
+(por defecto, como en el lienzo) la imagen crece en múltiplos enteros y puede dejar bordes;
+apagado, llena el marco con "bilineal nítido" (agrandar a un entero y luego suavizar apenas)
+para que los píxeles no se vean disparejos. Los filtros LCD y CRT son shaders de Metal
+encima.
 
 **Audio.** El núcleo entrega bloques estéreo de 16 bits a su propia frecuencia (por
 ejemplo ~32 kHz en SNES). Van a un búfer circular sin bloqueos (un productor, un
@@ -195,14 +239,35 @@ suene igual (`.playback`). Una llamada o Siri pausan el juego.
 arriba, abajo, izquierda, derecha, A, X, L, R). Los controles táctiles y los mandos físicos
 escriben ahí; el núcleo lo lee en cada cuadro.
 
+**Sensores.** Para los pocos juegos de GBA que se controlan inclinando o girando la
+consola, Kairo responde la interfaz de sensores de libretro con el acelerómetro y el
+giroscopio del iPhone (`CoreMotion`), solo si "Sensores del iPhone" está prendido (viene
+apagado, como en el lienzo). Quien construye confirma que el commit elegido de mGBA la usa.
+
+**Rendimiento.** Kairo guarda un registro corto de cada sesión (cuadros por segundo,
+cuadros perdidos, cortes de sonido) que se puede compartir desde Ajustes › Acerca de, para
+revisar un problema de velocidad sin estar al lado del iPhone. "Mostrar FPS" lo muestra
+en pantalla mientras se juega.
+
 ### 8.4 Partidas: batería, estados y reanudar
 
-- **Partida de batería (`.srm`):** al cargar el juego se copia a la memoria del núcleo; se
-  guarda al pausar, al ir a segundo plano, al salir y cada pocos segundos si cambió.
+- **Partida de batería:** se llama como el archivo del juego y vive en
+  `Documents/Partidas/<consola>/<nombre del archivo>.srm`. Al cargar el juego se copia a la
+  memoria del núcleo; se guarda al pausar, al ir a segundo plano, al salir y cada pocos
+  segundos si cambió.
+- **Traer partidas de otro emulador:** un `.sav` o `.srm` dejado en `Partidas/` (con la app
+  Archivos o el Finder) se asocia al juego que tiene el mismo nombre de archivo y pasa a
+  ser su partida de batería. Si el juego ya tenía una, la anterior se guarda como respaldo
+  y no se borra. Si no hay ningún juego con ese nombre, el archivo queda donde está y Kairo
+  lo avisa.
 - **Estados guardados:** `retro_serialize` a un archivo por ranura, más una miniatura PNG
-  del último cuadro y un JSON con fecha y tipo (manual o automático).
-- **Estado automático:** se guarda al salir del juego, al ir a segundo plano y al cerrar.
-  Al abrir de nuevo el juego, Kairo lo carga y sigue donde quedaste.
+  del último cuadro y un JSON con fecha, tipo (manual o automático), núcleo y versión del
+  núcleo.
+- **Estado automático:** se guarda al salir del juego, al ir a segundo plano y al cerrar
+  (se puede apagar con "Guardado automático"). Al abrir de nuevo el juego, Kairo lo carga y
+  sigue donde quedaste, salvo que la partida de batería sea más nueva (por ejemplo, recién
+  traída de otro emulador): entonces arranca desde la partida, porque cargar el estado la
+  pisaría.
 - Al ir a segundo plano el juego se pausa; al volver se muestra Pausa con "Volver al juego".
 
 ### 8.5 Biblioteca (KairoLibrary)
@@ -211,7 +276,8 @@ escriben ahí; el núcleo lo lee en cada cuadro.
 `LSSupportsOpeningDocumentsInPlace` para que se vean en la app Archivos):
 
 - `Documents/Juegos/`: los juegos (es la carpeta "Kairo › Juegos" que menciona el lienzo).
-- `Documents/Partidas/`: las partidas de batería, visibles para que el usuario las respalde.
+- `Documents/Partidas/`: las partidas de batería por consola, visibles para respaldarlas o
+  traerlas de otro emulador.
 - `Application Support/Kairo/Estados/`: estados guardados y miniaturas.
 
 **Formas de importar:**
@@ -251,6 +317,11 @@ color de su consola (GBA color A, NES color B, SNES color de texto).
 
 - **Referencia visual:** el lienzo versión 13 manda. Las medidas del lienzo (390 × 844) se
   escalan al ancho del teléfono (393) y se acomodan a las áreas seguras.
+- **Componentes propios:** la barra inferior, los interruptores, los selectores, los
+  deslizadores y las hojas se dibujan en SwiftUI con el estilo del lienzo, en vez de usar
+  los de iOS, para que se vean igual con cualquier versión de iOS. Lo del sistema que el
+  lienzo no muestra (selector de Archivos, hoja de Compartir, avisos) queda como iOS lo
+  dibuja.
 - **Navegación:** barra inferior con Inicio, Colección, Skins y Ajustes; Jugando ocupa toda
   la pantalla y Pausa aparece encima del juego detenido.
 - **Inicio:** saludo según la hora ("Buenas noches") más el nombre si el usuario lo escribió
@@ -269,7 +340,10 @@ color de su consola (GBA color A, NES color B, SNES color de texto).
 - **Pausa:** estados (guardar y cargar), avance rápido, filtro de pantalla, skin del control,
   "Salir del juego" (vuelve a donde estabas) y "Volver al juego".
 - **Ajustes:** Básico y Avanzado, cada ajuste con una línea de ayuda en español simple
-  (Gabriel no conoce los ajustes de emuladores). Incluye la pantalla de Licencias.
+  (pensado para alguien que no conoce los ajustes de emuladores). En esta fase se esconden
+  Motor, Rebobinar, Copia en iCloud y Agregar mi BIOS. Acerca de incluye "Compartir
+  registro" (ver 8.3) y la pantalla de Licencias, que nombra solo lo que la app trae de
+  verdad: mGBA, Nestopia UE, bsnes, ZIPFoundation, las letras y `libretro.h`.
 - **Skins:** las 8 del prototipo (Kairo Arcade, Atardecer, Selva, Glaciar, Volcán, Neón,
   Océano, Grafito), colores de A y B tomados de otra skin, transparencia 50/75/100 %, tamaño
   chico/normal/grande y letras sí/no. Los valores exactos están en `docs/design/skins.json`.
@@ -293,8 +367,10 @@ color de su consola (GBA color A, NES color B, SNES color de texto).
   al apretar (se puede apagar).
 - **Skins en los controles:** transparencia, tamaño y letras como en el prototipo.
 - **Mandos físicos** (`GameController`): al conectar uno se esconden los controles táctiles
-  (ajustable). Mapeo por posición, al estilo de las consolas: botón derecho = A, de abajo =
-  B, de arriba = X, izquierdo = Y; gatillos L y R; botón de menú abre Pausa.
+  ("Esconder botones con mando", prendido por defecto). Mapeo por posición, al estilo de las
+  consolas: botón derecho = A, de abajo = B, de arriba = X, izquierdo = Y; gatillos L y R;
+  botón de menú abre Pausa. La app sigue en vertical aunque haya mando; los mandos que se
+  enganchan al iPhone y piden ponerlo horizontal quedan para cuando exista ese modo.
 
 ### 8.8 Estructura del repositorio
 
@@ -316,70 +392,89 @@ kairo/
 ```
 
 El identificador de la app y el equipo de firma se ponen en un solo lugar
-(`Config/Signing.local.xcconfig`). Con un Apple ID gratuito el identificador tiene que ser
-único en Apple (por ejemplo `com.<nombre>.kairo`).
+(`Config/Signing.local.xcconfig`, fuera de git). Con un Apple ID gratuito el identificador
+tiene que ser único en Apple (por ejemplo `com.<nombre>.kairo`).
 
 ### 8.9 Cómo se compila, se prueba y se guarda en GitHub
 
-- **Dónde se compila:** en la Mac de Gabriel con una sesión de Remote Control de Claude
-  (necesita la app de escritorio de Claude con Remote Control encendido y la carpeta del
-  repositorio). Si la Mac no está disponible, en GitHub Actions.
-- **CI:** un workflow en macOS que corre en cada pull request hacia `main`: compila los
-  núcleos (con caché), corre las pruebas de KairoKit y compila la app para el simulador.
-  Como el repositorio es privado y los minutos de Mac son pocos, corre solo en pull requests
-  y con caché agresiva.
+- **Compilar y probar:** en GitHub Actions, con Mac. Como el repositorio es público, el
+  workflow corre en cada push a una rama y en cada pull request hacia `main`: compila los
+  núcleos (con caché), corre las pruebas de KairoKit, compila la app para el simulador y
+  corre la prueba de interfaz. Si el repositorio pasa a privado, corre solo en pull requests
+  y Claude compila sobre todo en la Mac del dueño.
+- **Instalar en el iPhone:** desde la Mac del dueño, con el iPhone conectado por cable (o
+  emparejado por Wi-Fi) y el Modo de desarrollador activado. Lo hace Claude con una sesión
+  de Remote Control (la app de escritorio de Claude con Remote Control encendido y la
+  carpeta del repositorio en la Mac) o el dueño apretando Run en Xcode. Hace falta al final
+  de cada hito, o cuando el dueño quiera probar.
 - **Cada paso en GitHub:** una rama por hito, un commit por tarea del plan, push después de
   cada tarea y un pull request por hito con la descripción en español.
-- **Capturas:** en cada hito, capturas del simulador de cada pantalla para compararlas con
-  el lienzo antes de pedirle a Gabriel que pruebe en su iPhone.
+- **Capturas:** en cada hito, capturas del simulador de cada pantalla (desde GitHub Actions)
+  para compararlas con el lienzo antes de pedirle al dueño que pruebe en su iPhone.
 
 ### 8.10 Pruebas
 
-- **Unitarias (KairoKit, en la Mac):** detección de consola con encabezados sintéticos,
+- **Unitarias (KairoKit, en Mac):** detección de consola con encabezados sintéticos,
   limpieza de nombres, SHA-1, `.zip`, filtros y órdenes de la biblioteca (los mismos casos
   que se simularon en el prototipo), skins, búfer de audio, mapa de botones, nombres de
-  archivos de partidas.
-- **De núcleos (en la Mac):** con los núcleos compilados para macOS y **ROMs de prueba
+  archivos de partidas, asociación de partidas traídas de otro emulador, la regla de
+  reanudar (partida más nueva que el estado automático) y el ritmo de cuadros (un núcleo de
+  50 cuadros por segundo con un reloj simulado de 60 Hz avanza 50 por segundo).
+- **De núcleos (en Mac):** con los núcleos compilados para macOS y **ROMs de prueba
   generadas por el propio código de prueba** (programas mínimos que pintan la pantalla de un
   color; no son juegos): correr 120 cuadros y revisar tamaño, formato y color del cuadro;
   guardar y cargar un estado; ida y vuelta de la partida de batería.
 - **De interfaz (simulador):** abrir la app, Colección vacía, importar una ROM de prueba,
   abrir la ficha, jugar, abrir Pausa y salir.
-- **En el iPhone (Gabriel, con sus juegos):** lista corta por consola: 10 minutos a 60 fps,
-  sonido sin cortes, controles sin retraso, guardar y cargar, cerrar a la fuerza y seguir.
+- **En el iPhone (el dueño, con sus juegos):** lista corta por consola: 10 minutos a su
+  velocidad completa, sonido sin cortes, controles sin retraso, guardar y cargar, cerrar a
+  la fuerza y seguir. Si algo va lento, el registro de rendimiento se comparte desde
+  Ajustes.
 
 ### 8.11 Hitos
 
-Cada hito termina con algo que Gabriel puede instalar y probar.
+Cada hito termina con algo que el dueño puede instalar y probar.
 
 | Hito | Qué trae | Listo cuando |
 |---|---|---|
-| M0 Esqueleto | Repositorio, licencias, proyecto Xcode, núcleos compilando, CI, app con tema y barra inferior | Gabriel instala la app vacía en su iPhone |
-| M1 Primer juego (GBA) | Puente libretro, video Metal, audio, controles GBA, tiempos | Un juego de GBA suyo corre 10 min a 60 fps con sonido |
-| M2 NES y SNES | Núcleos, controles y pantallas 4:3 | Un juego de cada una corre bien |
+| M0 Esqueleto | Revisar la Mac y el iOS del iPhone, repositorio, licencias, proyecto Xcode, núcleos compilando, CI, app con tema y barra inferior | La app vacía se instala en el iPhone |
+| M1 Primer juego (GBA) | Puente libretro, video Metal, audio, controles GBA, tiempos, "Mostrar FPS" y registro de rendimiento | Un juego de GBA corre 10 min a 60 fps con sonido |
+| M2 NES y SNES | Núcleos, controles y pantallas 4:3, ritmo para versiones de 50 Hz | Un juego de cada una corre bien |
 | M3 Biblioteca | Importar (4 formas), Colección, Inicio y Ficha con datos reales | Importa, encuentra y abre sus juegos |
-| M4 Partidas | Batería, estados con miniatura, reanudar, Pausa, avance rápido | Cierra a la fuerza y sigue donde estaba |
-| M5 Skins y Ajustes | Skins, Ajustes Básico y Avanzado, filtros, mandos, vibración | Cambia la skin y se ve en toda la app |
-| M6 Pulido | Accesibilidad, estados vacíos, ícono, Licencias, revisión en el iPhone | Gabriel aprueba la fase |
+| M4 Partidas | Batería, partidas de otro emulador, estados con miniatura, reanudar, Pausa, avance rápido | Cierra a la fuerza y sigue donde estaba |
+| M5 Skins y Ajustes | Skins, Ajustes Básico y Avanzado, ajustes por consola, sensores, filtros, mandos, vibración | Cambia la skin y se ve en toda la app |
+| M6 Pulido | Accesibilidad, estados vacíos, ícono, Licencias, revisión en el iPhone | El dueño aprueba la fase |
 
-## 9. Decisiones que tomó Claude (para que Gabriel las revise)
+## 9. Decisiones que tomó Claude (para que el dueño las revise)
 
 1. Enfoque A: app propia en SwiftUI con núcleos libretro.
-2. Núcleos mGBA, Nestopia UE y bsnes; Snes9x fuera por su licencia.
+2. Un núcleo por consola: mGBA, Nestopia UE y bsnes. Snes9x queda fuera por su licencia y
+   el selector de motor del lienzo se esconde en esta fase (ver 4).
 3. Kairo con licencia GPL-3.0 (lo exigen los núcleos).
-4. iOS 17 como mínimo, solo iPhone y solo vertical en esta fase.
-5. Las funciones del prototipo que aún no se programan se esconden hasta que existan.
-6. El sonido respeta el modo silencio por defecto.
-7. Compilar y probar en la Mac de Gabriel con Remote Control; CI solo en pull requests.
-8. El repositorio sigue privado.
+4. iOS 17 como mínimo, solo iPhone y solo vertical, también con mando (ver 8.7).
+5. Game Boy y Game Boy Color quedan para justo después de esta fase (ver 4).
+6. Las funciones del prototipo que aún no se programan se esconden hasta que existan.
+7. El sonido respeta el modo silencio por defecto.
+8. Compilar y probar en GitHub Actions mientras el repositorio sea público; instalar en el
+   iPhone desde la Mac del dueño.
 9. El saludo de Inicio usa la hora del día y un nombre opcional en Ajustes (el prototipo
    tenía un nombre fijo).
 10. Mandos físicos con mapeo por posición estilo consola.
+11. Las versiones europeas (50 Hz) corren a su velocidad real (ver 8.3).
+12. Las partidas de batería se llaman como el archivo del juego, para poder traerlas de
+    otro emulador; si la partida es más nueva que el estado automático, el juego arranca
+    desde la partida (ver 8.4).
+13. Sensores del iPhone para los juegos de GBA que los usan, apagados por defecto como en
+    el lienzo.
+14. La barra inferior, los interruptores y las hojas se dibujan a mano para que se vean
+    como el lienzo en iOS 26 o más nuevo (ver 8.6).
+15. Un registro de rendimiento que se puede compartir, además de "Mostrar FPS" (ver 8.3).
 
 ## 10. Lo que queda en manos de quien construye
 
 Commits exactos de cada núcleo; nombres y valores de las opciones de cada núcleo; detalles
-del remuestreo de audio y del control dinámico de tasa; shaders; esquema exacto de
-SwiftData; versión de XcodeGen y si usar carpetas sincronizadas de Xcode 16; claves de caché
-de CI; cómo se dibuja el arte pixel del prototipo en SwiftUI; el ícono de la app (a partir de
-la mascota, sin formas de consolas reales).
+del remuestreo de audio, del control dinámico de tasa y del acumulador de cuadros; tamaños
+exactos de la pantalla de juego con "Píxeles exactos"; shaders; esquema exacto de SwiftData;
+versión de XcodeGen y si usar carpetas sincronizadas de Xcode; claves de caché de CI; cómo
+se dibuja el arte pixel del prototipo en SwiftUI; el ícono de la app (a partir de la
+mascota, sin formas de consolas reales).

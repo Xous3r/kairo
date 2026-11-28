@@ -12,7 +12,8 @@ Esta carpeta guarda una copia de referencia para programar sin depender del enla
 
   Son archivos del lienzo, no de la app: sirven para leer medidas, colores, textos, etiquetas
   de accesibilidad y comportamiento. Los juegos que aparecen son ejemplos con nombres de
-  juegos homebrew; no hay ningún juego incluido.
+  juegos homebrew; no hay ningún juego incluido. En `Main`, el nombre del saludo se cambió
+  por «Tu nombre»: en la app ese nombre es opcional y se escribe en Ajustes.
 - `skins.json`: las 8 skins con el valor exacto de cada color y una leyenda de qué pinta
   cada uno.
 
