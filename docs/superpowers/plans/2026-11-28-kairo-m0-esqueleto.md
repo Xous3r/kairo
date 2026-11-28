@@ -89,7 +89,7 @@ Scripts/bootstrap.sh  Scripts/ci-simulator.sh
 
 ---
 
-### Tarea 1: Núcleos compilados y verificados en CI
+### Task 1: Núcleos compilados y verificados en CI
 
 **Files:**
 - Create: `.gitmodules` y los submódulos:
@@ -254,7 +254,7 @@ Commit: `Núcleos: compilación para iPhone, simulador y Mac`. Expected: CI en v
 
 ---
 
-### Tarea 2: LibretroC y carga de núcleos en Swift
+### Task 2: LibretroC y carga de núcleos en Swift
 
 **Files:**
 - Create: `Packages/KairoKit/Package.swift`
@@ -370,7 +370,7 @@ nonisolated(unsafe) var received: [(Int32, String)] = []
 
 ---
 
-### Tarea 3: KairoTheme, las skins del lienzo
+### Task 3: KairoTheme, las skins del lienzo
 
 **Files:**
 - Move: `git mv docs/design/skins.json Packages/KairoKit/Sources/KairoTheme/Resources/skins.json`
@@ -441,7 +441,7 @@ nonisolated(unsafe) var received: [(Int32, String)] = []
 
 ---
 
-### Tarea 4: Proyecto de Xcode, firma y app que arranca
+### Task 4: Proyecto de Xcode, firma y app que arranca
 
 **Files:**
 - Create: `project.yml`, `Config/Kairo.xcconfig`, `Config/Signing.local.xcconfig.example`, `Config/Kairo-Info.plist`, `App/KairoApp.swift`, `App/Resources/Assets.xcassets` (colores `LaunchBackground` `#050816` y `AccentColor` `#08D9D6`), `Scripts/ci-simulator.sh`
@@ -558,7 +558,7 @@ func testAppLaunches() {
 
 ---
 
-### Tarea 5: Letras y colores de la skin en SwiftUI
+### Task 5: Letras y colores de la skin en SwiftUI
 
 **Files:**
 - Create:
@@ -617,7 +617,7 @@ Confirma cada nombre PostScript con `fontTools.ttLib.TTFont(f)["name"].getDebugN
 
 ---
 
-### Tarea 6: Barra inferior y pantallas vacías
+### Task 6: Barra inferior y pantallas vacías
 
 **Files:**
 - Create:
@@ -693,7 +693,7 @@ func testTabBarSitsAboveTheHomeIndicator() {
 
 ---
 
-### Tarea 7: Ajustes › Acerca de Kairo, con los motores incluidos
+### Task 7: Ajustes › Acerca de Kairo, con los motores incluidos
 
 **Files:**
 - Create: `App/Screens/AboutCoreRow.swift`
@@ -741,7 +741,7 @@ func testAjustesListsTheThreeCores() {
 
 ---
 
-### Tarea 8: `Scripts/bootstrap.sh` y README
+### Task 8: `Scripts/bootstrap.sh` y README
 
 **Files:**
 - Create: `Scripts/bootstrap.sh`
@@ -782,7 +782,7 @@ rm Config/Signing.local.xcconfig
 
 ---
 
-### Tarea 9: Revisar la Mac del dueño e instalar en el iPhone
+### Task 9: Revisar la Mac del dueño e instalar en el iPhone
 
 Esta tarea necesita al dueño. Las demás no dependen de ella. Los pasos 1 y 2 se hacen al empezar la ejecución (ver "Cómo se verifica cada paso").
 
@@ -821,7 +821,7 @@ Esta tarea necesita al dueño. Las demás no dependen de ella. Los pasos 1 y 2 s
 
 ---
 
-### Tarea 10: Cerrar el hito
+### Task 10: Cerrar el hito
 
 - [ ] **Step 1:** Revisión de toda la rama según el método elegido. Corrige lo que salga y empuja.
 - [ ] **Step 2:** Marca el pull request como listo (`gh api -X POST repos/Xous3r/kairo/pulls/<n>/ccr/ready_for_review`) y actualiza su descripción en español: qué trae M0, cómo probarlo, las capturas de CI y el pie de atribución.
