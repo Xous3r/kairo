@@ -17,6 +17,22 @@ El código de cada núcleo está en su submódulo, fijado al commit que dice la 
 El archivo de licencia de bsnes también cubre libco, nall, ruby y hiro, del mismo autor,
 con una licencia tipo ISC.
 
+## Letras
+
+Las tres vienen de https://github.com/google/fonts, commit
+`5026800714d07231937d92eb4cceabf06e05d74e`, con la licencia SIL Open Font License 1.1
+(OFL-1.1). Van dentro de la app junto con su licencia, en
+[`App/Resources/Fonts/`](App/Resources/Fonts/).
+
+| Letra | Para qué | Archivos | Licencia |
+|---|---|---|---|
+| Chakra Petch | Títulos | `ChakraPetch-Medium.ttf`, `ChakraPetch-SemiBold.ttf` y `ChakraPetch-Bold.ttf`, de `ofl/chakrapetch/` | [`OFL-ChakraPetch.txt`](App/Resources/Fonts/OFL-ChakraPetch.txt) |
+| Manrope | Texto | `Manrope-Medium.ttf`, `Manrope-SemiBold.ttf`, `Manrope-Bold.ttf` y `Manrope-ExtraBold.ttf`: los pesos 500, 600, 700 y 800 de `ofl/manrope/Manrope[wght].ttf`, sacados con fontTools 4.55.0 (`fontTools.varLib.instancer`) | [`OFL-Manrope.txt`](App/Resources/Fonts/OFL-Manrope.txt) |
+| Silkscreen | Etiquetas pixel | `Silkscreen-Regular.ttf` y `Silkscreen-Bold.ttf`, de `ofl/silkscreen/` | [`OFL-Silkscreen.txt`](App/Resources/Fonts/OFL-Silkscreen.txt) |
+
+Ninguna de las tres licencias reserva el nombre de la letra, así que las versiones fijas de
+Manrope conservan el suyo.
+
 ## Otros componentes
 
 | Componente | Para qué | Origen | Licencia | Dónde está |
