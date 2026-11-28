@@ -50,6 +50,7 @@ targets:
       - target: Kairo
       # Sin enlazar: el código ya está dentro de la app, que carga estas pruebas.
       - { package: KairoKit, product: KairoEmulation, link: false }
+      - { package: KairoKit, product: KairoTheme, link: false }
   KairoUITests:
     type: bundle.ui-testing
     platform: iOS
