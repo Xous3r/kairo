@@ -63,8 +63,13 @@ CURRENT_WHAT=""
 on_exit() {
   local rc=$?
   if [ "$rc" -ne 0 ] && [ -n "$CURRENT_LOG" ] && [ -s "$CURRENT_LOG" ]; then
-    echo "error: falló la compilación de $CURRENT_WHAT. Últimas líneas de $CURRENT_LOG:" >&2
-    tail -n 60 "$CURRENT_LOG" >&2
+    echo "error: falló la compilación de $CURRENT_WHAT. Registro completo: $CURRENT_LOG" >&2
+    if grep -q "error:" "$CURRENT_LOG"; then
+      # Primero los errores (con unas líneas de contexto), que se pierden entre las advertencias.
+      grep -A4 "error:" "$CURRENT_LOG" | head -n 80 >&2
+    else
+      tail -n 60 "$CURRENT_LOG" >&2
+    fi
   fi
   exit "$rc"
 }
