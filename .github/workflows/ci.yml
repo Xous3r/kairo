@@ -1,0 +1,22 @@
+name: CI
+on:
+  push:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    # Los pull requests desde este mismo repositorio ya corren con el push; así no corre dos veces.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: macos-26
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: { submodules: recursive }
+      - name: Versiones
+        run: sw_vers && xcodebuild -version && cmake --version
+      - name: Verificar núcleos
+        run: Cores/verify-cores.sh
