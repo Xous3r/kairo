@@ -16,3 +16,9 @@ El código de cada núcleo está en su submódulo, fijado al commit que dice la 
 
 El archivo de licencia de bsnes también cubre libco, nall, ruby y hiro, del mismo autor,
 con una licencia tipo ISC.
+
+## Otros componentes
+
+| Componente | Para qué | Origen | Licencia | Dónde está |
+|---|---|---|---|---|
+| `libretro.h` | La interfaz con la que Kairo habla con los núcleos | https://github.com/libretro/libretro-common, commit `ae22debd425c33fe355ac2e51d9a140d7e8b3fa6`, `include/libretro.h` | MIT (el texto está al principio del archivo) | [`Packages/KairoKit/Sources/LibretroC/include/libretro.h`](Packages/KairoKit/Sources/LibretroC/include/libretro.h) |
