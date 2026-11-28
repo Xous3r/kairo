@@ -112,7 +112,9 @@ build_part() {
       if [ "$part" = mac ]; then
         platform_args="-DCMAKE_OSX_DEPLOYMENT_TARGET=14.0"
       else
-        platform_args="-DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_DEPLOYMENT_TARGET=17.0 -DCMAKE_TRY_COMPILE_TARGET_TYPE=STATIC_LIBRARY"
+        # Sin try_compile estático: las pruebas de funciones de mGBA enlazan de verdad
+        # (con try_compile estático todas "existen" y falta popcount32).
+        platform_args="-DCMAKE_SYSTEM_NAME=iOS -DCMAKE_OSX_DEPLOYMENT_TARGET=17.0"
       fi
       rm -rf "$w"
       # platform_args son varias opciones: va sin comillas a propósito.

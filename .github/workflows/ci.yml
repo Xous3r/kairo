@@ -25,9 +25,16 @@ jobs:
         id: restore
         uses: actions/cache/restore@v4
         with: { path: Cores/build, key: "${{ steps.key.outputs.key }}" }
-      - name: Núcleos
-        run: Cores/build-cores.sh
-      # Se guarda apenas terminan de compilar, aunque falle una prueba después.
+      # Un paso por núcleo: si uno falla, los otros igual se compilan y se ven en la misma corrida.
+      - name: Núcleo mGBA
+        run: Cores/build-cores.sh --only mgba
+      - name: Núcleo Nestopia
+        if: ${{ !cancelled() }}
+        run: Cores/build-cores.sh --only nestopia
+      - name: Núcleo bsnes
+        if: ${{ !cancelled() }}
+        run: Cores/build-cores.sh --only bsnes
+      # Se guarda apenas terminan de compilar los tres, aunque falle una prueba después.
       - name: Guardar núcleos en la caché
         if: steps.restore.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
