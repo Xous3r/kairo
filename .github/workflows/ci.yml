@@ -52,6 +52,13 @@ jobs:
           grep -q "Scripts/bootstrap.sh" build/aviso.txt
       - name: Pruebas de KairoKit
         run: swift test --package-path Packages/KairoKit
+      - name: XcodeGen
+        run: brew install xcodegen && xcodegen generate
+      - name: Pruebas de la app (simulador)
+        run: |
+          xcodebuild test -project Kairo.xcodeproj -scheme Kairo \
+            -destination "platform=iOS Simulator,id=$(Scripts/ci-simulator.sh)" \
+            -resultBundlePath build/Kairo.xcresult CODE_SIGNING_ALLOWED=NO
       - name: Registros de los núcleos
         if: failure()
         uses: actions/upload-artifact@v4

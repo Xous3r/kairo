@@ -1,0 +1,5 @@
+// Identificador de la app y equipo de firma. Para instalar en tu iPhone, copia
+// Signing.local.xcconfig.example como Signing.local.xcconfig (no va en git) y pon tus datos.
+KAIRO_BUNDLE_ID = app.kairo.Kairo
+KAIRO_TEAM =
+#include? "Signing.local.xcconfig"

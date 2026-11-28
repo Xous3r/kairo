@@ -1,0 +1,5 @@
+// Copia este archivo como Config/Signing.local.xcconfig (no va en git).
+// KAIRO_BUNDLE_ID: con un Apple ID gratuito tiene que ser único en Apple, por ejemplo com.tunombre.kairo.
+// KAIRO_TEAM: el Team ID que muestra Xcode en Settings › Accounts (10 letras y números).
+KAIRO_BUNDLE_ID = com.tunombre.kairo
+KAIRO_TEAM = ABCDE12345
