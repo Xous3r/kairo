@@ -65,10 +65,10 @@ if [ -n "$TEAM" ] || [ -n "$BUNDLE_ID" ]; then
   if [ -z "$TEAM" ] || [ -z "$BUNDLE_ID" ]; then fail "Usa --team y --bundle-id juntos."; fi
   team_re='^[A-Z0-9]{10}$'
   [[ $TEAM =~ $team_re ]] ||
-    fail "El Team ID tiene 10 letras o números, con las letras en mayúscula (por ejemplo ABCDE12345). Recibí «$TEAM»."
+    fail "El Team ID tiene 10 letras o números, con las letras en mayúscula (por ejemplo ABCDE12345). Recibí «${TEAM}»."
   bundle_re='^[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$'
   [[ $BUNDLE_ID =~ $bundle_re ]] ||
-    fail "El bundle ID son letras, números o guiones separados por puntos (por ejemplo io.github.tuusuario.kairo). Recibí «$BUNDLE_ID»."
+    fail "El bundle ID son letras, números o guiones separados por puntos (por ejemplo io.github.tuusuario.kairo). Recibí «${BUNDLE_ID}»."
 fi
 
 cd "$ROOT"

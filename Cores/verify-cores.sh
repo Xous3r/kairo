@@ -30,7 +30,7 @@ check_build() {
 check_arm64() {
   local archs
   archs=$(lipo -archs "$1" 2>&1) || fail "lipo no pudo leer $1: $archs"
-  [ "$archs" = arm64 ] || fail "$1 trae las arquitecturas «$archs» en vez de solo arm64"
+  [ "$archs" = arm64 ] || fail "$1 trae las arquitecturas «${archs}» en vez de solo arm64"
 }
 
 check_symbols() {
@@ -63,7 +63,7 @@ for core in $CORES; do
   [ -f "$xc/Info.plist" ] || fail "falta $xc/Info.plist"
   ids=$(plutil -convert json -o - "$xc/Info.plist" | jq -r '[.AvailableLibraries[].LibraryIdentifier] | sort | join(" ")')
   [ "$ids" = "ios-arm64 ios-arm64-simulator" ] \
-    || fail "$xc trae las partes «$ids» en vez de «ios-arm64 ios-arm64-simulator»"
+    || fail "$xc trae las partes «${ids}» en vez de «ios-arm64 ios-arm64-simulator»"
 
   for part in ios-arm64 ios-arm64-simulator; do
     fw="$xc/$part/$name.framework"
@@ -74,7 +74,7 @@ for core in $CORES; do
     check_symbols "$bin"
     install_name=$(otool -D "$bin" | tail -n 1)
     [ "$install_name" = "@rpath/$name.framework/$name" ] \
-      || fail "$bin tiene el install name «$install_name» en vez de «@rpath/$name.framework/$name»"
+      || fail "$bin tiene el install name «${install_name}» en vez de «@rpath/${name}.framework/${name}»"
     check_signature "$fw"
     [ "$(plist_value "$fw/Info.plist" CFBundleExecutable)" = "$name" ] || fail "$fw/Info.plist: CFBundleExecutable no es $name"
     [ "$(plist_value "$fw/Info.plist" CFBundlePackageType)" = FMWK ] || fail "$fw/Info.plist: CFBundlePackageType no es FMWK"

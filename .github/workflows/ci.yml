@@ -71,6 +71,11 @@ jobs:
           if Scripts/bootstrap.sh --team ABCDE12345 2> build/juntos.txt; then exit 1; fi
           grep -q "Usa --team y --bundle-id juntos" build/juntos.txt
           rm Config/Signing.local.xcconfig
+      # En macOS, bash toma un carácter que no es ASCII pegado a $variable como parte del nombre
+      # («$TEAM» falla con "unbound variable"); ahí la variable va con llaves: «${TEAM}».
+      - name: Variables de los scripts
+        run: |
+          if perl -ne 'print "$ARGV:$.: $_" if /\$[A-Za-z_]\w*[^\x00-\x7F]/; close ARGV if eof' Scripts/*.sh Cores/*.sh | grep .; then exit 1; fi
       # Las capturas que guardan las pruebas de interfaz, para compararlas con el lienzo.
       - name: Capturas de la app
         if: ${{ !cancelled() }}
