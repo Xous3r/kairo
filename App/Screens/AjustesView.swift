@@ -13,12 +13,7 @@ struct AjustesView: View {
         KairoScreen(spacing: 24) {
             ScreenTitle("Ajustes", id: "ajustes")
             VStack(alignment: .leading, spacing: 10) {
-                Text("ACERCA DE KAIRO")
-                    .font(KairoFont.pixel(12))
-                    .tracking(1)
-                    .foregroundStyle(skin.color(.m))
-                    .padding(.leading, 4)
-                    .accessibilityAddTraits(.isHeader)
+                GroupLabel("ACERCA DE KAIRO")
                 VStack(spacing: 0) {
                     SettingsRow(icon: "ajustes-version", title: "Versión", value: version)
                     ForEach(cores) { core in
