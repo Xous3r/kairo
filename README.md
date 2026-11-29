@@ -36,6 +36,10 @@ open Kairo.xcodeproj
 minutos; después solo recompila lo que cambió, así que se puede volver a correr cuando
 quieras. Si algo falta, dice qué es y cómo arreglarlo.
 
+Cuando actualices Xcode, corre `Scripts/bootstrap.sh` otra vez antes de abrir el proyecto: los
+motores se vuelven a compilar con la Xcode nueva, y así ves el avance. Si no, el primer Run
+tarda unos minutos más sin mostrar nada.
+
 En Xcode, elige un simulador de iPhone arriba y aprieta Run (⌘R).
 
 ## Instalar en tu iPhone

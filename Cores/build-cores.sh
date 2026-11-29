@@ -99,7 +99,7 @@ triple_of() {
 
 # build_part NÚCLEO PARTE: compila una parte (ios, sim o mac) y deja la ruta del dylib en DYLIB.
 build_part() {
-  local core=$1 part=$2 sdk triple sdkpath clang clangxx cc cxx w platform_args
+  local core=$1 part=$2 sdk triple sdkpath clang clangxx cc cxx w platform_args git_version
   sdk=$(sdk_of "$part")
   triple=$(triple_of "$part")
   sdkpath=$(xcrun --sdk "$sdk" --show-sdk-path)
@@ -108,6 +108,9 @@ build_part() {
   cc="$clang -target $triple -isysroot $sdkpath"
   cxx="$clangxx -target $triple -isysroot $sdkpath -Wl,-headerpad_max_install_names"
   w="$BUILD/work/$core/$part"
+  # Nestopia y bsnes arman su versión con `git rev-parse` en la carpeta donde compilan. La
+  # copia no tiene .git, así que git subiría hasta Kairo: se les pasa el commit de su código.
+  git_version="\" $(git -C "$ROOT/Cores/$core/src" rev-parse --short HEAD)\""
   CURRENT_LOG="$BUILD/logs/$core-$part.log"
   CURRENT_WHAT="$(label "$core") ($part)"
   : > "$CURRENT_LOG"
@@ -139,7 +142,7 @@ build_part() {
       rsync -a --delete --exclude .git "$ROOT/Cores/nestopia/src/" "$w/"
       make -C "$w/libretro" -j "$JOBS" platform=osx CROSS_COMPILE=1 \
         LIBRETRO_APPLE_PLATFORM="$triple" LIBRETRO_APPLE_ISYSROOT="$sdkpath" \
-        CC="$cc" CXX="$cxx" >>"$CURRENT_LOG" 2>&1
+        GIT_VERSION="$git_version" CC="$cc" CXX="$cxx" >>"$CURRENT_LOG" 2>&1
       DYLIB="$w/libretro/nestopia_libretro.dylib"
       ;;
     bsnes)
@@ -150,11 +153,12 @@ build_part() {
       mkdir -p "$w"
       rsync -a --delete --exclude .git "$ROOT/Cores/bsnes/src/" "$w/"
       if [ "$part" = mac ]; then
-        make -C "$w" -j "$JOBS" platform=osx fpic=-fPIC CC="$cc" CXX="$cxx" >>"$CURRENT_LOG" 2>&1
+        make -C "$w" -j "$JOBS" platform=osx fpic=-fPIC GIT_VERSION="$git_version" \
+          CC="$cc" CXX="$cxx" >>"$CURRENT_LOG" 2>&1
         DYLIB="$w/bsnes_libretro.dylib"
       else
         make -C "$w" -j "$JOBS" platform=ios-arm64 IOSSDK="$sdkpath" IPHONEMINVER= \
-          CC="$cc" CXX="$cxx" >>"$CURRENT_LOG" 2>&1
+          GIT_VERSION="$git_version" CC="$cc" CXX="$cxx" >>"$CURRENT_LOG" 2>&1
         DYLIB="$w/bsnes_libretro_ios.dylib"
       fi
       ;;
