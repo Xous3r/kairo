@@ -1,0 +1,111 @@
+name: CI
+on:
+  push:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    # Los pull requests desde este mismo repositorio ya corren con el push; así no corre dos veces.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
+    runs-on: macos-26
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+        with: { submodules: recursive }
+      - name: Versiones
+        run: sw_vers && xcodebuild -version && cmake --version && command -v bash
+      - name: Clave de núcleos
+        id: key
+        run: echo "key=cores-v1-$(git submodule status | shasum | cut -c1-12)-$(shasum Cores/build-cores.sh | cut -c1-12)-$(xcodebuild -version | shasum | cut -c1-12)" >> "$GITHUB_OUTPUT"
+      - name: Traer núcleos de la caché
+        id: restore
+        uses: actions/cache/restore@v6
+        with: { path: Cores/build, key: "${{ steps.key.outputs.key }}" }
+      # Un paso por núcleo: si uno falla, los otros igual se compilan y se ven en la misma corrida.
+      - name: Núcleo mGBA
+        run: Cores/build-cores.sh --only mgba
+      - name: Núcleo Nestopia
+        if: ${{ !cancelled() }}
+        run: Cores/build-cores.sh --only nestopia
+      - name: Núcleo bsnes
+        if: ${{ !cancelled() }}
+        run: Cores/build-cores.sh --only bsnes
+      # Se guarda apenas terminan de compilar los tres, aunque falle una prueba después.
+      - name: Guardar núcleos en la caché
+        if: steps.restore.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with: { path: Cores/build, key: "${{ steps.key.outputs.key }}" }
+      - name: Verificar núcleos
+        run: Cores/verify-cores.sh
+      - name: Núcleos al día (segunda pasada)
+        run: |
+          mkdir -p build
+          Cores/build-cores.sh | tee build/segunda.txt
+          test "$(grep -c ': al día' build/segunda.txt)" -eq 3
+      - name: Aviso si faltan núcleos
+        run: |
+          if KAIRO_CORES_BUILD_DIR="$RUNNER_TEMP/vacio" Cores/build-cores.sh --xcode 2> build/aviso.txt; then exit 1; fi
+          grep -q "Scripts/bootstrap.sh" build/aviso.txt
+      # Las pruebas corren aunque falle un paso anterior, así una falla no tapa las demás.
+      - name: Pruebas de KairoKit
+        if: ${{ !cancelled() }}
+        run: swift test --package-path Packages/KairoKit
+      # La misma preparación que en una Mac recién comprada, con el bash 3.2 que trae macOS.
+      - name: Preparación (Scripts/bootstrap.sh)
+        if: ${{ !cancelled() }}
+        run: /bin/bash Scripts/bootstrap.sh
+      - name: Pruebas de la app (simulador)
+        if: ${{ !cancelled() }}
+        run: |
+          xcodebuild test -project Kairo.xcodeproj -scheme Kairo \
+            -destination "platform=iOS Simulator,id=$(Scripts/ci-simulator.sh)" \
+            -resultBundlePath build/Kairo.xcresult CODE_SIGNING_ALLOWED=NO
+      - name: Firma local
+        if: ${{ !cancelled() }}
+        run: |
+          Scripts/bootstrap.sh --help | grep -q "Uso:"
+          Scripts/bootstrap.sh --team ABCDE12345 --bundle-id app.kairo.prueba
+          grep -qx "KAIRO_TEAM = ABCDE12345" Config/Signing.local.xcconfig
+          grep -qx "KAIRO_BUNDLE_ID = app.kairo.prueba" Config/Signing.local.xcconfig
+          # La firma tiene que llegar a los ajustes con que Xcode compila la app.
+          xcodebuild -project Kairo.xcodeproj -target Kairo -showBuildSettings > build/ajustes.txt
+          grep -qE '^ +DEVELOPMENT_TEAM = ABCDE12345$' build/ajustes.txt
+          grep -qE '^ +PRODUCT_BUNDLE_IDENTIFIER = app\.kairo\.prueba$' build/ajustes.txt
+          if Scripts/bootstrap.sh --team abc --bundle-id x 2> build/team.txt; then exit 1; fi
+          grep -q "El Team ID tiene 10 letras o números" build/team.txt
+          if Scripts/bootstrap.sh --team ABCDE12345 2> build/juntos.txt; then exit 1; fi
+          grep -q "Usa --team y --bundle-id juntos" build/juntos.txt
+          rm Config/Signing.local.xcconfig
+      # La app para un iPhone de verdad, sin firmar: si la parte ios-arm64 de un núcleo no
+      # sirve, se ve aquí y no recién al instalar en el iPhone.
+      - name: Compilar para iPhone
+        if: ${{ !cancelled() }}
+        run: |
+          xcodebuild build -project Kairo.xcodeproj -scheme Kairo \
+            -destination generic/platform=iOS CODE_SIGNING_ALLOWED=NO
+      # En macOS, bash toma un carácter que no es ASCII pegado a $variable como parte del nombre
+      # («$TEAM» falla con "unbound variable"); ahí la variable va con llaves: «${TEAM}».
+      - name: Variables de los scripts
+        if: ${{ !cancelled() }}
+        run: |
+          if perl -ne 'print "$ARGV:$.: $_" if /\$[A-Za-z_]\w*[^\x00-\x7F]/; close ARGV if eof' Scripts/*.sh Cores/*.sh | grep .; then exit 1; fi
+      # Las capturas que guardan las pruebas de interfaz, para compararlas con el lienzo.
+      - name: Capturas de la app
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p build/capturas
+          if [ -d build/Kairo.xcresult ]; then
+            xcrun xcresulttool export attachments --path build/Kairo.xcresult --output-path build/capturas
+          fi
+      - name: Subir capturas
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with: { name: capturas, path: build/capturas, if-no-files-found: ignore }
+      - name: Registros de los núcleos
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with: { name: registros-nucleos, path: Cores/build/logs, if-no-files-found: ignore }

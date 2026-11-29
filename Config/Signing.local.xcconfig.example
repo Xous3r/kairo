@@ -1,0 +1,6 @@
+// Así queda Config/Signing.local.xcconfig (no va en git). Lo escribe
+// Scripts/bootstrap.sh --team <TEAM_ID> --bundle-id <ID>; también se puede copiar este archivo a mano.
+// KAIRO_BUNDLE_ID: con un Apple ID gratuito tiene que ser único en Apple, por ejemplo com.tunombre.kairo.
+// KAIRO_TEAM: tu Team ID, 10 letras o números (el README dice cómo verlo).
+KAIRO_BUNDLE_ID = com.tunombre.kairo
+KAIRO_TEAM = ABCDE12345

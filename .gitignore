@@ -1,0 +1,10 @@
+Cores/build/
+build/
+DerivedData/
+Kairo.xcodeproj/
+xcuserdata/
+*.xcuserstate
+.DS_Store
+.build/
+.swiftpm/
+Config/Signing.local.xcconfig

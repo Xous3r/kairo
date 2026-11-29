@@ -1,0 +1,9 @@
+[submodule "Cores/mgba/src"]
+	path = Cores/mgba/src
+	url = https://github.com/libretro/mgba
+[submodule "Cores/nestopia/src"]
+	path = Cores/nestopia/src
+	url = https://github.com/libretro/nestopia
+[submodule "Cores/bsnes/src"]
+	path = Cores/bsnes/src
+	url = https://github.com/libretro/bsnes
