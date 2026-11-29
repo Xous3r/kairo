@@ -52,8 +52,9 @@ jobs:
           grep -q "Scripts/bootstrap.sh" build/aviso.txt
       - name: Pruebas de KairoKit
         run: swift test --package-path Packages/KairoKit
-      - name: XcodeGen
-        run: brew install xcodegen && xcodegen generate
+      # La misma preparación que en una Mac recién comprada, con el bash 3.2 que trae macOS.
+      - name: Preparación (Scripts/bootstrap.sh)
+        run: /bin/bash Scripts/bootstrap.sh
       - name: Pruebas de la app (simulador)
         run: |
           xcodebuild test -project Kairo.xcodeproj -scheme Kairo \
