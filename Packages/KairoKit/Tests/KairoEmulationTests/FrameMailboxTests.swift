@@ -1,7 +1,6 @@
 import Foundation
-import Testing
-
 import KairoEmulation
+import Testing
 
 /// Publica un cuadro RGB565 de un solo color, con `pitch` bytes por fila (el relleno, 0xAA).
 private func publish565(_ mailbox: FrameMailbox, width: Int, height: Int, pitch: Int, color: UInt16) {
@@ -16,6 +15,14 @@ private func publish565(_ mailbox: FrameMailbox, width: Int, height: Int, pitch:
         mailbox.publish($0.baseAddress!, width: width, height: height, pitch: pitch, format: .rgb565)
     }
 }
+
+// Colores en BGRA8, con su tipo escrito: los literales sueltos dentro de #expect hacen
+// lento el chequeo de tipos.
+private let redBGRA: [UInt8] = [0, 0, 255, 255]
+private let greenBGRA: [UInt8] = [0, 255, 0, 255]
+private let blueBGRA: [UInt8] = [255, 0, 0, 255]
+private let whiteBGRA: [UInt8] = [255, 255, 255, 255]
+private let blackBGRA: [UInt8] = [0, 0, 0, 255]
 
 /// Los cuatro bytes (azul, verde, rojo, alfa) del píxel (x, y).
 private func bgra(_ frame: FrameSnapshot, x: Int, y: Int) -> [UInt8] {
@@ -37,7 +44,8 @@ private func bgra(_ frame: FrameSnapshot, x: Int, y: Int) -> [UInt8] {
     let colors = mailbox.withLatestFrame { frame in
         [bgra(frame, x: 0, y: 0), bgra(frame, x: 1, y: 0), bgra(frame, x: 0, y: 1), bgra(frame, x: 1, y: 1)]
     }
-    #expect(colors == [[0, 0, 255, 255], [0, 255, 0, 255], [255, 0, 0, 255], [255, 255, 255, 255]])
+    let expected: [[UInt8]] = [redBGRA, greenBGRA, blueBGRA, whiteBGRA]
+    #expect(colors == expected)
 }
 
 @Test func xrgb8888KeepsItsColors() {
@@ -46,8 +54,8 @@ private func bgra(_ frame: FrameSnapshot, x: Int, y: Int) -> [UInt8] {
     pixel.withUnsafeBytes {
         mailbox.publish($0.baseAddress!, width: 1, height: 1, pitch: 4, format: .xrgb8888)
     }
-    let color = mailbox.withLatestFrame { bgra($0, x: 0, y: 0) }
-    #expect(color?[0] == 0 && color?[1] == 0 && color?[2] == 255, "llegó \(String(describing: color))")
+    let color = mailbox.withLatestFrame { bgra($0, x: 0, y: 0) } ?? []
+    #expect(color.prefix(3) == redBGRA.prefix(3), "llegó \(color)")
 }
 
 @Test func honorsPitch() {
@@ -60,8 +68,8 @@ private func bgra(_ frame: FrameSnapshot, x: Int, y: Int) -> [UInt8] {
     }
     let checked = mailbox.withLatestFrame { frame in
         #expect(frame.width == 240 && frame.height == 160 && frame.bytesPerRow == 960)
-        #expect(bgra(frame, x: 239, y: 159) == [255, 0, 0, 255])
-        #expect(bgra(frame, x: 238, y: 159) == [0, 0, 0, 255])
+        #expect(bgra(frame, x: 239, y: 159) == blueBGRA)
+        #expect(bgra(frame, x: 238, y: 159) == blackBGRA)
         return true
     }
     #expect(checked == true)
@@ -74,7 +82,7 @@ private func bgra(_ frame: FrameSnapshot, x: Int, y: Int) -> [UInt8] {
     }
     #expect(mailbox.withLatestFrame { $0.sequence } == 3)
     #expect(mailbox.withLatestFrame { $0.sequence } == 3, "leer otra vez no cambia el cuadro")
-    #expect(mailbox.withLatestFrame { bgra($0, x: 1, y: 1) } == [255, 0, 0, 255])
+    #expect(mailbox.withLatestFrame { bgra($0, x: 1, y: 1) } == blueBGRA)
 }
 
 @Test func writerNeverTouchesTheFrameBeingRead() {
@@ -87,12 +95,14 @@ private func bgra(_ frame: FrameSnapshot, x: Int, y: Int) -> [UInt8] {
         return Array(frame.pixels) == before
     }
     #expect(untouched == true)
-    #expect(mailbox.withLatestFrame { bgra($0, x: 0, y: 0) } == [255, 0, 0, 255])
+    #expect(mailbox.withLatestFrame { bgra($0, x: 0, y: 0) } == blueBGRA)
 }
 
 @Test func sizeChange() {
     let mailbox = FrameMailbox()
     publish565(mailbox, width: 240, height: 160, pitch: 480, color: 0)
     publish565(mailbox, width: 256, height: 224, pitch: 512, color: 0)
-    #expect(mailbox.withLatestFrame { [$0.width, $0.height, $0.bytesPerRow] } == [256, 224, 1024])
+    let size = mailbox.withLatestFrame { [$0.width, $0.height, $0.bytesPerRow] }
+    let expected: [Int] = [256, 224, 1024]
+    #expect(size == expected)
 }
