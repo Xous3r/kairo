@@ -384,7 +384,8 @@ kairo/
   Kairo.xcodeproj/          se genera con XcodeGen (en CI y con Scripts/bootstrap.sh); no va en git
   Config/                   xcconfig base y de firma (Signing.local.xcconfig fuera de git), Info.plist
   App/                      app SwiftUI: pantallas, componentes, tema y recursos
-  Packages/KairoKit/        paquete Swift: LibretroC, KairoEmulation, KairoTheme (skins), KairoLibrary y pruebas
+  Packages/KairoKit/        paquete Swift: LibretroC, KairoEmulation, KairoTheme (skins), KairoLibrary,
+                            KairoTestSupport (solo pruebas) y pruebas
   Cores/                    submódulos de los núcleos, build-cores.sh, build/ (fuera de git)
   Scripts/                  bootstrap.sh y ayudas
   docs/design/              copia del prototipo

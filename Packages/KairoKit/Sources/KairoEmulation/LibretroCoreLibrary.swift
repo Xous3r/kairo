@@ -13,28 +13,65 @@ public enum CoreLoadError: Error, Equatable {
 /// Cada núcleo se abre con `RTLD_LOCAL`, así sus funciones `retro_*`, que se llaman igual
 /// en todos, no chocan entre sí.
 public final class LibretroCoreLibrary {
-    private typealias APIVersionFunction = @convention(c) () -> UInt32
-    private typealias SystemInfoFunction = @convention(c) (UnsafeMutablePointer<retro_system_info>?) -> Void
+    typealias APIVersionFunction = @convention(c) () -> UInt32
+    typealias SystemInfoFunction = @convention(c) (UnsafeMutablePointer<retro_system_info>?) -> Void
+    typealias SetEnvironmentFunction = @convention(c) (retro_environment_t?) -> Void
+    typealias SetVideoRefreshFunction = @convention(c) (retro_video_refresh_t?) -> Void
+    typealias SetAudioSampleFunction = @convention(c) (retro_audio_sample_t?) -> Void
+    typealias SetAudioSampleBatchFunction = @convention(c) (retro_audio_sample_batch_t?) -> Void
+    typealias SetInputPollFunction = @convention(c) (retro_input_poll_t?) -> Void
+    typealias SetInputStateFunction = @convention(c) (retro_input_state_t?) -> Void
+    typealias LoadGameFunction = @convention(c) (UnsafePointer<retro_game_info>?) -> Bool
+    typealias SystemAVInfoFunction = @convention(c) (UnsafeMutablePointer<retro_system_av_info>?) -> Void
+    typealias PlainFunction = @convention(c) () -> Void
 
     private let handle: UnsafeMutableRawPointer
     private let apiVersionFunction: APIVersionFunction
     private let systemInfoFunction: SystemInfoFunction
 
+    // Lo que usa una sesión, en el orden en que lo llama.
+    let setEnvironment: SetEnvironmentFunction
+    let setVideoRefresh: SetVideoRefreshFunction
+    let setAudioSample: SetAudioSampleFunction
+    let setAudioSampleBatch: SetAudioSampleBatchFunction
+    let setInputPoll: SetInputPollFunction
+    let setInputState: SetInputStateFunction
+    /// `retro_init`.
+    let initialize: PlainFunction
+    let loadGame: LoadGameFunction
+    let getSystemAVInfo: SystemAVInfoFunction
+    let run: PlainFunction
+    let unloadGame: PlainFunction
+    /// `retro_deinit`.
+    let deinitialize: PlainFunction
+
     public init(url: URL) throws(CoreLoadError) {
         guard let handle = dlopen(url.path, RTLD_NOW | RTLD_LOCAL) else {
             throw .openFailed(dlerror().map { String(cString: $0) } ?? "dlopen no pudo abrir \(url.path)")
         }
-        guard let apiVersion = dlsym(handle, "retro_api_version") else {
-            dlclose(handle)
-            throw .missingSymbol("retro_api_version")
+        /// Busca una función del núcleo. Si falta, cierra el archivo y avisa cuál.
+        func resolve<Function>(_ name: String, as type: Function.Type) throws(CoreLoadError) -> Function {
+            guard let symbol = dlsym(handle, name) else {
+                dlclose(handle)
+                throw .missingSymbol(name)
+            }
+            return unsafeBitCast(symbol, to: type)
         }
-        guard let systemInfo = dlsym(handle, "retro_get_system_info") else {
-            dlclose(handle)
-            throw .missingSymbol("retro_get_system_info")
-        }
+        apiVersionFunction = try resolve("retro_api_version", as: APIVersionFunction.self)
+        systemInfoFunction = try resolve("retro_get_system_info", as: SystemInfoFunction.self)
+        setEnvironment = try resolve("retro_set_environment", as: SetEnvironmentFunction.self)
+        setVideoRefresh = try resolve("retro_set_video_refresh", as: SetVideoRefreshFunction.self)
+        setAudioSample = try resolve("retro_set_audio_sample", as: SetAudioSampleFunction.self)
+        setAudioSampleBatch = try resolve("retro_set_audio_sample_batch", as: SetAudioSampleBatchFunction.self)
+        setInputPoll = try resolve("retro_set_input_poll", as: SetInputPollFunction.self)
+        setInputState = try resolve("retro_set_input_state", as: SetInputStateFunction.self)
+        initialize = try resolve("retro_init", as: PlainFunction.self)
+        loadGame = try resolve("retro_load_game", as: LoadGameFunction.self)
+        getSystemAVInfo = try resolve("retro_get_system_av_info", as: SystemAVInfoFunction.self)
+        run = try resolve("retro_run", as: PlainFunction.self)
+        unloadGame = try resolve("retro_unload_game", as: PlainFunction.self)
+        deinitialize = try resolve("retro_deinit", as: PlainFunction.self)
         self.handle = handle
-        self.apiVersionFunction = unsafeBitCast(apiVersion, to: APIVersionFunction.self)
-        self.systemInfoFunction = unsafeBitCast(systemInfo, to: SystemInfoFunction.self)
     }
 
     deinit {
