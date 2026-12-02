@@ -1,0 +1,98 @@
+import Foundation
+import Testing
+
+import KairoEmulation
+
+/// Publica un cuadro RGB565 de un solo color, con `pitch` bytes por fila (el relleno, 0xAA).
+private func publish565(_ mailbox: FrameMailbox, width: Int, height: Int, pitch: Int, color: UInt16) {
+    var bytes = [UInt8](repeating: 0xAA, count: pitch * height)
+    for y in 0..<height {
+        for x in 0..<width {
+            bytes[y * pitch + x * 2] = UInt8(color & 0xFF)
+            bytes[y * pitch + x * 2 + 1] = UInt8(color >> 8)
+        }
+    }
+    bytes.withUnsafeBytes {
+        mailbox.publish($0.baseAddress!, width: width, height: height, pitch: pitch, format: .rgb565)
+    }
+}
+
+/// Los cuatro bytes (azul, verde, rojo, alfa) del píxel (x, y).
+private func bgra(_ frame: FrameSnapshot, x: Int, y: Int) -> [UInt8] {
+    let offset = y * frame.bytesPerRow + x * 4
+    return Array(frame.pixels[offset..<offset + 4])
+}
+
+@Test func nothingBeforeTheFirstFrame() {
+    #expect(FrameMailbox().withLatestFrame { _ in true } == nil)
+}
+
+@Test func rgb565BecomesBGRA() {
+    let mailbox = FrameMailbox()
+    // 2×2 con pitch 8: cada fila lleva dos píxeles de relleno.
+    let pixels: [UInt16] = [0xF800, 0x07E0, 0xAAAA, 0xAAAA, 0x001F, 0xFFFF, 0xAAAA, 0xAAAA]
+    pixels.withUnsafeBytes {
+        mailbox.publish($0.baseAddress!, width: 2, height: 2, pitch: 8, format: .rgb565)
+    }
+    let colors = mailbox.withLatestFrame { frame in
+        [bgra(frame, x: 0, y: 0), bgra(frame, x: 1, y: 0), bgra(frame, x: 0, y: 1), bgra(frame, x: 1, y: 1)]
+    }
+    #expect(colors == [[0, 0, 255, 255], [0, 255, 0, 255], [255, 0, 0, 255], [255, 255, 255, 255]])
+}
+
+@Test func xrgb8888KeepsItsColors() {
+    let mailbox = FrameMailbox()
+    let pixel: [UInt32] = [0x00FF_0000]
+    pixel.withUnsafeBytes {
+        mailbox.publish($0.baseAddress!, width: 1, height: 1, pitch: 4, format: .xrgb8888)
+    }
+    let color = mailbox.withLatestFrame { bgra($0, x: 0, y: 0) }
+    #expect(color?[0] == 0 && color?[1] == 0 && color?[2] == 255, "llegó \(String(describing: color))")
+}
+
+@Test func honorsPitch() {
+    let mailbox = FrameMailbox()
+    // 240×160 como lo manda mGBA: 512 bytes por fila. El último píxel visible, azul.
+    var bytes = [UInt8](repeating: 0, count: 512 * 160)
+    bytes[159 * 512 + 239 * 2] = 0x1F
+    bytes.withUnsafeBytes {
+        mailbox.publish($0.baseAddress!, width: 240, height: 160, pitch: 512, format: .rgb565)
+    }
+    let checked = mailbox.withLatestFrame { frame in
+        #expect(frame.width == 240 && frame.height == 160 && frame.bytesPerRow == 960)
+        #expect(bgra(frame, x: 239, y: 159) == [255, 0, 0, 255])
+        #expect(bgra(frame, x: 238, y: 159) == [0, 0, 0, 255])
+        return true
+    }
+    #expect(checked == true)
+}
+
+@Test func readerGetsTheNewest() {
+    let mailbox = FrameMailbox()
+    for color: UInt16 in [0xF800, 0x07E0, 0x001F] {
+        publish565(mailbox, width: 2, height: 2, pitch: 4, color: color)
+    }
+    #expect(mailbox.withLatestFrame { $0.sequence } == 3)
+    #expect(mailbox.withLatestFrame { $0.sequence } == 3, "leer otra vez no cambia el cuadro")
+    #expect(mailbox.withLatestFrame { bgra($0, x: 1, y: 1) } == [255, 0, 0, 255])
+}
+
+@Test func writerNeverTouchesTheFrameBeingRead() {
+    let mailbox = FrameMailbox()
+    publish565(mailbox, width: 2, height: 2, pitch: 4, color: 0xF800)
+    let untouched = mailbox.withLatestFrame { frame in
+        let before = Array(frame.pixels)
+        publish565(mailbox, width: 2, height: 2, pitch: 4, color: 0x001F)
+        publish565(mailbox, width: 2, height: 2, pitch: 4, color: 0x001F)
+        return Array(frame.pixels) == before
+    }
+    #expect(untouched == true)
+    #expect(mailbox.withLatestFrame { bgra($0, x: 0, y: 0) } == [255, 0, 0, 255])
+}
+
+@Test func sizeChange() {
+    let mailbox = FrameMailbox()
+    publish565(mailbox, width: 240, height: 160, pitch: 480, color: 0)
+    publish565(mailbox, width: 256, height: 224, pitch: 512, color: 0)
+    #expect(mailbox.withLatestFrame { [$0.width, $0.height, $0.bytesPerRow] } == [256, 224, 1024])
+}
