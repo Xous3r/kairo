@@ -12,7 +12,9 @@ private func word(_ rom: [UInt8], at offset: Int) -> UInt32 {
     #expect(rom.count == 512)
     #expect(rom[3] == 0xEA && rom[0xB2] == 0x96)
     #expect(rom[0x04..<0xA0].allSatisfy { $0 == 0 }, "la ROM de prueba no lleva el logo de Nintendo")
-    #expect((rom[0xA0...0xBD].reduce(0) { $0 + Int($1) } + 0x19) & 0xFF == 0)
+    // El complemento de 0xBD deja la suma del encabezado en cero, como la revisa la GBA.
+    let headerSum: Int = rom[0xA0...0xBD].reduce(0) { $0 + Int($1) }
+    #expect((headerSum + 0x19) & 0xFF == 0)
     #expect(word(rom, at: 0x100) == 0x03E0_03E0 && word(rom, at: 0x104) == 0x001F_001F)
 }
 
