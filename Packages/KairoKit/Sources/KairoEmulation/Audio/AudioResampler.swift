@@ -12,11 +12,16 @@ public final class AudioResampler: @unchecked Sendable {
     private static let smoothing = 0.01
     /// Cuadros que se leen del búfer circular de una vez.
     private static let batch = 64
+    /// Si al empezar una llamada el búfer tiene más que este múltiplo de la meta, la salida
+    /// estuvo parada mientras el juego seguía (por ejemplo, al cambiar a audífonos).
+    private static let stallFill = 2.0
 
     private struct Settings: Sendable {
         var sourceRate = 0.0
         var outputRate = 0.0
         var paused = false
+        /// Sube cada vez que el juego sigue después de una pausa.
+        var resumes = 0
     }
 
     private let ring: AudioRingBuffer
@@ -29,7 +34,7 @@ public final class AudioResampler: @unchecked Sendable {
     private var scratchStart = 0
     private var scratchCount = 0
     private var primed = false
-    private var wasPaused = false
+    private var handledResumes = 0
     private var averageFill = 0.0
     private var phase = 0.0
     private var previous: (left: Float, right: Float) = (0, 0)
@@ -56,10 +61,15 @@ public final class AudioResampler: @unchecked Sendable {
         settings.withLock { $0.outputRate = hz }
     }
 
-    /// En pausa sale silencio. Al seguir se descarta lo viejo y se vuelve a esperar el llenado.
-    /// Desde cualquier hilo.
+    /// En pausa sale silencio. Al seguir se descarta lo viejo y se vuelve a esperar el llenado,
+    /// aunque la salida se haya detenido antes de ver la pausa. Desde cualquier hilo.
     public func setPaused(_ paused: Bool) {
-        settings.withLock { $0.paused = paused }
+        settings.withLock { state in
+            if state.paused && !paused {
+                state.resumes += 1
+            }
+            state.paused = paused
+        }
     }
 
     /// Cuántas veces se vació el búfer mientras se jugaba.
@@ -83,12 +93,12 @@ public final class AudioResampler: @unchecked Sendable {
         }
         flushUnderruns()
         if current.paused {
-            wasPaused = true
             silence(left, right, frames)
             return
         }
-        if wasPaused {
-            wasPaused = false
+        if current.resumes != handledResumes {
+            // Lo que quedó de antes de la pausa ya no va.
+            handledResumes = current.resumes
             ring.discardAll()
             scratchCount = 0
             primed = false
@@ -99,17 +109,25 @@ public final class AudioResampler: @unchecked Sendable {
         }
 
         let target = current.sourceRate * Self.targetLatency
+        let targetFrames = Int(target.rounded(.up))
         if !primed {
             guard Double(ring.available + scratchCount) >= target else {
                 silence(left, right, frames)
                 return
             }
+            // Lo que pasa de la meta se juntó antes de que arrancara la salida: se descarta lo más
+            // viejo, así el sonido empieza con el atraso de la meta y no más.
+            dropOldest(ring.available + scratchCount - targetFrames)
             primed = true
-            // El promedio empieza en la meta: la primera llamada no corrige nada.
-            averageFill = target
+            averageFill = Double(ring.available + scratchCount)
             phase = 0
             previous = (0, 0)
             next = pullFrame()
+        } else if Double(ring.available + scratchCount) > Self.stallFill * target {
+            // La salida estuvo parada y el juego siguió: el control de tasa tardaría decenas de
+            // segundos en recuperar ese atraso, así que se descarta lo más viejo.
+            dropOldest(ring.available + scratchCount - targetFrames)
+            averageFill = Double(ring.available + scratchCount)
         }
         let ratio = Self.ratio(
             base: current.sourceRate / current.outputRate, available: averageFill, target: target)
@@ -150,6 +168,21 @@ public final class AudioResampler: @unchecked Sendable {
         scratchStart += 1
         scratchCount -= 1
         return (Float(scratch[offset]) / 32_768, Float(scratch[offset + 1]) / 32_768)
+    }
+
+    /// Descarta los `count` cuadros más viejos: primero los del lote ya leído, después los del
+    /// búfer circular, de a un lote.
+    private func dropOldest(_ count: Int) {
+        guard count > 0 else { return }
+        let fromScratch = min(count, scratchCount)
+        scratchStart += fromScratch
+        scratchCount -= fromScratch
+        var remaining = count - fromScratch
+        while remaining > 0 {
+            let dropped = ring.read(into: scratch, count: min(remaining, Self.batch))
+            guard dropped > 0 else { break }
+            remaining -= dropped
+        }
     }
 
     private func silence(_ left: UnsafeMutablePointer<Float>, _ right: UnsafeMutablePointer<Float>, _ frames: Int) {

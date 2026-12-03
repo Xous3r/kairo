@@ -17,15 +17,7 @@ struct GameScreenView: UIViewRepresentable {
     }
 
     func makeUIView(context: Context) -> MTKView {
-        let view = MTKView()
-        view.device = MTLCreateSystemDefaultDevice()
-        view.colorPixelFormat = .bgra8Unorm
-        view.preferredFramesPerSecond = 60
-        view.clearColor = MTLClearColor(red: 0, green: 0, blue: 0, alpha: 1)
-        view.backgroundColor = .black
-        view.isAccessibilityElement = true
-        view.accessibilityIdentifier = "pantalla.juego"
-        view.accessibilityLabel = "Pantalla del juego"
+        let view = Self.makeMetalView()
         if let device = view.device, let renderer = GameScreenRenderer(device: device, mailbox: mailbox) {
             // La vista guarda a su delegado con referencia débil.
             context.coordinator.renderer = renderer
@@ -40,6 +32,24 @@ struct GameScreenView: UIViewRepresentable {
         if pixelScale > 0, view.contentScaleFactor != pixelScale {
             view.contentScaleFactor = pixelScale
         }
+    }
+
+    /// La vista de Metal, todavía sin quien dibuje. Su capa no se suaviza al agrandarse o
+    /// achicarse: el lienzo la escala con una transformación, y con el filtro lineal cada borde
+    /// de píxel quedaría borroso.
+    static func makeMetalView() -> MTKView {
+        let view = MTKView()
+        view.device = MTLCreateSystemDefaultDevice()
+        view.colorPixelFormat = .bgra8Unorm
+        view.preferredFramesPerSecond = 60
+        view.clearColor = MTLClearColor(red: 0, green: 0, blue: 0, alpha: 1)
+        view.backgroundColor = .black
+        view.layer.magnificationFilter = .nearest
+        view.layer.minificationFilter = .nearest
+        view.isAccessibilityElement = true
+        view.accessibilityIdentifier = "pantalla.juego"
+        view.accessibilityLabel = "Pantalla del juego"
+        return view
     }
 
     final class Coordinator {

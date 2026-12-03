@@ -35,19 +35,39 @@ public enum GBAControlLayout {
     public static let dpadDeadZone: CGFloat = 12
     /// La cruceta acepta toques hasta 24 puntos afuera, porque el pulgar se corre.
     public static let dpadDrift: CGFloat = 24
+    /// La cruceta agrandada por la tolerancia del pulgar.
+    public static let dpadZone = dpad.insetBy(dx: -dpadDrift, dy: -dpadDrift)
 
     /// Lo que toca un dedo en `point`: el primer control, revisando en este orden: menú, A, B,
     /// Select, Start, L, R y la cruceta agrandada. La cruceta da una o dos direcciones.
     public static func targets(at point: CGPoint) -> Set<ControlTarget> {
-        if menu.contains(point) { return [.menu] }
-        if a.contains(point, slop: faceSlop) { return [.button(.a)] }
-        if b.contains(point, slop: faceSlop) { return [.button(.b)] }
-        if select.contains(point) { return [.button(.select)] }
-        if start.contains(point) { return [.button(.start)] }
-        if l.contains(point) { return [.button(.l)] }
-        if r.contains(point) { return [.button(.r)] }
-        if dpad.insetBy(dx: -dpadDrift, dy: -dpadDrift).contains(point) { return dpadDirections(at: point) }
+        if let control = controlOutsideDpad(at: point) { return [control] }
+        if dpadZone.contains(point) { return dpadDirections(at: point) }
         return []
+    }
+
+    /// `true` si un dedo en `point` está en la cruceta: dentro de su zona agrandada y fuera de
+    /// los controles que se revisan antes.
+    public static func isOnDpad(_ point: CGPoint) -> Bool {
+        controlOutsideDpad(at: point) == nil && dpadZone.contains(point)
+    }
+
+    /// Para un dedo que ya está en la cruceta: sus direcciones en `point` mientras siga en la zona
+    /// agrandada, aunque pase por la tolerancia de B; `nil` si salió.
+    public static func dpadTargets(at point: CGPoint) -> Set<ControlTarget>? {
+        dpadZone.contains(point) ? dpadDirections(at: point) : nil
+    }
+
+    /// El control que no es la cruceta bajo `point`, en el orden de `targets(at:)`.
+    private static func controlOutsideDpad(at point: CGPoint) -> ControlTarget? {
+        if menu.contains(point) { return .menu }
+        if a.contains(point, slop: faceSlop) { return .button(.a) }
+        if b.contains(point, slop: faceSlop) { return .button(.b) }
+        if select.contains(point) { return .button(.select) }
+        if start.contains(point) { return .button(.start) }
+        if l.contains(point) { return .button(.l) }
+        if r.contains(point) { return .button(.r) }
+        return nil
     }
 
     /// Ocho sectores de 45° según el ángulo desde el centro, con y hacia abajo: 0° derecha,

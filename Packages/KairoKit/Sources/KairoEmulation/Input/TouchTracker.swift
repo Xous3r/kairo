@@ -14,11 +14,13 @@ public struct TouchEvent: Equatable, Sendable {
 }
 
 /// Sigue a cada dedo y dice qué controles están apretados. Un dedo aprieta lo que tiene debajo
-/// ahora, así se puede pasar de A a B sin levantarlo.
+/// ahora, así se puede pasar de A a B sin levantarlo. Un dedo en la cruceta sigue en ella
+/// mientras no salga de su zona agrandada.
 public struct TouchTracker: Sendable {
     private struct Finger: Sendable {
         var targets: Set<ControlTarget>
         var startedOnMenu: Bool
+        var onDpad: Bool
     }
 
     private var fingers: [Int: Finger] = [:]
@@ -35,17 +37,20 @@ public struct TouchTracker: Sendable {
 
     public mutating func began(_ touch: Int, at point: CGPoint) -> TouchEvent {
         let targets = GBAControlLayout.targets(at: point)
-        fingers[touch] = Finger(targets: targets, startedOnMenu: targets.contains(.menu))
+        fingers[touch] = Finger(
+            targets: targets, startedOnMenu: targets.contains(.menu), onDpad: GBAControlLayout.isOnDpad(point))
         return update(menuTapped: false)
     }
 
     public mutating func moved(_ touch: Int, to point: CGPoint) -> TouchEvent {
-        let targets = GBAControlLayout.targets(at: point)
-        if fingers[touch] == nil {
-            fingers[touch] = Finger(targets: targets, startedOnMenu: false)
+        var finger = fingers[touch] ?? Finger(targets: [], startedOnMenu: false, onDpad: false)
+        if finger.onDpad, let directions = GBAControlLayout.dpadTargets(at: point) {
+            finger.targets = directions
         } else {
-            fingers[touch]?.targets = targets
+            finger.targets = GBAControlLayout.targets(at: point)
+            finger.onDpad = GBAControlLayout.isOnDpad(point)
         }
+        fingers[touch] = finger
         return update(menuTapped: false)
     }
 
