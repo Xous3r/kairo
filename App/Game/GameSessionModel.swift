@@ -25,11 +25,21 @@ final class GameSessionModel: Identifiable {
     private let haptics = UIImpactFeedbackGenerator(style: .light)
     @ObservationIgnored private var audioOutput: AudioOutput?
     @ObservationIgnored private var interruptionObserver: (any NSObjectProtocol)?
+    /// Cuándo empezó a correr, para el registro de rendimiento.
+    @ObservationIgnored private var startDate: Date?
     private static let log = Logger(subsystem: "app.kairo", category: "juego")
 
     /// El nombre del archivo sin la extensión.
     var displayName: String {
         (game.name as NSString).deletingPathExtension
+    }
+
+    /// "60 FPS", del último segundo completo, si está prendido "Mostrar FPS"; si no, `nil`.
+    var fpsText: String? {
+        guard UserDefaults.standard.bool(forKey: SettingsKey.showFPS), let latest = runner.meter.latest else {
+            return nil
+        }
+        return "\(latest.fps) FPS"
     }
 
     init(game: GameFile, ticker: any FrameTicker = DisplayLinkTicker(), playsSound: Bool = true) {
@@ -55,6 +65,7 @@ final class GameSessionModel: Identifiable {
         guard phase == .loading else { return }
         do {
             _ = try await runner.start()
+            startDate = Date()
             phase = .playing
             haptics.prepare()
             // Jugando, la pantalla no se apaga sola.
@@ -124,7 +135,29 @@ final class GameSessionModel: Identifiable {
         }
         audioOutput?.stop()
         audioOutput = nil
-        _ = await runner.stop()
+        let report = await runner.stop()
+        if let startDate {
+            self.startDate = nil
+            saveToLog(report, startedAt: startDate)
+        }
+    }
+
+    /// Agrega la partida al registro de rendimiento. Si la app se cierra a la fuerza, esa
+    /// partida no queda.
+    private func saveToLog(_ report: SessionPerformance, startedAt date: Date) {
+        let entry = PerformanceLogEntry(
+            date: date,
+            appVersion: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "",
+            device: PerformanceLogEntry.currentDevice(),
+            system: "\(UIDevice.current.systemName) \(UIDevice.current.systemVersion)",
+            core: runner.coreDescription,
+            gameName: game.name,
+            performance: report)
+        do {
+            try PerformanceLog.standard().append(entry)
+        } catch {
+            Self.log.error("No se pudo guardar el registro de rendimiento: \(String(describing: error), privacy: .public)")
+        }
     }
 
     /// Prepara el audio del sistema y conecta la salida. Si algo falla, el juego sigue sin sonido.

@@ -65,7 +65,7 @@ struct GameView: View {
                     .accessibilityIdentifier("titulo.jugando")
                     .canvasFrame(x: 0, y: 0, width: 1, height: 1)
 
-                GameHeader()
+                GameHeader(fpsText: { model.fpsText })
                     .canvasFrame(x: 20, y: 54, width: 350, height: 32)
 
                 RoundedRectangle(cornerRadius: 22)
