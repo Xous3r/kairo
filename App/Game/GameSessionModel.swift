@@ -73,10 +73,9 @@ final class GameSessionModel: Identifiable {
             if playsSound {
                 startSound()
             }
-        } catch let error as EmulationError {
-            phase = .failed(Self.message(for: error))
         } catch {
-            phase = .failed(Self.message(for: .coreUnavailable))
+            // `runner.start()` solo lanza `EmulationError`, así que `error` ya es de ese tipo.
+            phase = .failed(Self.message(for: error))
         }
     }
 

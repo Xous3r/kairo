@@ -128,11 +128,9 @@ public final class EmulationRunner: @unchecked Sendable {
         let info: GameAVInfo
         do {
             info = try open()
-        } catch let error as EmulationError {
-            continuation.resume(returning: .failure(error))
-            return
         } catch {
-            continuation.resume(returning: .failure(.coreUnavailable))
+            // `open()` solo lanza `EmulationError`, así que `error` ya es de ese tipo.
+            continuation.resume(returning: .failure(error))
             return
         }
 
