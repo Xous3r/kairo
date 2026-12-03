@@ -2,10 +2,11 @@ import KairoEmulation
 import SwiftUI
 
 /// La pantalla de juego (`Jugando.dc.html`): encabezado, marco, la imagen del juego y los
-/// controles. Arranca el juego al aparecer.
+/// controles, con el menú de pausa encima cuando hace falta. Arranca el juego al aparecer.
 struct GameView: View {
     @Environment(\.skin) private var skin
     @Environment(\.displayScale) private var displayScale
+    @Environment(\.scenePhase) private var scenePhase
     private let model: GameSessionModel
     private let onClose: () -> Void
 
@@ -24,12 +25,32 @@ struct GameView: View {
                     model.touchesChanged(tracker, event)
                 }
             }
+            if model.phase == .paused {
+                PauseOverlay(
+                    subtitle: "\(model.displayName) · Game Boy Advance",
+                    onResume: { model.resume() },
+                    onExit: close)
+            }
         }
         .background(skin.color(.bg))
         .ignoresSafeArea()
         .defersSystemGestures(on: .all)
         .task {
             await model.start()
+        }
+        // Al salir de la app o al bajar el centro de control, el juego queda en pausa.
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active {
+                model.pause()
+            }
+        }
+    }
+
+    /// Cierra el juego y vuelve a Inicio.
+    private func close() {
+        Task {
+            await model.exit()
+            onClose()
         }
     }
 
@@ -61,7 +82,7 @@ struct GameView: View {
                     failureCard(message)
                         .canvasFrame(x: 20, y: 380, width: 350, height: 300)
                 } else {
-                    GBAControlsView(pressed: model.pressed, onMenu: {}, onPress: { model.tap($0) })
+                    GBAControlsView(pressed: model.pressed, onMenu: { model.pause() }, onPress: { model.tap($0) })
                         .canvasFrame(x: 0, y: 0, width: 390, height: 844)
                 }
             }
@@ -79,12 +100,7 @@ struct GameView: View {
                 .font(KairoFont.text(14, .semibold))
                 .foregroundStyle(skin.color(.m))
                 .lineSpacing(2)
-            ArcadeButton("Volver", icon: "volver") {
-                Task {
-                    await model.exit()
-                    onClose()
-                }
-            }
+            ArcadeButton("Volver", icon: "volver", action: close)
         }
         .multilineTextAlignment(.center)
         .padding(EdgeInsets(top: 24, leading: 20, bottom: 22, trailing: 20))

@@ -1,7 +1,9 @@
+import AVFoundation
 import Foundation
 import KairoEmulation
 import Observation
 import UIKit
+import os
 
 /// Un juego abierto en pantalla: arranca el runner y dice en qué está.
 @MainActor
@@ -21,6 +23,9 @@ final class GameSessionModel: Identifiable {
     let playsSound: Bool
     /// Una vibración corta cada vez que un dedo aprieta algo nuevo.
     private let haptics = UIImpactFeedbackGenerator(style: .light)
+    @ObservationIgnored private var audioOutput: AudioOutput?
+    @ObservationIgnored private var interruptionObserver: (any NSObjectProtocol)?
+    private static let log = Logger(subsystem: "app.kairo", category: "juego")
 
     /// El nombre del archivo sin la extensión.
     var displayName: String {
@@ -33,6 +38,16 @@ final class GameSessionModel: Identifiable {
         runner = EmulationRunner(
             coreURL: CoreLocator.bundledCoreURL(for: .mgba), coreID: .mgba, game: game,
             directories: .kairo(), ticker: ticker)
+        // Una llamada o una alarma pausan el juego, con o sin sonido. Al terminar no sigue solo.
+        interruptionObserver = NotificationCenter.default.addObserver(
+            forName: AVAudioSession.interruptionNotification, object: nil, queue: .main
+        ) { [weak self] notification in
+            let type = notification.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt
+            guard type == AVAudioSession.InterruptionType.began.rawValue else { return }
+            MainActor.assumeIsolated {
+                self?.pause()
+            }
+        }
     }
 
     /// Abre el juego. Termina en `.playing` o en `.failed` con un mensaje para la persona.
@@ -44,6 +59,9 @@ final class GameSessionModel: Identifiable {
             haptics.prepare()
             // Jugando, la pantalla no se apaga sola.
             UIApplication.shared.isIdleTimerDisabled = true
+            if playsSound {
+                startSound()
+            }
         } catch let error as EmulationError {
             phase = .failed(Self.message(for: error))
         } catch {
@@ -51,13 +69,36 @@ final class GameSessionModel: Identifiable {
         }
     }
 
-    /// Los dedos cambiaron: los botones llegan al núcleo al instante.
+    /// Los dedos cambiaron: los botones llegan al núcleo al instante. Tocar el menú pausa.
     func touchesChanged(_ tracker: TouchTracker, _ event: TouchEvent) {
         runner.joypad.set(mask: tracker.mask)
         pressed = tracker.pressed
         if !event.newlyPressed.isEmpty {
             haptics.impactOccurred(intensity: 0.7)
         }
+        if event.menuTapped {
+            pause()
+        }
+    }
+
+    /// Detiene el juego y el sonido, suelta los botones y deja que la pantalla se apague sola.
+    func pause() {
+        guard phase == .playing else { return }
+        runner.pause()
+        audioOutput?.pause()
+        runner.joypad.set(mask: 0)
+        pressed = []
+        phase = .paused
+        UIApplication.shared.isIdleTimerDisabled = false
+    }
+
+    /// Sigue después de `pause()`.
+    func resume() {
+        guard phase == .paused else { return }
+        runner.resume()
+        startOutput()
+        phase = .playing
+        UIApplication.shared.isIdleTimerDisabled = true
     }
 
     /// Para VoiceOver: aprieta `button` durante 0,1 s.
@@ -77,7 +118,34 @@ final class GameSessionModel: Identifiable {
     /// Cierra el juego.
     func exit() async {
         UIApplication.shared.isIdleTimerDisabled = false
+        if let interruptionObserver {
+            NotificationCenter.default.removeObserver(interruptionObserver)
+            self.interruptionObserver = nil
+        }
+        audioOutput?.stop()
+        audioOutput = nil
         _ = await runner.stop()
+    }
+
+    /// Prepara el audio del sistema y conecta la salida. Si algo falla, el juego sigue sin sonido.
+    private func startSound() {
+        do {
+            // `.ambient`: respeta el interruptor de silencio y se mezcla con la música de la persona.
+            try AVAudioSession.sharedInstance().setCategory(.ambient)
+            try AVAudioSession.sharedInstance().setActive(true)
+        } catch {
+            Self.log.error("No se pudo preparar el audio: \(String(describing: error), privacy: .public)")
+        }
+        audioOutput = AudioOutput(resampler: runner.resampler)
+        startOutput()
+    }
+
+    private func startOutput() {
+        do {
+            try audioOutput?.start()
+        } catch {
+            Self.log.error("El juego sigue sin sonido: \(String(describing: error), privacy: .public)")
+        }
     }
 
     static func message(for error: EmulationError) -> String {
