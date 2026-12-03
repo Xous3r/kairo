@@ -60,7 +60,9 @@ private final class AudioSimulation {
     }
 
     /// `seconds` más de reloj. Sin `producing`, la pantalla refresca pero el núcleo no corre.
-    func run(seconds: Double, producing: Bool = true) {
+    /// Sin `rendering`, la salida de audio está parada (todavía no arranca, o el sistema la
+    /// detuvo) y nadie saca sonido del búfer.
+    func run(seconds: Double, producing: Bool = true, rendering: Bool = true) {
         let end = now + seconds
         while min(nextRefreshTime, nextOutputTime) < end {
             if nextRefreshTime <= nextOutputTime {
@@ -70,7 +72,7 @@ private final class AudioSimulation {
                 refreshIndex += 1
                 nextRefreshTime = Double(refreshIndex) / displayHz + Double.random(in: -jitter...jitter, using: &generator)
             } else {
-                _ = render(resampler)
+                if rendering { _ = render(resampler) }
                 outputIndex += 1
                 nextOutputTime = Double(outputIndex) * 512 / 48_000
             }
@@ -155,4 +157,50 @@ private final class AudioSimulation {
     let played: [Float] = Array(output.left[1..<1_000])
     #expect(played == expected)
     #expect(output.right[500] == -output.left[500])
+}
+
+/// La salida arranca 0,2 s después que el juego: lo que se juntó mientras tanto no puede dejar
+/// el sonido atrasado.
+@Test func lateOutputStartBeginsNearTarget() {
+    let simulation = AudioSimulation()
+    simulation.run(seconds: 0.2, rendering: false)
+    simulation.run(seconds: 1)
+
+    let target: Double = AudioSimulation.sourceRate * AudioResampler.targetLatency
+    let fill = Double(simulation.ring.available)
+    let high: Double = 1.5 * target
+    #expect(fill <= high, "lleno: \(fill) de \(target)")
+    #expect(simulation.resampler.underruns == 0)
+}
+
+/// La salida se para medio segundo (por ejemplo, al conectar audífonos) y el juego sigue: al
+/// volver, el sonido vuelve enseguida a la meta en vez de quedar atrasado.
+@Test func outputStallRecovers() {
+    let simulation = AudioSimulation()
+    simulation.run(seconds: 5)
+    simulation.run(seconds: 0.5, rendering: false)
+    simulation.run(seconds: 1)
+
+    let target: Double = AudioSimulation.sourceRate * AudioResampler.targetLatency
+    let fill = Double(simulation.ring.available)
+    let low: Double = 0.5 * target
+    let high: Double = 1.5 * target
+    #expect(fill > low && fill < high, "lleno: \(fill) de \(target)")
+}
+
+/// La salida se detiene antes de que el sonido vea la pausa: al seguir, no suena lo de antes.
+@Test func resumeDropsAudioFromBeforeThePause() {
+    let ring = AudioRingBuffer(capacity: 16_384)
+    let resampler = AudioResampler(ring: ring)
+    resampler.setSourceRate(48_000)
+    resampler.setOutputRate(48_000)
+    let loud = [Int16](repeating: 8_000, count: 2 * 4_800)
+    loud.withUnsafeBufferPointer { _ = ring.write($0.baseAddress!, count: 4_800) }
+    _ = render(resampler)
+
+    resampler.setPaused(true)
+    resampler.setPaused(false)
+    let output = render(resampler)
+    let silent: Bool = output.left.allSatisfy { $0 == 0 } && output.right.allSatisfy { $0 == 0 }
+    #expect(silent)
 }

@@ -52,6 +52,17 @@ private let dpadRight = CGPoint(x: 154, y: 548)
     #expect(hits(192, 548) == buttons(.right))
 }
 
+/// Un pulgar en la cruceta que se corre hacia B sigue en la cruceta mientras no salga de su zona
+/// agrandada. Un dedo que empieza ahí mismo, en cambio, aprieta B.
+@Test func thumbDriftingTowardBStaysOnTheDpad() {
+    let drifted = CGPoint(x: 186, y: 578)
+    var tracker = TouchTracker()
+    _ = tracker.began(1, at: dpadRight)
+    _ = tracker.moved(1, to: drifted)
+    #expect(tracker.pressed == buttons(.right))
+    #expect(hits(drifted.x, drifted.y) == buttons(.b))
+}
+
 @Test func emptySpaceHitsNothing() {
     #expect(hits(370, 460).isEmpty)
     #expect(hits(195, 800).isEmpty)
