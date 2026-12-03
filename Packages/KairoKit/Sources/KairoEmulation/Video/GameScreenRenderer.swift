@@ -5,7 +5,7 @@ import MetalKit
 /// Dibuja el último cuadro del buzón con Metal: fondo negro y la imagen en el rectángulo de
 /// "Píxeles exactos", sin suavizar. Vive en el hilo principal, como la vista que lo usa.
 @MainActor
-public final class GameScreenRenderer: NSObject, @preconcurrency MTKViewDelegate {
+public final class GameScreenRenderer: NSObject, MTKViewDelegate {
     /// Ancho sobre alto de la imagen, el que informa el núcleo (`GameAVInfo.aspectRatio`).
     public var aspectRatio: Double = 1.5
 
