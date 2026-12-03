@@ -51,6 +51,8 @@ targets:
       # Sin enlazar: el código ya está dentro de la app, que carga estas pruebas.
       - { package: KairoKit, product: KairoEmulation, link: false }
       - { package: KairoKit, product: KairoTheme, link: false }
+      # Las ROMs mínimas de las pruebas: no van dentro de la app.
+      - { package: KairoKit, product: KairoTestSupport }
   KairoUITests:
     type: bundle.ui-testing
     platform: iOS
@@ -61,6 +63,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: $(KAIRO_BUNDLE_ID).uitests
     dependencies:
       - target: Kairo
+      - { package: KairoKit, product: KairoTestSupport }
 aggregateTargets:
   # Xcode prepara los XCFrameworks antes de las fases de la app, así que la fase que los
   # compila vive en un objetivo propio del que la app depende.

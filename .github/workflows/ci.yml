@@ -58,6 +58,10 @@ jobs:
       - name: Preparación (Scripts/bootstrap.sh)
         if: ${{ !cancelled() }}
         run: /bin/bash Scripts/bootstrap.sh
+      # Desde Xcode, ▶ corre en Release: el iPhone juega con el código optimizado.
+      - name: "Esquema: Run en Release"
+        if: ${{ !cancelled() }}
+        run: test "$(xmllint --xpath 'string(//LaunchAction/@buildConfiguration)' Kairo.xcodeproj/xcshareddata/xcschemes/Kairo.xcscheme)" = Release
       - name: Pruebas de la app (simulador)
         if: ${{ !cancelled() }}
         run: |
@@ -80,12 +84,12 @@ jobs:
           if Scripts/bootstrap.sh --team ABCDE12345 2> build/juntos.txt; then exit 1; fi
           grep -q "Usa --team y --bundle-id juntos" build/juntos.txt
           rm Config/Signing.local.xcconfig
-      # La app para un iPhone de verdad, sin firmar: si la parte ios-arm64 de un núcleo no
-      # sirve, se ve aquí y no recién al instalar en el iPhone.
+      # La app para un iPhone de verdad, sin firmar y en Release, como la corre ▶: si la parte
+      # ios-arm64 de un núcleo no sirve, se ve aquí y no recién al instalar en el iPhone.
       - name: Compilar para iPhone
         if: ${{ !cancelled() }}
         run: |
-          xcodebuild build -project Kairo.xcodeproj -scheme Kairo \
+          xcodebuild build -project Kairo.xcodeproj -scheme Kairo -configuration Release \
             -destination generic/platform=iOS CODE_SIGNING_ALLOWED=NO
       # En macOS, bash toma un carácter que no es ASCII pegado a $variable como parte del nombre
       # («$TEAM» falla con "unbound variable"); ahí la variable va con llaves: «${TEAM}».
