@@ -31,6 +31,25 @@ final class JugandoTests: XCTestCase {
         add(screenshot)
     }
 
+    /// Cada control tiene su nombre en español para VoiceOver y se puede tocar (44 × 44 o más).
+    func testControlsHaveTheirSpanishNames() {
+        let app = XCUIApplication()
+        app.launchEnvironment["KAIRO_JUEGO_DE_PRUEBA"] = TestROM.gba().base64EncodedString()
+        app.launch()
+        XCTAssertTrue(app.buttons["Botón A"].waitForExistence(timeout: 10), "no aparecieron los controles")
+        let labels = [
+            "Botón L", "Botón R", "Arriba", "Abajo", "Izquierda", "Derecha", "Botón A", "Botón B", "Select", "Start",
+            "Abrir el menú de pausa",
+        ]
+        for label in labels {
+            let button = app.buttons[label]
+            XCTAssertTrue(button.exists, "falta el botón «\(label)»")
+            let size = button.frame.size
+            XCTAssertGreaterThanOrEqual(size.width, 44, "«\(label)» mide \(size.width) de ancho")
+            XCTAssertGreaterThanOrEqual(size.height, 44, "«\(label)» mide \(size.height) de alto")
+        }
+    }
+
     func testInicioOffersToOpenAGame() {
         let app = XCUIApplication()
         app.launch()
