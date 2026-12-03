@@ -25,7 +25,7 @@ targets:
         INFOPLIST_FILE: Config/Kairo-Info.plist
         PRODUCT_BUNDLE_IDENTIFIER: $(KAIRO_BUNDLE_ID)
         TARGETED_DEVICE_FAMILY: "1"
-        MARKETING_VERSION: 0.1.0
+        MARKETING_VERSION: 0.2.0
         CURRENT_PROJECT_VERSION: "1"
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         # El ícono de la app llega en un hito posterior.
@@ -86,4 +86,6 @@ aggregateTargets:
 schemes:
   Kairo:
     build: { targets: { Kairo: all } }
+    # ▶ en Xcode corre en Release: los núcleos y Kairo optimizados, como juega el iPhone.
+    run: { config: Release }
     test: { targets: [KairoTests, KairoUITests] }
