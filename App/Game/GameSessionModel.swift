@@ -15,8 +15,12 @@ final class GameSessionModel: Identifiable {
     let game: GameFile
     let runner: EmulationRunner
     private(set) var phase: Phase = .loading
+    /// Lo que está apretado en pantalla, para dibujarlo hundido.
+    private(set) var pressed: Set<ControlTarget> = []
     /// Si suena. Las pruebas lo apagan.
     let playsSound: Bool
+    /// Una vibración corta cada vez que un dedo aprieta algo nuevo.
+    private let haptics = UIImpactFeedbackGenerator(style: .light)
 
     /// El nombre del archivo sin la extensión.
     var displayName: String {
@@ -37,12 +41,36 @@ final class GameSessionModel: Identifiable {
         do {
             _ = try await runner.start()
             phase = .playing
+            haptics.prepare()
             // Jugando, la pantalla no se apaga sola.
             UIApplication.shared.isIdleTimerDisabled = true
         } catch let error as EmulationError {
             phase = .failed(Self.message(for: error))
         } catch {
             phase = .failed(Self.message(for: .coreUnavailable))
+        }
+    }
+
+    /// Los dedos cambiaron: los botones llegan al núcleo al instante.
+    func touchesChanged(_ tracker: TouchTracker, _ event: TouchEvent) {
+        runner.joypad.set(mask: tracker.mask)
+        pressed = tracker.pressed
+        if !event.newlyPressed.isEmpty {
+            haptics.impactOccurred(intensity: 0.7)
+        }
+    }
+
+    /// Para VoiceOver: aprieta `button` durante 0,1 s.
+    func tap(_ button: JoypadButton) {
+        guard phase == .playing else { return }
+        let target = ControlTarget.button(button)
+        pressed.insert(target)
+        runner.joypad.set(mask: runner.joypad.mask | button.bit)
+        Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(100))
+            guard let self else { return }
+            pressed.remove(target)
+            runner.joypad.set(mask: runner.joypad.mask & ~button.bit)
         }
     }
 

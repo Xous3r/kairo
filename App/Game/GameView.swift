@@ -1,8 +1,8 @@
 import KairoEmulation
 import SwiftUI
 
-/// La pantalla de juego (`Jugando.dc.html`): encabezado, marco y la imagen del juego. Arranca
-/// el juego al aparecer.
+/// La pantalla de juego (`Jugando.dc.html`): encabezado, marco, la imagen del juego y los
+/// controles. Arranca el juego al aparecer.
 struct GameView: View {
     @Environment(\.skin) private var skin
     @Environment(\.displayScale) private var displayScale
@@ -15,6 +15,25 @@ struct GameView: View {
     }
 
     var body: some View {
+        ZStack {
+            stage
+            // Los toques van a una capa propia sobre todo: así varios dedos a la vez funcionan
+            // aunque caigan fuera de un dibujo.
+            if model.phase == .playing {
+                ControlsTouchSurface { tracker, event in
+                    model.touchesChanged(tracker, event)
+                }
+            }
+        }
+        .background(skin.color(.bg))
+        .ignoresSafeArea()
+        .defersSystemGestures(on: .all)
+        .task {
+            await model.start()
+        }
+    }
+
+    private var stage: some View {
         CanvasStage { mapping in
             ZStack(alignment: .topLeading) {
                 // Solo para VoiceOver: el título de la pantalla.
@@ -41,14 +60,11 @@ struct GameView: View {
                 if case .failed(let message) = model.phase {
                     failureCard(message)
                         .canvasFrame(x: 20, y: 380, width: 350, height: 300)
+                } else {
+                    GBAControlsView(pressed: model.pressed, onMenu: {}, onPress: { model.tap($0) })
+                        .canvasFrame(x: 0, y: 0, width: 390, height: 844)
                 }
             }
-        }
-        .background(skin.color(.bg))
-        .ignoresSafeArea()
-        .defersSystemGestures(on: .all)
-        .task {
-            await model.start()
         }
     }
 
