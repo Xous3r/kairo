@@ -80,6 +80,10 @@ struct GBAControlsView: View {
                 .canvasFrame(x: 52, y: 52, width: 52, height: 52)
                 .accessibilityHidden(true)
         }
+        // Los brazos solo se corren con offset, así que el ZStack mide lo que el más grande
+        // (56 × 56). Sin este marco arriba a la izquierda, la zona de 156 × 156 lo centraría y la
+        // cruceta se dibujaría 50 puntos a la derecha y abajo de donde se toca.
+        .frame(width: GBAControlLayout.dpad.width, height: GBAControlLayout.dpad.height, alignment: .topLeading)
     }
 
     private func arm(_ button: JoypadButton, label: String, corners: Corners) -> some View {
