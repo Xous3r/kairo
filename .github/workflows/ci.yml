@@ -13,6 +13,9 @@ jobs:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name != github.repository
     runs-on: macos-26
     timeout-minutes: 120
+    # Para publicar Kairo.zip en la página de versiones del repositorio (paso «Publicar el paquete»).
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v7
         with: { submodules: recursive }
@@ -91,6 +94,29 @@ jobs:
         run: |
           xcodebuild build -project Kairo.xcodeproj -scheme Kairo -configuration Release \
             -destination generic/platform=iOS CODE_SIGNING_ALLOWED=NO
+      # Kairo.zip se abre con doble clic en Xcode y se instala con ▶, sin la Terminal. El bundle ID
+      # es el del dueño del repositorio, como el que sugiere bootstrap.sh.
+      - name: Paquete para Xcode
+        if: ${{ !cancelled() }}
+        run: |
+          owner=$(printf '%s' "$GITHUB_REPOSITORY_OWNER" | tr '[:upper:]' '[:lower:]')
+          echo "PAQUETE_ID=io.github.${owner}.kairo" >> "$GITHUB_ENV"
+          Scripts/package.sh --bundle-id "io.github.${owner}.kairo" --out build/Kairo.zip
+      # El paquete tiene que bastarse solo: se abre lejos del repositorio y se compila como ▶.
+      - name: Compilar el paquete
+        if: ${{ !cancelled() }}
+        run: |
+          rm -rf "$RUNNER_TEMP/paquete" && mkdir "$RUNNER_TEMP/paquete"
+          ditto -x -k build/Kairo.zip "$RUNNER_TEMP/paquete"
+          cd "$RUNNER_TEMP/paquete/Kairo"
+          test -f LEEME.txt && test -x Cores/build-cores.sh
+          # Ninguna ruta puede apuntar a esta Mac: en otra no existiría.
+          if grep -rlF "$GITHUB_WORKSPACE" Kairo.xcodeproj Config; then exit 1; fi
+          xcodebuild build -project Kairo.xcodeproj -scheme Kairo -configuration Release \
+            -destination generic/platform=iOS -derivedDataPath "$RUNNER_TEMP/paquete-dd" CODE_SIGNING_ALLOWED=NO
+          app="$RUNNER_TEMP/paquete-dd/Build/Products/Release-iphoneos/Kairo.app"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist")" = "$PAQUETE_ID"
+          for name in MGBA Nestopia BSNES; do test -f "$app/Frameworks/$name.framework/$name"; done
       # En macOS, bash toma un carácter que no es ASCII pegado a $variable como parte del nombre
       # («$TEAM» falla con "unbound variable"); ahí la variable va con llaves: «${TEAM}».
       - name: Variables de los scripts
@@ -109,6 +135,19 @@ jobs:
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with: { name: capturas, path: build/capturas, if-no-files-found: ignore }
+      # Solo cuando pasó todo lo anterior: la versión «Kairo para probar» siempre tiene el último
+      # Kairo.zip que funciona, con el mismo enlace de descarga.
+      - name: Publicar el paquete
+        if: success() && github.event_name == 'push' && github.ref_type == 'branch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release delete kairo-prueba --cleanup-tag --yes || true
+          gh api -X DELETE "repos/$GH_REPO/git/refs/tags/kairo-prueba" > /dev/null 2>&1 || true
+          gh release create kairo-prueba build/Kairo.zip --prerelease --target "$GITHUB_SHA" \
+            --title "Kairo para probar" \
+            --notes "Kairo.zip se abre con doble clic en Xcode y se instala en el iPhone con ▶, sin la Terminal: los pasos están en LEEME.txt, dentro del zip. Sale del commit $GITHUB_SHA (rama $GITHUB_REF_NAME) y se vuelve a armar cada vez que un cambio pasa todas las pruebas. Kairo no trae juegos."
       - name: Registros de los núcleos
         if: failure()
         uses: actions/upload-artifact@v7
