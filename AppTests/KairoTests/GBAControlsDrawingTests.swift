@@ -17,3 +17,15 @@ import Testing
     // tapa sus últimas 7 filas, y el triángulo queda en el color del fondo: unos 2 400 píxeles.
     #expect((2_200...2_600).contains(up - idle), "el brazo de arriba sumó \(up - idle) píxeles B")
 }
+
+/// Cada brazo de la cruceta se pinta justo donde hay que tocar para apretarlo.
+@MainActor @Test(arguments: [JoypadButton.up, .down, .left, .right])
+func padArmLightsUpWhereItIsTouched(_ direction: JoypadButton) throws {
+    let b = SkinCatalog.shared.defaultSkin[.b]
+    let idle = GBAControlsView(pressed: [], onMenu: {}).frame(width: 390, height: 844)
+    let pressed = GBAControlsView(pressed: [.button(direction)], onMenu: {}).frame(width: 390, height: 844)
+    let lit = try centerOfPixels(turning: b, from: idle, to: pressed, width: 390, scale: 1)
+    let center = try #require(lit, "ningún píxel se pintó de B")
+    let expected: Set<ControlTarget> = [.button(direction)]
+    #expect(GBAControlLayout.targets(at: center) == expected, "el brazo se pinta en \(center)")
+}

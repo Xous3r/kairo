@@ -7,6 +7,47 @@ import UIKit
 /// color, con 3 de margen por canal.
 @MainActor
 func opaquePixels(of color: RGBColor, in view: some View, width: CGFloat, scale: CGFloat) throws -> Int {
+    let image = try pixels(of: view, width: width, scale: scale)
+    var count = 0
+    for offset in stride(from: 0, to: image.bytes.count, by: 4) where isOpaque(image.bytes, at: offset, color) {
+        count += 1
+    }
+    return count
+}
+
+/// El centro, en puntos de la vista, de los píxeles que pasan a ser opacos de `color` al cambiar
+/// de `before` a `after`. `nil` si ninguno cambia.
+@MainActor
+func centerOfPixels(
+    turning color: RGBColor, from before: some View, to after: some View, width: CGFloat, scale: CGFloat
+) throws -> CGPoint? {
+    let old = try pixels(of: before, width: width, scale: scale)
+    let new = try pixels(of: after, width: width, scale: scale)
+    try #require(old.columns == new.columns && old.rows == new.rows, "las dos vistas no miden lo mismo")
+    var (sumX, sumY, count) = (0, 0, 0)
+    for row in 0..<new.rows {
+        for column in 0..<new.columns {
+            let offset = (row * new.columns + column) * 4
+            if isOpaque(new.bytes, at: offset, color), !isOpaque(old.bytes, at: offset, color) {
+                sumX += column
+                sumY += row
+                count += 1
+            }
+        }
+    }
+    guard count > 0 else { return nil }
+    // El centro de cada píxel está medio píxel más allá de su esquina.
+    let x = (Double(sumX) / Double(count) + 0.5) / scale
+    let y = (Double(sumY) / Double(count) + 0.5) / scale
+    return CGPoint(x: x, y: y)
+}
+
+/// Los píxeles de la vista dibujada, en RGBA de 8 bits (sRGB, alfa premultiplicado), con la
+/// fila de arriba primero.
+@MainActor
+private func pixels(of view: some View, width: CGFloat, scale: CGFloat) throws
+    -> (bytes: [UInt8], columns: Int, rows: Int)
+{
     let renderer = ImageRenderer(content: view.frame(width: width))
     renderer.scale = scale
     let image = try #require(renderer.cgImage, "la vista no se dibujó")
@@ -22,13 +63,13 @@ func opaquePixels(of color: RGBColor, in view: some View, width: CGFloat, scale:
         return true
     }
     try #require(drawn, "no se pudo leer la imagen")
-    var count = 0
-    for pixel in stride(from: 0, to: bytes.count, by: 4) where bytes[pixel + 3] == 255 {
-        if abs(Int(bytes[pixel]) - Int(color.red)) <= 3,
-           abs(Int(bytes[pixel + 1]) - Int(color.green)) <= 3,
-           abs(Int(bytes[pixel + 2]) - Int(color.blue)) <= 3 {
-            count += 1
-        }
-    }
-    return count
+    return (bytes, columns, rows)
+}
+
+/// Si el píxel que empieza en `offset` es opaco y de ese color, con 3 de margen por canal.
+private func isOpaque(_ bytes: [UInt8], at offset: Int, _ color: RGBColor) -> Bool {
+    bytes[offset + 3] == 255
+        && abs(Int(bytes[offset]) - Int(color.red)) <= 3
+        && abs(Int(bytes[offset + 1]) - Int(color.green)) <= 3
+        && abs(Int(bytes[offset + 2]) - Int(color.blue)) <= 3
 }
