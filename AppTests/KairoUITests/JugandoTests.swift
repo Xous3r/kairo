@@ -1,0 +1,88 @@
+import KairoTestSupport
+import UIKit
+import XCTest
+
+@MainActor
+final class JugandoTests: XCTestCase {
+    func testPlaysTheTestROM() throws {
+        let app = XCUIApplication()
+        app.launchEnvironment["KAIRO_JUEGO_DE_PRUEBA"] = TestROM.gba().base64EncodedString()
+        app.launch()
+
+        let screen = app.otherElements["pantalla.juego"]
+        XCTAssertTrue(screen.waitForExistence(timeout: 10), "no apareció la pantalla del juego")
+        let title = app.staticTexts["titulo.jugando"]
+        XCTAssertTrue(title.waitForExistence(timeout: 5))
+        XCTAssertEqual(title.label, "Jugando Prueba")
+
+        // La ROM pinta toda la pantalla de rojo.
+        var center = Pixel(red: 0, green: 0, blue: 0)
+        let deadline = Date().addingTimeInterval(5)
+        repeat {
+            center = try centerPixel(of: screen.screenshot().image)
+            if center.isRed { break }
+            RunLoop.current.run(until: Date().addingTimeInterval(0.25))
+        } while Date() < deadline
+        XCTAssertTrue(center.isRed, "el centro de la pantalla es \(center)")
+
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = "06-jugando"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+    }
+
+    /// Cada control tiene su nombre en español para VoiceOver y se puede tocar (44 × 44 o más).
+    func testControlsHaveTheirSpanishNames() {
+        let app = XCUIApplication()
+        app.launchEnvironment["KAIRO_JUEGO_DE_PRUEBA"] = TestROM.gba().base64EncodedString()
+        app.launch()
+        XCTAssertTrue(app.buttons["Botón A"].waitForExistence(timeout: 10), "no aparecieron los controles")
+        let labels = [
+            "Botón L", "Botón R", "Arriba", "Abajo", "Izquierda", "Derecha", "Botón A", "Botón B", "Select", "Start",
+            "Abrir el menú de pausa",
+        ]
+        for label in labels {
+            let button = app.buttons[label]
+            XCTAssertTrue(button.exists, "falta el botón «\(label)»")
+            let size = button.frame.size
+            XCTAssertGreaterThanOrEqual(size.width, 44, "«\(label)» mide \(size.width) de ancho")
+            XCTAssertGreaterThanOrEqual(size.height, 44, "«\(label)» mide \(size.height) de alto")
+        }
+    }
+
+    func testInicioOffersToOpenAGame() {
+        let app = XCUIApplication()
+        app.launch()
+        XCTAssertTrue(app.buttons["Abrir un juego de GBA"].waitForExistence(timeout: 10))
+    }
+}
+
+private struct Pixel: CustomStringConvertible {
+    var red: Int
+    var green: Int
+    var blue: Int
+
+    var isRed: Bool { red > 180 && green < 90 && blue < 90 }
+    var description: String { "R \(red), G \(green), B \(blue)" }
+}
+
+/// El color del píxel del centro de una captura.
+private func centerPixel(of image: UIImage) throws -> Pixel {
+    let cgImage = try XCTUnwrap(image.cgImage)
+    var rgba = [UInt8](repeating: 0, count: 4)
+    let space = CGColorSpaceCreateDeviceRGB()
+    let drawn = rgba.withUnsafeMutableBytes { buffer -> Bool in
+        guard
+            let context = CGContext(
+                data: buffer.baseAddress, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4, space: space,
+                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
+        else { return false }
+        // Corre la imagen para que su píxel del centro caiga en el único píxel del contexto.
+        let x = CGFloat(cgImage.width / 2)
+        let y = CGFloat(cgImage.height / 2)
+        context.draw(cgImage, in: CGRect(x: -x, y: -y, width: CGFloat(cgImage.width), height: CGFloat(cgImage.height)))
+        return true
+    }
+    XCTAssertTrue(drawn)
+    return Pixel(red: Int(rgba[0]), green: Int(rgba[1]), blue: Int(rgba[2]))
+}

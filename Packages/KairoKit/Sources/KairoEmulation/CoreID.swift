@@ -41,3 +41,15 @@ public enum CoreID: String, CaseIterable, Sendable {
         }
     }
 }
+
+extension CoreID {
+    /// Las opciones en las que Kairo cambia lo que trae el núcleo. Valen mientras sean uno de
+    /// los valores que el núcleo acepta; si no, queda el suyo.
+    public var kairoDefaultOptions: [String: String] {
+        switch self {
+        // Kairo no usa una BIOS externa: mGBA trae su propio reemplazo.
+        case .mgba: ["mgba_use_bios": "OFF"]
+        case .nestopia, .bsnes: [:]
+        }
+    }
+}

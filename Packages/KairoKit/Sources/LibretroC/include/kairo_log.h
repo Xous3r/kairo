@@ -23,6 +23,11 @@ void kairo_log_vprintf(enum retro_log_level level, const char *fmt, va_list args
 /// que Kairo les da a los núcleos para su registro.
 void kairo_log_printf(enum retro_log_level level, const char *fmt, ...);
 
+/// Pone `kairo_log_printf` en el `struct retro_log_callback` que pide un núcleo con
+/// `RETRO_ENVIRONMENT_GET_LOG_INTERFACE`. Recibe `void *` porque Swift no ve el campo `log`:
+/// es un puntero a una función con argumentos variables. Con NULL no hace nada.
+void kairo_log_install(void *callback);
+
 #ifdef __cplusplus
 }
 #endif

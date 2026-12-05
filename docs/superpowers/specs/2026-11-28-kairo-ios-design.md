@@ -222,8 +222,10 @@ Avance rápido: varios cuadros por refresco y audio en silencio mientras dure. L
 órdenes por una cola (pausar, seguir, guardar estado, cargar, reiniciar, velocidad).
 
 **Video.** El núcleo entrega cada cuadro; se copia a un búfer triple y una vista Metal
-(`MTKView`) dibuja el último completo. RGB565 se sube como textura `b5g6r5Unorm` y
-XRGB8888 como `bgra8Unorm`. El tamaño en pantalla sigue al lienzo (GBA 3:2, NES y SNES
+(`MTKView`) dibuja el último completo. Al copiarlo, RGB565 se convierte a BGRA8 con vImage
+(el simulador de iOS no tiene texturas `b5g6r5Unorm` y convertir un cuadro de GBA cuesta
+menos de 1 ms), así que la textura es siempre `bgra8Unorm`, también para XRGB8888. El
+tamaño en pantalla sigue al lienzo (GBA 3:2, NES y SNES
 4:3) usando la relación de aspecto que informa el núcleo. Con "Píxeles exactos" prendido
 (por defecto, como en el lienzo) la imagen crece en múltiplos enteros y puede dejar bordes;
 apagado, llena el marco con "bilineal nítido" (agrandar a un entero y luego suavizar apenas)
@@ -384,7 +386,8 @@ kairo/
   Kairo.xcodeproj/          se genera con XcodeGen (en CI y con Scripts/bootstrap.sh); no va en git
   Config/                   xcconfig base y de firma (Signing.local.xcconfig fuera de git), Info.plist
   App/                      app SwiftUI: pantallas, componentes, tema y recursos
-  Packages/KairoKit/        paquete Swift: LibretroC, KairoEmulation, KairoTheme (skins), KairoLibrary y pruebas
+  Packages/KairoKit/        paquete Swift: LibretroC, KairoEmulation, KairoTheme (skins), KairoLibrary,
+                            KairoTestSupport (solo pruebas) y pruebas
   Cores/                    submódulos de los núcleos, build-cores.sh, build/ (fuera de git)
   Scripts/                  bootstrap.sh y ayudas
   docs/design/              copia del prototipo

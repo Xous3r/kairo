@@ -2,6 +2,11 @@ import SwiftUI
 
 struct InicioView: View {
     @Environment(\.skin) private var skin
+    private let onOpenGame: () -> Void
+
+    init(onOpenGame: @escaping () -> Void) {
+        self.onOpenGame = onOpenGame
+    }
 
     var body: some View {
         KairoScreen(spacing: 22) {
@@ -17,8 +22,9 @@ struct InicioView: View {
             }
             EmptyStateCard(
                 title: "Todavía no hay juegos",
-                message: "Muy pronto vas a poder traer los tuyos desde la app Archivos."
+                message: "Abre un juego de GBA desde la app Archivos para jugarlo. Pronto vas a poder guardarlos en tu colección."
             )
+            ArcadeButton("Abrir un juego de GBA", icon: "abrir-juego", action: onOpenGame)
         }
     }
 }

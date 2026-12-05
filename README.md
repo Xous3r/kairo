@@ -76,6 +76,14 @@ La app instalada dura 7 días. Cuando deje de abrir, conecta el iPhone y aprieta
 se reinstala sin borrar lo que tenías guardado. Un Apple ID gratis deja tener hasta 3 apps
 tuyas instaladas a la vez.
 
+### Sin la Terminal
+
+Cada cambio que pasa todas las pruebas deja `Kairo.zip` en la versión «Kairo para probar» de
+este repositorio (Releases). Trae el proyecto ya generado y los motores ya compilados: se
+descomprime, se abre `Kairo.xcodeproj`, se elige el Team en Signing & Capabilities y se aprieta
+Run. Su bundle ID es el del dueño del repositorio (`io.github.<dueño>.kairo`); para otro, sigue
+los pasos de arriba. Lo arma `Scripts/package.sh`.
+
 ## Si algo falla
 
 - Xcode dice «Faltan los núcleos de Kairo» o «There is no XCFramework found at …»: corre

@@ -1,6 +1,8 @@
 import Foundation
 import KairoEmulation
+import KairoTestSupport
 import Testing
+import UniformTypeIdentifiers
 @testable import Kairo
 
 @Test func darkPortraitAndNamedKairo() throws {
@@ -17,4 +19,17 @@ func coreIsEmbeddedAndLoads(_ id: CoreID) {
         return
     }
     #expect(!version.isEmpty)
+}
+
+/// Kairo declara la extensión .gba, así la app Archivos deja elegir esos juegos.
+@Test func declaresTheGBAType() {
+    let identifier = UTType(filenameExtension: "gba")?.identifier
+    #expect(identifier == "app.kairo.juego.gba")
+}
+
+/// Desde que arranca, la app manda al registro del sistema lo que escriben los núcleos.
+@Test func sendsCoreMessagesToTheSystemLog() async throws {
+    let entry = try await SystemLog.entry(containing: "Los mensajes de los núcleos van al registro del sistema")
+    let category = entry?.category
+    #expect(category == "nucleo")
 }

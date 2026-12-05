@@ -28,3 +28,10 @@ void kairo_log_printf(enum retro_log_level level, const char *fmt, ...) {
     kairo_log_vprintf(level, fmt, args);
     va_end(args);
 }
+
+void kairo_log_install(void *callback) {
+    if (callback == NULL) {
+        return;
+    }
+    ((struct retro_log_callback *)callback)->log = kairo_log_printf;
+}
