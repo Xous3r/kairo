@@ -185,6 +185,8 @@ final class GameSessionModel: Identifiable {
         case .gameRejected: "Kairo no pudo abrir este juego. Puede que el archivo esté dañado."
         case .coreUnavailable: "No se pudo cargar el motor de GBA. Vuelve a instalar Kairo desde Xcode."
         case .anotherGameRunning: "Ya hay un juego abierto."
+        case .stateSaveFailed: "No se pudo hacer el guardado rápido."
+        case .stateLoadFailed: "No se pudo cargar el guardado rápido."
         }
     }
 }

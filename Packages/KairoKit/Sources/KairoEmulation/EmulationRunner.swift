@@ -4,7 +4,7 @@ import Foundation
 /// cada refresco del reloj y deja la imagen en `mailbox` y el sonido en `resampler`.
 ///
 /// Todo lo del núcleo pasa en ese hilo. Lo que se pide desde afuera (`pause()`, `resume()`,
-/// `sync()` y `stop()`) se encola en su run loop y corre en orden.
+/// `saveState()`, `loadState(_:)`, `sync()` y `stop()`) se encola en su run loop y corre en orden.
 public final class EmulationRunner: @unchecked Sendable {
     public let mailbox = FrameMailbox()
     public let joypad = JoypadState()
@@ -92,6 +92,58 @@ public final class EmulationRunner: @unchecked Sendable {
             segment = nil
             resampler.setPaused(false)
             ticker.setPaused(false)
+        }
+    }
+
+    /// Guarda el estado del juego en el hilo de emulación, entre dos cuadros. Lanza
+    /// `.stateSaveFailed` si el núcleo no puede o el juego ya terminó.
+    public func saveState() async throws(EmulationError) -> Data {
+        let result = await withCheckedContinuation { (continuation: CheckedContinuation<Result<Data, EmulationError>, Never>) in
+            let queued = perform { [self] in
+                guard let session = self.session else {
+                    continuation.resume(returning: .failure(.stateSaveFailed))
+                    return
+                }
+                do {
+                    let data = try session.saveState()
+                    continuation.resume(returning: .success(data))
+                } catch {
+                    continuation.resume(returning: .failure(error))
+                }
+            }
+            if !queued {
+                continuation.resume(returning: .failure(.stateSaveFailed))
+            }
+        }
+        switch result {
+        case .success(let data): return data
+        case .failure(let error): throw error
+        }
+    }
+
+    /// Vuelve al estado `data` en el hilo de emulación, entre dos cuadros. Lanza
+    /// `.stateLoadFailed` si el núcleo no lo acepta (el juego sigue como estaba) o el juego ya
+    /// terminó.
+    public func loadState(_ data: Data) async throws(EmulationError) {
+        let result = await withCheckedContinuation { (continuation: CheckedContinuation<Result<Void, EmulationError>, Never>) in
+            let queued = perform { [self] in
+                guard let session = self.session else {
+                    continuation.resume(returning: .failure(.stateLoadFailed))
+                    return
+                }
+                do {
+                    try session.loadState(data)
+                    continuation.resume(returning: .success(()))
+                } catch {
+                    continuation.resume(returning: .failure(error))
+                }
+            }
+            if !queued {
+                continuation.resume(returning: .failure(.stateLoadFailed))
+            }
+        }
+        if case .failure(let error) = result {
+            throw error
         }
     }
 

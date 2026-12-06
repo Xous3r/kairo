@@ -24,6 +24,9 @@ public final class LibretroCoreLibrary {
     typealias LoadGameFunction = @convention(c) (UnsafePointer<retro_game_info>?) -> Bool
     typealias SystemAVInfoFunction = @convention(c) (UnsafeMutablePointer<retro_system_av_info>?) -> Void
     typealias PlainFunction = @convention(c) () -> Void
+    typealias SerializeSizeFunction = @convention(c) () -> Int
+    typealias SerializeFunction = @convention(c) (UnsafeMutableRawPointer?, Int) -> Bool
+    typealias UnserializeFunction = @convention(c) (UnsafeRawPointer?, Int) -> Bool
 
     private let handle: UnsafeMutableRawPointer
     private let apiVersionFunction: APIVersionFunction
@@ -44,6 +47,10 @@ public final class LibretroCoreLibrary {
     let unloadGame: PlainFunction
     /// `retro_deinit`.
     let deinitialize: PlainFunction
+    // Los estados guardados.
+    let serializeSize: SerializeSizeFunction
+    let serialize: SerializeFunction
+    let unserialize: UnserializeFunction
 
     public init(url: URL) throws(CoreLoadError) {
         guard let handle = dlopen(url.path, RTLD_NOW | RTLD_LOCAL) else {
@@ -71,6 +78,9 @@ public final class LibretroCoreLibrary {
         run = try resolve("retro_run", as: PlainFunction.self)
         unloadGame = try resolve("retro_unload_game", as: PlainFunction.self)
         deinitialize = try resolve("retro_deinit", as: PlainFunction.self)
+        serializeSize = try resolve("retro_serialize_size", as: SerializeSizeFunction.self)
+        serialize = try resolve("retro_serialize", as: SerializeFunction.self)
+        unserialize = try resolve("retro_unserialize", as: UnserializeFunction.self)
         self.handle = handle
     }
 
