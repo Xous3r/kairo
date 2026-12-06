@@ -1,4 +1,4 @@
-/// Los 14 colores de una skin, con los nombres de las variables CSS del lienzo.
+/// Los 16 colores de una skin, con los nombres de las variables CSS del lienzo.
 public enum SkinToken: String, CaseIterable, Sendable {
     /// Fondo.
     case bg
@@ -28,4 +28,8 @@ public enum SkinToken: String, CaseIterable, Sendable {
     case t
     /// Texto secundario.
     case m
+    /// Carcasa transparente de la pantalla de juego (su tinte).
+    case sh
+    /// Fondo de la carcasa, lo que se ve a través del plástico.
+    case shd
 }

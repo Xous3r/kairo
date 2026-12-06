@@ -1,4 +1,4 @@
-/// Una skin del lienzo: su nombre, cómo se describe y sus 14 colores.
+/// Una skin del lienzo: su nombre, cómo se describe y sus 16 colores.
 public struct Skin: Identifiable, Hashable, Sendable {
     public let id: String
     public let name: String
@@ -10,7 +10,7 @@ public struct Skin: Identifiable, Hashable, Sendable {
     public let bName: String
     public let colors: [SkinToken: RGBColor]
 
-    /// Solo `SkinCatalog` arma skins, y antes revisa que estén los 14 colores.
+    /// Solo `SkinCatalog` arma skins, y antes revisa que estén los 16 colores.
     init(id: String, name: String, vibe: String, aName: String, bName: String, colors: [SkinToken: RGBColor]) {
         self.id = id
         self.name = name
