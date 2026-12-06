@@ -37,16 +37,47 @@ final class JugandoTests: XCTestCase {
         app.launchEnvironment["KAIRO_JUEGO_DE_PRUEBA"] = TestROM.gba().base64EncodedString()
         app.launch()
         XCTAssertTrue(app.buttons["Botón A"].waitForExistence(timeout: 10), "no aparecieron los controles")
+        assertControlsCanBeTouched(in: app)
+    }
+
+    /// Al girar el iPhone con el juego abierto, la pantalla pasa a la versión horizontal con
+    /// todos los controles; al volver, a la vertical.
+    func testRotatesToLandscape() {
+        let app = XCUIApplication()
+        app.launchEnvironment["KAIRO_JUEGO_DE_PRUEBA"] = TestROM.gba().base64EncodedString()
+        app.launch()
+        let title = app.staticTexts["titulo.jugando"]
+        XCTAssertTrue(title.waitForExistence(timeout: 10), "no apareció el juego")
+        XCUIDevice.shared.orientation = .landscapeLeft
+        defer { XCUIDevice.shared.orientation = .portrait }
+
+        expectation(for: NSPredicate(format: "label == %@", "Jugando Prueba, en horizontal"), evaluatedWith: title)
+        waitForExpectations(timeout: 10)
+        assertControlsCanBeTouched(in: app)
+        let window = app.windows.firstMatch.frame.size
+        XCTAssertGreaterThan(window.width, window.height, "la ventana no giró: \(window)")
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = "08-jugando-horizontal"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+
+        XCUIDevice.shared.orientation = .portrait
+        expectation(for: NSPredicate(format: "label == %@", "Jugando Prueba"), evaluatedWith: title)
+        waitForExpectations(timeout: 10)
+    }
+
+    /// Los once controles existen con su nombre y miden 44 × 44 o más.
+    private func assertControlsCanBeTouched(in app: XCUIApplication, line: UInt = #line) {
         let labels = [
             "Botón L", "Botón R", "Arriba", "Abajo", "Izquierda", "Derecha", "Botón A", "Botón B", "Select", "Start",
             "Abrir el menú de pausa",
         ]
         for label in labels {
             let button = app.buttons[label]
-            XCTAssertTrue(button.exists, "falta el botón «\(label)»")
+            XCTAssertTrue(button.exists, "falta el botón «\(label)»", line: line)
             let size = button.frame.size
-            XCTAssertGreaterThanOrEqual(size.width, 44, "«\(label)» mide \(size.width) de ancho")
-            XCTAssertGreaterThanOrEqual(size.height, 44, "«\(label)» mide \(size.height) de alto")
+            XCTAssertGreaterThanOrEqual(size.width, 44, "«\(label)» mide \(size.width) de ancho", line: line)
+            XCTAssertGreaterThanOrEqual(size.height, 44, "«\(label)» mide \(size.height) de alto", line: line)
         }
     }
 
