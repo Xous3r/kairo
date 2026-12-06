@@ -60,7 +60,10 @@ struct RootView: View {
             let base64 = ProcessInfo.processInfo.environment["KAIRO_JUEGO_DE_PRUEBA"],
             let data = Data(base64Encoded: base64)
         else { return }
-        session = GameSessionModel(game: GameFile(name: "Prueba.gba", data: data))
+        // Cada prueba empieza sin guardado rápido: sus estados van a una carpeta nueva.
+        let states = FileManager.default.temporaryDirectory
+            .appendingPathComponent("KairoPrueba-\(UUID().uuidString)", isDirectory: true)
+        session = GameSessionModel(game: GameFile(name: "Prueba.gba", data: data), statesRoot: states)
         #endif
     }
 }
