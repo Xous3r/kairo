@@ -68,7 +68,8 @@ final class TouchSurfaceView: UIView {
     }
 
     private func canvasPoint(of touch: UITouch) -> CGPoint {
-        CanvasMapping(viewSize: bounds.size).canvasPoint(fromView: touch.location(in: self))
+        CanvasMapping(viewSize: bounds.size, canvasSize: tracker.layout.canvasSize)
+            .canvasPoint(fromView: touch.location(in: self))
     }
 
     private func report(_ event: TouchEvent) {

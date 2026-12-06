@@ -17,17 +17,57 @@ public struct CircleRegion: Equatable, Sendable {
     }
 }
 
-/// Dónde están los controles de GBA, en puntos del lienzo de 390 × 844 (de `Jugando.dc.html`).
-public enum GBAControlLayout {
-    public static let l = CGRect(x: 12, y: 372, width: 128, height: 46)
-    public static let r = CGRect(x: 250, y: 372, width: 128, height: 46)
-    public static let dpad = CGRect(x: 26, y: 470, width: 156, height: 156)
-    public static let dpadCenter = CGPoint(x: 104, y: 548)
-    public static let a = CircleRegion(center: CGPoint(x: 316, y: 528), radius: 40)
-    public static let b = CircleRegion(center: CGPoint(x: 228, y: 592), radius: 40)
-    public static let select = CGRect(x: 76, y: 676, width: 72, height: 44)
-    public static let start = CGRect(x: 242, y: 676, width: 72, height: 44)
-    public static let menu = CircleRegion(center: CGPoint(x: 195, y: 696), radius: 26)
+/// Dónde se tocan los controles de GBA en un lienzo, en puntos: `vertical` (390 × 844, de
+/// `Jugando.dc.html`) y `horizontal` (844 × 390, de `JugandoHorizontal.dc.html`), versión 16.
+public struct GBAControlLayout: Equatable, Sendable {
+    public let canvasSize: CGSize
+    public let l: CGRect
+    public let r: CGRect
+    public let select: CGRect
+    public let start: CGRect
+    public let dpad: CGRect
+    public let a: CircleRegion
+    public let b: CircleRegion
+    public let menu: CGRect
+
+    public init(
+        canvasSize: CGSize, l: CGRect, r: CGRect, select: CGRect, start: CGRect, dpad: CGRect,
+        a: CircleRegion, b: CircleRegion, menu: CGRect
+    ) {
+        self.canvasSize = canvasSize
+        self.l = l
+        self.r = r
+        self.select = select
+        self.start = start
+        self.dpad = dpad
+        self.a = a
+        self.b = b
+        self.menu = menu
+    }
+
+    /// El iPhone de pie.
+    public static let vertical = GBAControlLayout(
+        canvasSize: CanvasMapping.portrait,
+        l: CGRect(x: 12, y: 438, width: 120, height: 44),
+        r: CGRect(x: 258, y: 438, width: 120, height: 44),
+        select: CGRect(x: 142, y: 438, width: 48, height: 44),
+        start: CGRect(x: 200, y: 438, width: 48, height: 44),
+        dpad: CGRect(x: 22, y: 530, width: 156, height: 156),
+        a: CircleRegion(center: CGPoint(x: 318, y: 574), radius: 40),
+        b: CircleRegion(center: CGPoint(x: 238, y: 642), radius: 40),
+        menu: CGRect(x: 161, y: 728, width: 68, height: 44))
+
+    /// El iPhone acostado. La cruceta es la vertical al 90 %.
+    public static let horizontal = GBAControlLayout(
+        canvasSize: CanvasMapping.landscape,
+        l: CGRect(x: 52, y: 14, width: 120, height: 44),
+        r: CGRect(x: 672, y: 14, width: 120, height: 44),
+        select: CGRect(x: 666, y: 296, width: 48, height: 44),
+        start: CGRect(x: 728, y: 296, width: 48, height: 44),
+        dpad: CGRect(x: 53.8, y: 111.8, width: 140.4, height: 140.4),
+        a: CircleRegion(center: CGPoint(x: 750, y: 150), radius: 36),
+        b: CircleRegion(center: CGPoint(x: 688, y: 216), radius: 36),
+        menu: CGRect(x: 90, y: 296, width: 68, height: 44))
 
     /// A y B aceptan toques hasta 8 puntos afuera del círculo.
     public static let faceSlop: CGFloat = 8
@@ -35,12 +75,19 @@ public enum GBAControlLayout {
     public static let dpadDeadZone: CGFloat = 12
     /// La cruceta acepta toques hasta 24 puntos afuera, porque el pulgar se corre.
     public static let dpadDrift: CGFloat = 24
+
+    public var dpadCenter: CGPoint {
+        CGPoint(x: dpad.midX, y: dpad.midY)
+    }
+
     /// La cruceta agrandada por la tolerancia del pulgar.
-    public static let dpadZone = dpad.insetBy(dx: -dpadDrift, dy: -dpadDrift)
+    public var dpadZone: CGRect {
+        dpad.insetBy(dx: -Self.dpadDrift, dy: -Self.dpadDrift)
+    }
 
     /// Lo que toca un dedo en `point`: el primer control, revisando en este orden: menú, A, B,
     /// Select, Start, L, R y la cruceta agrandada. La cruceta da una o dos direcciones.
-    public static func targets(at point: CGPoint) -> Set<ControlTarget> {
+    public func targets(at point: CGPoint) -> Set<ControlTarget> {
         if let control = controlOutsideDpad(at: point) { return [control] }
         if dpadZone.contains(point) { return dpadDirections(at: point) }
         return []
@@ -48,21 +95,21 @@ public enum GBAControlLayout {
 
     /// `true` si un dedo en `point` está en la cruceta: dentro de su zona agrandada y fuera de
     /// los controles que se revisan antes.
-    public static func isOnDpad(_ point: CGPoint) -> Bool {
+    public func isOnDpad(_ point: CGPoint) -> Bool {
         controlOutsideDpad(at: point) == nil && dpadZone.contains(point)
     }
 
     /// Para un dedo que ya está en la cruceta: sus direcciones en `point` mientras siga en la zona
     /// agrandada, aunque pase por la tolerancia de B; `nil` si salió.
-    public static func dpadTargets(at point: CGPoint) -> Set<ControlTarget>? {
+    public func dpadTargets(at point: CGPoint) -> Set<ControlTarget>? {
         dpadZone.contains(point) ? dpadDirections(at: point) : nil
     }
 
     /// El control que no es la cruceta bajo `point`, en el orden de `targets(at:)`.
-    private static func controlOutsideDpad(at point: CGPoint) -> ControlTarget? {
+    private func controlOutsideDpad(at point: CGPoint) -> ControlTarget? {
         if menu.contains(point) { return .menu }
-        if a.contains(point, slop: faceSlop) { return .button(.a) }
-        if b.contains(point, slop: faceSlop) { return .button(.b) }
+        if a.contains(point, slop: Self.faceSlop) { return .button(.a) }
+        if b.contains(point, slop: Self.faceSlop) { return .button(.b) }
         if select.contains(point) { return .button(.select) }
         if start.contains(point) { return .button(.start) }
         if l.contains(point) { return .button(.l) }
@@ -72,10 +119,10 @@ public enum GBAControlLayout {
 
     /// Ocho sectores de 45° según el ángulo desde el centro, con y hacia abajo: 0° derecha,
     /// 45° derecha y abajo, 90° abajo, y así.
-    private static func dpadDirections(at point: CGPoint) -> Set<ControlTarget> {
+    private func dpadDirections(at point: CGPoint) -> Set<ControlTarget> {
         let dx = point.x - dpadCenter.x
         let dy = point.y - dpadCenter.y
-        guard hypot(dx, dy) >= dpadDeadZone else { return [] }
+        guard hypot(dx, dy) >= Self.dpadDeadZone else { return [] }
         let sector = Int((atan2(dy, dx) / (.pi / 4)).rounded())
         let sectors: [[JoypadButton]] = [
             [.right], [.right, .down], [.down], [.down, .left], [.left], [.left, .up], [.up], [.up, .right],

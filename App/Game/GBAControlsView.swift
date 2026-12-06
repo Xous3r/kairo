@@ -10,6 +10,8 @@ import SwiftUI
 /// botón un momento (`onPress`) y la del menú llama a `onMenu`.
 struct GBAControlsView: View {
     @Environment(\.skin) private var skin
+    /// Dónde se toca cada control: el dibujo va en los mismos lugares.
+    private let layout = GBAControlLayout.vertical
     private let pressed: Set<ControlTarget>
     private let onMenu: () -> Void
     private let onPress: (JoypadButton) -> Void
@@ -23,28 +25,28 @@ struct GBAControlsView: View {
     var body: some View {
         ZStack(alignment: .topLeading) {
             shoulder(.l, "L", corners: Corners(topLeading: 24, topTrailing: 12, bottomTrailing: 12, bottomLeading: 24))
-                .canvasFrame(rect: GBAControlLayout.l)
+                .canvasFrame(rect: layout.l)
             shoulder(.r, "R", corners: Corners(topLeading: 12, topTrailing: 24, bottomTrailing: 24, bottomLeading: 12))
-                .canvasFrame(rect: GBAControlLayout.r)
+                .canvasFrame(rect: layout.r)
             dpad
-                .canvasFrame(rect: GBAControlLayout.dpad)
+                .canvasFrame(rect: layout.dpad)
             face(.a, "A", fill: .a, shadow: .ad)
-                .canvasFrame(rect: circleRect(GBAControlLayout.a))
+                .canvasFrame(rect: circleRect(layout.a))
             face(.b, "B", fill: .b, shadow: .bd)
-                .canvasFrame(rect: circleRect(GBAControlLayout.b))
+                .canvasFrame(rect: circleRect(layout.b))
             mini(.select, label: "Select")
-                .canvasFrame(rect: GBAControlLayout.select)
+                .canvasFrame(rect: layout.select)
             mini(.start, label: "Start")
-                .canvasFrame(rect: GBAControlLayout.start)
+                .canvasFrame(rect: layout.start)
             menuButton
-                .canvasFrame(rect: circleRect(GBAControlLayout.menu))
+                .canvasFrame(rect: layout.menu)
             caption("SELECT", x: 76)
             caption("MENÚ", x: 159)
             caption("START", x: 242)
             speakerGrille
                 .canvasFrame(x: 298, y: 760, width: 64, height: 36)
         }
-        .frame(width: CanvasMapping.canvasSize.width, height: CanvasMapping.canvasSize.height, alignment: .topLeading)
+        .frame(width: layout.canvasSize.width, height: layout.canvasSize.height, alignment: .topLeading)
     }
 
     // MARK: - Cada control
@@ -83,7 +85,7 @@ struct GBAControlsView: View {
         // Los brazos solo se corren con offset, así que el ZStack mide lo que el más grande
         // (56 × 56). Sin este marco arriba a la izquierda, la zona de 156 × 156 lo centraría y la
         // cruceta se dibujaría 50 puntos a la derecha y abajo de donde se toca.
-        .frame(width: GBAControlLayout.dpad.width, height: GBAControlLayout.dpad.height, alignment: .topLeading)
+        .frame(width: layout.dpad.width, height: layout.dpad.height, alignment: .topLeading)
     }
 
     private func arm(_ button: JoypadButton, label: String, corners: Corners) -> some View {

@@ -58,7 +58,7 @@ private func testModel(_ ticker: ManualTicker) -> GameSessionModel {
         await model.start()
 
         var tracker = TouchTracker()
-        let press = tracker.began(1, at: CGPoint(x: 316, y: 528))
+        let press = tracker.began(1, at: CGPoint(x: 318, y: 574))
         model.touchesChanged(tracker, press)
         let onlyA: Set<ControlTarget> = [.button(.a)]
         #expect(model.runner.joypad.mask == JoypadButton.a.bit)
@@ -69,7 +69,7 @@ private func testModel(_ ticker: ManualTicker) -> GameSessionModel {
         let green = pressedCenter?[1] ?? 0
         #expect(green > 240, "el centro es \(String(describing: pressedCenter))")
 
-        let release = tracker.ended(1, at: CGPoint(x: 316, y: 528))
+        let release = tracker.ended(1, at: CGPoint(x: 318, y: 574))
         model.touchesChanged(tracker, release)
         ticker.fire(count: 10)
         await model.runner.sync()

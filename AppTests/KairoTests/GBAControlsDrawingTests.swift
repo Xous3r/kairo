@@ -27,5 +27,5 @@ func padArmLightsUpWhereItIsTouched(_ direction: JoypadButton) throws {
     let lit = try centerOfPixels(turning: b, from: idle, to: pressed, width: 390, scale: 1)
     let center = try #require(lit, "ningún píxel se pintó de B")
     let expected: Set<ControlTarget> = [.button(direction)]
-    #expect(GBAControlLayout.targets(at: center) == expected, "el brazo se pinta en \(center)")
+    #expect(GBAControlLayout.vertical.targets(at: center) == expected, "el brazo se pinta en \(center)")
 }
