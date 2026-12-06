@@ -15,20 +15,21 @@ func opaquePixels(of color: RGBColor, in view: some View, width: CGFloat, scale:
     return count
 }
 
-/// El centro, en puntos de la vista, de los píxeles que pasan a ser opacos de `color` al cambiar
-/// de `before` a `after`. `nil` si ninguno cambia.
+/// El centro, en puntos de la vista, de los píxeles que cambian más de `threshold` en algún
+/// canal (rojo, verde, azul o alfa) al pasar de `before` a `after`. `nil` si ninguno cambia.
 @MainActor
-func centerOfPixels(
-    turning color: RGBColor, from before: some View, to after: some View, width: CGFloat, scale: CGFloat
+func centerOfChangedPixels(
+    from before: some View, to after: some View, width: CGFloat, height: CGFloat, scale: CGFloat, threshold: Int
 ) throws -> CGPoint? {
-    let old = try pixels(of: before, width: width, scale: scale)
-    let new = try pixels(of: after, width: width, scale: scale)
+    let old = try pixels(of: before, width: width, height: height, scale: scale)
+    let new = try pixels(of: after, width: width, height: height, scale: scale)
     try #require(old.columns == new.columns && old.rows == new.rows, "las dos vistas no miden lo mismo")
     var (sumX, sumY, count) = (0, 0, 0)
     for row in 0..<new.rows {
         for column in 0..<new.columns {
             let offset = (row * new.columns + column) * 4
-            if isOpaque(new.bytes, at: offset, color), !isOpaque(old.bytes, at: offset, color) {
+            let changed = (0..<4).contains { abs(Int(new.bytes[offset + $0]) - Int(old.bytes[offset + $0])) > threshold }
+            if changed {
                 sumX += column
                 sumY += row
                 count += 1
@@ -43,12 +44,12 @@ func centerOfPixels(
 }
 
 /// Los píxeles de la vista dibujada, en RGBA de 8 bits (sRGB, alfa premultiplicado), con la
-/// fila de arriba primero.
+/// fila de arriba primero. Sin `height`, la vista mide su alto ideal.
 @MainActor
-private func pixels(of view: some View, width: CGFloat, scale: CGFloat) throws
+private func pixels(of view: some View, width: CGFloat, height: CGFloat? = nil, scale: CGFloat) throws
     -> (bytes: [UInt8], columns: Int, rows: Int)
 {
-    let renderer = ImageRenderer(content: view.frame(width: width))
+    let renderer = ImageRenderer(content: view.frame(width: width, height: height))
     renderer.scale = scale
     let image = try #require(renderer.cgImage, "la vista no se dibujó")
     let space = try #require(CGColorSpace(name: CGColorSpace.sRGB))

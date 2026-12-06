@@ -1,31 +1,50 @@
 import KairoEmulation
-import KairoTheme
 import SwiftUI
 import Testing
 
 @testable import Kairo
 
-/// Apretar la cruceta hacia arriba pinta ese brazo de color B (`.pad:active` en el lienzo).
-@MainActor @Test func pressedPadTurnsColorB() throws {
-    let b = SkinCatalog.shared.defaultSkin[.b]
-    let idle = try opaquePixels(
-        of: b, in: GBAControlsView(pressed: [], onMenu: {}).frame(width: 390, height: 844), width: 390, scale: 1)
-    let up = try opaquePixels(
-        of: b, in: GBAControlsView(pressed: [.button(.up)], onMenu: {}).frame(width: 390, height: 844),
-        width: 390, scale: 1)
-    // El brazo mide 52 × 56 y baja 3 al apretarlo; el centro de la cruceta, dibujado encima,
-    // tapa sus últimas 7 filas, y el triángulo queda en el color del fondo: unos 2 400 píxeles.
-    #expect((2_200...2_600).contains(up - idle), "el brazo de arriba sumó \(up - idle) píxeles B")
+/// Los dos tableros del lienzo: `Jugando` y `JugandoHorizontal`.
+enum DrawnBoard: String, CaseIterable, Sendable {
+    case vertical, horizontal
+
+    var layout: JugandoLayout {
+        self == .vertical ? .vertical : .horizontal
+    }
 }
 
-/// Cada brazo de la cruceta se pinta justo donde hay que tocar para apretarlo.
-@MainActor @Test(arguments: [JoypadButton.up, .down, .left, .right])
-func padArmLightsUpWhereItIsTouched(_ direction: JoypadButton) throws {
-    let b = SkinCatalog.shared.defaultSkin[.b]
-    let idle = GBAControlsView(pressed: [], onMenu: {}).frame(width: 390, height: 844)
-    let pressed = GBAControlsView(pressed: [.button(direction)], onMenu: {}).frame(width: 390, height: 844)
-    let lit = try centerOfPixels(turning: b, from: idle, to: pressed, width: 390, scale: 1)
-    let center = try #require(lit, "ningún píxel se pintó de B")
-    let expected: Set<ControlTarget> = [.button(direction)]
-    #expect(GBAControlLayout.vertical.targets(at: center) == expected, "el brazo se pinta en \(center)")
+/// Todo lo que se puede apretar en la pantalla de juego.
+let everyControl: [ControlTarget] = [
+    .button(.l), .button(.r), .button(.select), .button(.start), .button(.up), .button(.down), .button(.left),
+    .button(.right), .button(.a), .button(.b), .menu,
+]
+
+/// Cada control se dibuja justo donde hay que tocarlo: entre el dibujo suelto y el apretado, el
+/// centro de lo que cambia cae en ese control (y no en otro), en vertical y en horizontal.
+@MainActor @Test(arguments: DrawnBoard.allCases, everyControl)
+func everyControlLightsUpWhereItIsTouched(_ board: DrawnBoard, _ target: ControlTarget) throws {
+    let layout = board.layout
+    let size = layout.canvasSize
+    let idle = GBAControlsView(layout: layout, pressed: [], onMenu: {})
+    let pressed = GBAControlsView(layout: layout, pressed: [target], onMenu: {})
+    let changed = try centerOfChangedPixels(
+        from: idle, to: pressed, width: size.width, height: size.height, scale: 1, threshold: 24)
+    let center = try #require(changed, "\(board.rawValue): nada cambió al apretar \(target)")
+    let expected: Set<ControlTarget> = [target]
+    #expect(layout.controls.targets(at: center) == expected, "\(board.rawValue): \(target) se dibuja en \(center)")
+}
+
+/// El dibujo y los toques usan el mismo diseño de KairoKit.
+@Test func boardsUseTheTouchLayouts() {
+    #expect(JugandoLayout.vertical.controls == GBAControlLayout.vertical)
+    #expect(JugandoLayout.horizontal.controls == GBAControlLayout.horizontal)
+    #expect(JugandoLayout.vertical.canvasSize == CanvasMapping.portrait)
+    #expect(JugandoLayout.horizontal.canvasSize == CanvasMapping.landscape)
+}
+
+/// El iPhone acostado usa el tablero horizontal; de pie (o cuadrado), el vertical.
+@Test func boardFollowsTheShapeOfTheScreen() {
+    #expect(JugandoLayout.forSize(CGSize(width: 393, height: 852)) == .vertical)
+    #expect(JugandoLayout.forSize(CGSize(width: 852, height: 393)) == .horizontal)
+    #expect(JugandoLayout.forSize(CGSize(width: 500, height: 500)) == .vertical)
 }
