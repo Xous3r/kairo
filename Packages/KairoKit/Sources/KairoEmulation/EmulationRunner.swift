@@ -6,6 +6,9 @@ import Foundation
 /// Todo lo del núcleo pasa en ese hilo. Lo que se pide desde afuera (`pause()`, `resume()`,
 /// `saveState()`, `loadState(_:)`, `sync()` y `stop()`) se encola en su run loop y corre en orden.
 public final class EmulationRunner: @unchecked Sendable {
+    /// El avance rápido más alto: cuadros que corre por cada uno normal.
+    public static let maxSpeed = 8
+
     public let mailbox = FrameMailbox()
     public let joypad = JoypadState()
     public let resampler: AudioResampler
@@ -33,6 +36,8 @@ public final class EmulationRunner: @unchecked Sendable {
     private var session: CoreSession?
     private var pacer = FramePacer(coreFPS: 60, refreshRate: 60)
     private var paused = false
+    /// Cuadros por cada uno normal, de 1 a `maxSpeed`.
+    private var speed = 1
     private var playTime: TimeInterval = 0
     private var hasPlayed = false
     /// Desde dónde cuenta el tiempo de juego: la hora del primer refresco desde que empezó o
@@ -78,20 +83,32 @@ public final class EmulationRunner: @unchecked Sendable {
             guard session != nil, !paused else { return }
             paused = true
             ticker.setPaused(true)
-            resampler.setPaused(true)
+            updateAudio()
         }
     }
 
     /// Sigue después de `pause()`: el primer refresco corre un solo cuadro y el sonido vuelve
-    /// a esperar el llenado.
+    /// a esperar el llenado (si no va en avance rápido).
     public func resume() {
         perform { [self] in
             guard session != nil, paused else { return }
             paused = false
             pacer.reset()
             segment = nil
-            resampler.setPaused(false)
+            updateAudio()
             ticker.setPaused(false)
+        }
+    }
+
+    /// Avance rápido: cada refresco corre `multiplier` veces los cuadros de siempre, entre 1 y
+    /// `maxSpeed`. Mientras va rápido no suena; al volver a 1x el sonido espera el llenado, como
+    /// después de una pausa.
+    public func setSpeed(_ multiplier: Int) {
+        let clamped = min(max(multiplier, 1), Self.maxSpeed)
+        perform { [self] in
+            guard session != nil, speed != clamped else { return }
+            speed = clamped
+            updateAudio()
         }
     }
 
@@ -230,15 +247,22 @@ public final class EmulationRunner: @unchecked Sendable {
         resampler.setSourceRate(info.sampleRate * pacer.audioRateFactor)
     }
 
-    /// Un refresco de la pantalla: corre los cuadros que tocan y lo anota en `meter`.
+    /// Un refresco de la pantalla: corre los cuadros que tocan, por la velocidad, y lo anota en
+    /// `meter`; así "Mostrar FPS" cuenta los cuadros que de verdad corren.
     private func refresh(at timestamp: TimeInterval) {
         guard let session, !paused else { return }
         let (frames, missed) = pacer.tick(at: timestamp)
         advancePlayTime(to: timestamp)
-        for _ in 0..<frames {
+        let total = frames * speed
+        for _ in 0..<total {
             session.runFrame()
         }
-        meter.record(frames: frames, missed: missed, underrunsTotal: resampler.underruns, at: playTime)
+        meter.record(frames: total, missed: missed, underrunsTotal: resampler.underruns, at: playTime)
+    }
+
+    /// El único lugar que decide si suena: callado en pausa y en avance rápido.
+    private func updateAudio() {
+        resampler.setPaused(paused || speed > 1)
     }
 
     /// El tiempo de juego avanza con los refrescos. El primero empieza en 0 y el primero después

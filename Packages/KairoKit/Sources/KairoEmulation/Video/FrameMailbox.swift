@@ -1,5 +1,7 @@
 import Accelerate
+import CoreGraphics
 import Foundation
+import ImageIO
 import os
 
 /// Un cuadro listo para dibujar, en BGRA8: azul, verde, rojo y alfa, un byte cada uno. Vale
@@ -104,5 +106,30 @@ public final class FrameMailbox: @unchecked Sendable {
             sequence: buffer.sequence,
             pixels: UnsafeRawBufferPointer(start: buffer.storage, count: buffer.bytesPerRow * buffer.height))
         return try body(snapshot)
+    }
+
+    /// El último cuadro como PNG, del tamaño del juego, o `nil` si todavía no hay ninguno. Es un
+    /// lector más: se llama desde el hilo que dibuja la pantalla (el principal).
+    public func latestFramePNG() -> Data? {
+        let png = withLatestFrame { frame -> Data? in
+            guard let space = CGColorSpace(name: CGColorSpace.sRGB),
+                  let provider = CGDataProvider(data: Data(frame.pixels) as CFData)
+            else { return nil }
+            // BGRA8 en memoria: un entero de 32 bits en little endian, con el alfa adelante sin usar.
+            let info = CGBitmapInfo(
+                rawValue: CGImageAlphaInfo.noneSkipFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue)
+            guard let image = CGImage(
+                width: frame.width, height: frame.height, bitsPerComponent: 8, bitsPerPixel: 32,
+                bytesPerRow: frame.bytesPerRow, space: space, bitmapInfo: info, provider: provider,
+                decode: nil, shouldInterpolate: false, intent: .defaultIntent)
+            else { return nil }
+            let output = NSMutableData()
+            guard let destination = CGImageDestinationCreateWithData(output as CFMutableData, "public.png" as CFString, 1, nil)
+            else { return nil }
+            CGImageDestinationAddImage(destination, image, nil)
+            guard CGImageDestinationFinalize(destination) else { return nil }
+            return output as Data
+        }
+        return png ?? nil
     }
 }
