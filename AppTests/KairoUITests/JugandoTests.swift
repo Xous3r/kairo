@@ -66,6 +66,39 @@ final class JugandoTests: XCTestCase {
         waitForExpectations(timeout: 10)
     }
 
+    /// CARGAR avisa que no hay guardado; GUARDAR lo hace; CARGAR vuelve a él y ofrece Deshacer.
+    func testQuickSaveAndLoad() {
+        let app = XCUIApplication()
+        app.launchEnvironment["KAIRO_JUEGO_DE_PRUEBA"] = TestROM.gba().base64EncodedString()
+        app.launch()
+        let load = app.buttons["Cargar el guardado rápido"]
+        let save = app.buttons["Guardar rápido"]
+        XCTAssertTrue(load.waitForExistence(timeout: 10), "falta CARGAR")
+        XCTAssertTrue(save.exists, "falta GUARDAR")
+
+        load.tap()
+        XCTAssertTrue(app.staticTexts["Sin guardado rápido: toca GUARDAR"].waitForExistence(timeout: 5))
+        save.tap()
+        XCTAssertTrue(app.staticTexts["Guardado rápido listo"].waitForExistence(timeout: 5))
+        load.tap()
+        XCTAssertTrue(app.staticTexts["Volviste al guardado rápido"].waitForExistence(timeout: 5))
+        let undo = app.buttons["Deshacer"]
+        XCTAssertTrue(undo.waitForExistence(timeout: 2), "falta Deshacer")
+        undo.tap()
+        XCTAssertTrue(app.staticTexts["Listo: sigues donde estabas"].waitForExistence(timeout: 5))
+    }
+
+    /// El botón de velocidad del encabezado pasa de 1x a 2x.
+    func testSpeedButtonCycles() {
+        let app = XCUIApplication()
+        app.launchEnvironment["KAIRO_JUEGO_DE_PRUEBA"] = TestROM.gba().base64EncodedString()
+        app.launch()
+        let normal = app.buttons["Avance rápido: 1x. Toca para cambiar"]
+        XCTAssertTrue(normal.waitForExistence(timeout: 10), "falta el botón de velocidad")
+        normal.tap()
+        XCTAssertTrue(app.buttons["Avance rápido: 2x. Toca para cambiar"].waitForExistence(timeout: 5))
+    }
+
     /// Los once controles existen con su nombre y miden 44 × 44 o más.
     private func assertControlsCanBeTouched(in app: XCUIApplication, line: UInt = #line) {
         let labels = [
