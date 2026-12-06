@@ -2,7 +2,21 @@ import CoreGraphics
 
 /// Dónde va la imagen del juego dentro de la pantalla del lienzo.
 public enum ScreenLayout {
-    /// "Píxeles exactos", todo en píxeles: el alto crece en el mayor múltiplo entero que quepa y
+    /// La imagen tan grande como quepa, en píxeles enteros: tan ancha como la pantalla si su alto
+    /// cabe; si no, tan alta como la pantalla. Queda centrada, con el origen redondeado hacia abajo.
+    public static func aspectFit(aspectRatio: Double, in container: CGSize) -> CGRect {
+        guard aspectRatio > 0, container.width >= 1, container.height >= 1 else { return .zero }
+        let ratio = CGFloat(aspectRatio)
+        var width = container.width.rounded(.down)
+        var height = (width / ratio).rounded()
+        if height > container.height {
+            height = container.height.rounded(.down)
+            width = min(container.width.rounded(.down), (height * ratio).rounded())
+        }
+        return centered(width: width, height: height, in: container)
+    }
+
+    /// "Píxeles exactos" (el ajuste de M5), todo en píxeles: el alto crece en el mayor múltiplo entero que quepa y
     /// el ancho es ese alto por `aspectRatio`, redondeado. Si no cabe ni a tamaño 1, se achica
     /// conservando la proporción. Queda centrado, con el origen redondeado hacia abajo.
     public static func exactPixels(frame: CGSize, aspectRatio: Double, in container: CGSize) -> CGRect {

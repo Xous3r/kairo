@@ -2,8 +2,9 @@ import CoreGraphics
 import Metal
 import MetalKit
 
-/// Dibuja el último cuadro del buzón con Metal: fondo negro y la imagen en el rectángulo de
-/// "Píxeles exactos", sin suavizar. Vive en el hilo principal, como la vista que lo usa.
+/// Dibuja el último cuadro del buzón con Metal: fondo negro y la imagen tan grande como quepa
+/// en la pantalla, con "bilineal nítido": cada píxel del juego queda parejo y solo su borde se
+/// suaviza un píxel de pantalla. Vive en el hilo principal, como la vista que lo usa.
 @MainActor
 public final class GameScreenRenderer: NSObject, MTKViewDelegate {
     /// Ancho sobre alto de la imagen, el que informa el núcleo (`GameAVInfo.aspectRatio`).
@@ -29,8 +30,9 @@ public final class GameScreenRenderer: NSObject, MTKViewDelegate {
         descriptor.fragmentFunction = fragment
         descriptor.colorAttachments[0].pixelFormat = .bgra8Unorm
         let samplerDescriptor = MTLSamplerDescriptor()
-        samplerDescriptor.minFilter = .nearest
-        samplerDescriptor.magFilter = .nearest
+        // Lineal: el fragmento corre la coordenada para que solo mezcle en el borde de cada píxel.
+        samplerDescriptor.minFilter = .linear
+        samplerDescriptor.magFilter = .linear
         samplerDescriptor.sAddressMode = .clampToEdge
         samplerDescriptor.tAddressMode = .clampToEdge
         guard let pipeline = try? device.makeRenderPipelineState(descriptor: descriptor),
@@ -55,16 +57,17 @@ public final class GameScreenRenderer: NSObject, MTKViewDelegate {
         guard let encoder = commandBuffer.makeRenderCommandEncoder(descriptor: pass) else { return }
         defer { encoder.endEncoding() }
         guard let texture else { return }
-        let rect = ScreenLayout.exactPixels(
-            frame: CGSize(width: texture.width, height: texture.height), aspectRatio: aspectRatio,
-            in: CGSize(width: target.width, height: target.height))
+        let rect = ScreenLayout.aspectFit(aspectRatio: aspectRatio, in: CGSize(width: target.width, height: target.height))
         guard rect.width >= 1, rect.height >= 1 else { return }
+        // Píxeles de pantalla por píxel del juego, a lo ancho y a lo alto.
+        var scale = SIMD2<Float>(Float(rect.width) / Float(texture.width), Float(rect.height) / Float(texture.height))
         encoder.setViewport(
             MTLViewport(
                 originX: rect.minX, originY: rect.minY, width: rect.width, height: rect.height, znear: 0, zfar: 1))
         encoder.setRenderPipelineState(pipeline)
         encoder.setFragmentTexture(texture, index: 0)
         encoder.setFragmentSamplerState(sampler, index: 0)
+        encoder.setFragmentBytes(&scale, length: MemoryLayout<SIMD2<Float>>.stride, index: 0)
         encoder.drawPrimitives(type: .triangleStrip, vertexStart: 0, vertexCount: 4)
     }
 
@@ -94,8 +97,10 @@ public final class GameScreenRenderer: NSObject, MTKViewDelegate {
         }
     }
 
-    /// Un rectángulo que llena la vista y muestrea la textura con `nearest`. El alfa del cuadro
-    /// no se usa: el fragmento devuelve 1.
+    /// Un rectángulo que llena el viewport. El fragmento hace "bilineal nítido": dentro de cada
+    /// píxel del juego muestrea su centro, y solo en la franja del borde (medio píxel de pantalla
+    /// de cada lado) corre la coordenada para que el filtro lineal mezcle con el vecino. El alfa
+    /// del cuadro no se usa: el fragmento devuelve 1.
     private static let shaderSource = """
         #include <metal_stdlib>
         using namespace metal;
@@ -115,8 +120,16 @@ public final class GameScreenRenderer: NSObject, MTKViewDelegate {
 
         fragment float4 kairo_screen_fragment(ScreenVaryings in [[stage_in]],
                                               texture2d<float> frame [[texture(0)]],
-                                              sampler nearest [[sampler(0)]]) {
-            return float4(frame.sample(nearest, in.uv).rgb, 1.0);
+                                              sampler linearSampler [[sampler(0)]],
+                                              constant float2 &pixelScale [[buffer(0)]]) {
+            float2 size = float2(frame.get_width(), frame.get_height());
+            float2 scale = max(pixelScale, float2(1.0));
+            float2 texel = in.uv * size;
+            float2 base = floor(texel);
+            float2 fromCenter = texel - base - 0.5;
+            float2 plateau = 0.5 - 0.5 / scale;
+            float2 shifted = (fromCenter - clamp(fromCenter, -plateau, plateau)) * scale + 0.5;
+            return float4(frame.sample(linearSampler, (base + shifted) / size).rgb, 1.0);
         }
         """
 }
