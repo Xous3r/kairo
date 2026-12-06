@@ -117,16 +117,7 @@ public final class EmulationRunner: @unchecked Sendable {
     public func saveState() async throws(EmulationError) -> Data {
         let result = await withCheckedContinuation { (continuation: CheckedContinuation<Result<Data, EmulationError>, Never>) in
             let queued = perform { [self] in
-                guard let session = self.session else {
-                    continuation.resume(returning: .failure(.stateSaveFailed))
-                    return
-                }
-                do {
-                    let data = try session.saveState()
-                    continuation.resume(returning: .success(data))
-                } catch {
-                    continuation.resume(returning: .failure(error))
-                }
+                continuation.resume(returning: savedState())
             }
             if !queued {
                 continuation.resume(returning: .failure(.stateSaveFailed))
@@ -144,16 +135,7 @@ public final class EmulationRunner: @unchecked Sendable {
     public func loadState(_ data: Data) async throws(EmulationError) {
         let result = await withCheckedContinuation { (continuation: CheckedContinuation<Result<Void, EmulationError>, Never>) in
             let queued = perform { [self] in
-                guard let session = self.session else {
-                    continuation.resume(returning: .failure(.stateLoadFailed))
-                    return
-                }
-                do {
-                    try session.loadState(data)
-                    continuation.resume(returning: .success(()))
-                } catch {
-                    continuation.resume(returning: .failure(error))
-                }
+                continuation.resume(returning: loadedState(data))
             }
             if !queued {
                 continuation.resume(returning: .failure(.stateLoadFailed))
@@ -217,6 +199,30 @@ public final class EmulationRunner: @unchecked Sendable {
         }
         // Lo que se encoló justo antes de `stop()` también corre, así nadie espera para siempre.
         _ = CFRunLoopRunInMode(CFRunLoopMode.defaultMode, 0, false)
+    }
+
+    // El `catch` de un cierre no sabe que el error es `EmulationError`; el de un método sí, por
+    // eso guardar y cargar viven aquí y no dentro del cierre de `perform`.
+
+    /// El estado del juego, o por qué no se pudo guardar.
+    private func savedState() -> Result<Data, EmulationError> {
+        guard let session else { return .failure(.stateSaveFailed) }
+        do {
+            return .success(try session.saveState())
+        } catch {
+            return .failure(error)
+        }
+    }
+
+    /// Vuelve al estado `data`, o dice por qué no se pudo (el juego sigue como estaba).
+    private func loadedState(_ data: Data) -> Result<Void, EmulationError> {
+        guard let session else { return .failure(.stateLoadFailed) }
+        do {
+            try session.loadState(data)
+            return .success(())
+        } catch {
+            return .failure(error)
+        }
     }
 
     /// Abre el núcleo, comprueba que sea el de `coreID` y carga el juego.
