@@ -20,7 +20,8 @@ final class TabBarTests: XCTestCase {
     func testFourTabsWithInicioSelected() {
         let app = launchedApp()
         for screen in screens {
-            XCTAssertTrue(app.buttons[screen.tab].waitForExistence(timeout: 5), "falta la pestaña \(screen.tab)")
+            XCTAssertTrue(
+                app.buttons[screen.tab].waitForExistence(timeout: UIWait.step), "falta la pestaña \(screen.tab)")
         }
         XCTAssertTrue(app.buttons["Inicio"].isSelected, "Inicio no está elegida al abrir")
         XCTAssertFalse(app.buttons["Importar un juego"].exists, "el botón de importar todavía no va")
@@ -30,9 +31,11 @@ final class TabBarTests: XCTestCase {
         let app = launchedApp()
         for (index, screen) in screens.enumerated() {
             let button = app.buttons[screen.tab]
-            XCTAssertTrue(button.waitForExistence(timeout: 5), "falta la pestaña \(screen.tab)")
+            XCTAssertTrue(button.waitForExistence(timeout: UIWait.step), "falta la pestaña \(screen.tab)")
             button.tap()
-            XCTAssertTrue(app.staticTexts["titulo.\(screen.id)"].waitForExistence(timeout: 5), "no se ve el título de \(screen.tab)")
+            XCTAssertTrue(
+                app.staticTexts["titulo.\(screen.id)"].waitForExistence(timeout: UIWait.step),
+                "no se ve el título de \(screen.tab)")
             XCTAssertTrue(button.isSelected, "\(screen.tab) no quedó elegida")
             if let card = screen.card {
                 XCTAssertTrue(app.staticTexts[card].exists, "falta la tarjeta «\(card)»")
@@ -49,7 +52,7 @@ final class TabBarTests: XCTestCase {
         let window = app.windows.firstMatch.frame
         for screen in screens {
             let button = app.buttons[screen.tab]
-            XCTAssertTrue(button.waitForExistence(timeout: 5), "falta la pestaña \(screen.tab)")
+            XCTAssertTrue(button.waitForExistence(timeout: UIWait.step), "falta la pestaña \(screen.tab)")
             let frame = button.frame
             XCTAssertLessThanOrEqual(frame.maxY, window.maxY - 30, "\(screen.tab) queda encima del indicador de inicio")
             XCTAssertGreaterThanOrEqual(frame.width, 44, "\(screen.tab) mide menos de 44 de ancho")
