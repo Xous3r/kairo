@@ -40,20 +40,27 @@ final class RendimientoTests: XCTestCase {
         waitForExpectations(timeout: 5)
     }
 
+    /// Cuánto se espera cada paso de `testLogCanBeSharedAfterPlaying`. Las Mac de GitHub a veces
+    /// van muy lentas: el 7 de diciembre la app tardó 23 s en abrir y cada búsqueda de un botón
+    /// tardaba 1 s, así que 5 s no alcanzaban para salir del juego y abrir Ajustes.
+    private static let slowStep: TimeInterval = 15
+
     func testLogCanBeSharedAfterPlaying() {
         let app = launch(playing: true)
         let menu = app.buttons["Abrir el menú de pausa"]
-        XCTAssertTrue(menu.waitForExistence(timeout: 10), "no apareció el juego")
+        XCTAssertTrue(menu.waitForExistence(timeout: Self.slowStep), "no apareció el juego")
         // La capa de toques está encima del dibujo: se toca por coordenada.
         menu.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
         let exit = app.buttons["Salir del juego"]
-        XCTAssertTrue(exit.waitForExistence(timeout: 5), "no se abrió la pausa")
+        XCTAssertTrue(exit.waitForExistence(timeout: Self.slowStep), "no se abrió la pausa")
         exit.tap()
         let ajustes = app.buttons["Ajustes"]
-        XCTAssertTrue(ajustes.waitForExistence(timeout: 5), "no volvió a las pestañas")
+        XCTAssertTrue(ajustes.waitForExistence(timeout: Self.slowStep), "no volvió a las pestañas")
         ajustes.tap()
+        // Primero Ajustes, así si falla se sabe si fue la pestaña o el registro.
+        XCTAssertTrue(app.switches["Mostrar FPS"].waitForExistence(timeout: Self.slowStep), "no se abrió Ajustes")
         XCTAssertTrue(
-            app.buttons["Compartir el registro de rendimiento"].waitForExistence(timeout: 5),
+            app.buttons["Compartir el registro de rendimiento"].waitForExistence(timeout: Self.slowStep),
             "no se puede compartir el registro")
     }
 }
