@@ -8,14 +8,9 @@ private func buttons(_ list: JoypadButton...) -> Set<ControlTarget> {
     Set(list.map { ControlTarget.button($0) })
 }
 
-/// Lo que toca un dedo en (x, y) del lienzo vertical.
-private func hits(_ x: CGFloat, _ y: CGFloat) -> Set<ControlTarget> {
-    GBAControlLayout.vertical.targets(at: CGPoint(x: x, y: y))
-}
-
 private let menuOnly: Set<ControlTarget> = [.menu]
-private let aCenter = CGPoint(x: 318, y: 574)
-private let bCenter = CGPoint(x: 238, y: 642)
+private let aCenter = CGPoint(x: 333, y: 578)
+private let bCenter = CGPoint(x: 264, y: 638)
 private let menuCenter = CGPoint(x: 195, y: 750)
 /// 50 puntos a la derecha del centro de la cruceta vertical.
 private let dpadRight = CGPoint(x: 150, y: 608)
@@ -35,14 +30,14 @@ enum TouchBoard: String, CaseIterable, Sendable {
             [
                 (CGPoint(x: 72, y: 460), .button(.l)), (CGPoint(x: 318, y: 460), .button(.r)),
                 (CGPoint(x: 166, y: 460), .button(.select)), (CGPoint(x: 224, y: 460), .button(.start)),
-                (CGPoint(x: 318, y: 574), .button(.a)), (CGPoint(x: 238, y: 642), .button(.b)),
+                (CGPoint(x: 333, y: 578), .button(.a)), (CGPoint(x: 264, y: 638), .button(.b)),
                 (CGPoint(x: 195, y: 750), .menu),
             ]
         case .horizontal:
             [
                 (CGPoint(x: 112, y: 36), .button(.l)), (CGPoint(x: 732, y: 36), .button(.r)),
                 (CGPoint(x: 690, y: 318), .button(.select)), (CGPoint(x: 752, y: 318), .button(.start)),
-                (CGPoint(x: 750, y: 150), .button(.a)), (CGPoint(x: 688, y: 216), .button(.b)),
+                (CGPoint(x: 752, y: 154), .button(.a)), (CGPoint(x: 697, y: 212), .button(.b)),
                 (CGPoint(x: 124, y: 318), .menu),
             ]
         }
@@ -99,6 +94,94 @@ func dpadToleratesThumbDrift(_ board: TouchBoard) {
     #expect(board.layout.targets(at: board.driftRight) == buttons(.right))
 }
 
+/// 41 puntos por el medio de la cruceta de `board`, de −60 a 60 en un eje, con el temblor de un
+/// pulgar de verdad en el otro (hasta 20 puntos para un lado y para el otro). Las medidas son de
+/// la cruceta de 156 y se achican con ella.
+private func wobblyPath(_ board: TouchBoard, horizontal: Bool) -> [CGPoint] {
+    let center = board.dpadCenter
+    let scale = board.layout.dpad.width / 156
+    return (-20...20).map { step in
+        let along = CGFloat(step) * 3 * scale
+        let wobble = 20 * CGFloat(sin(Double(step) / 5)) * scale
+        return horizontal
+            ? CGPoint(x: center.x + along, y: center.y + wobble)
+            : CGPoint(x: center.x + wobble, y: center.y + along)
+    }
+}
+
+/// Un pulgar que cruza la cruceta de izquierda a derecha por el medio no aprieta arriba ni abajo
+/// en ningún momento, aunque se corra un poco hacia arriba o hacia abajo.
+@Test(arguments: TouchBoard.allCases)
+func slidingAcrossTheMiddleStaysLeftOrRight(_ board: TouchBoard) {
+    let path = wobblyPath(board, horizontal: true)
+    var tracker = TouchTracker(layout: board.layout)
+    _ = tracker.began(1, at: path[0])
+    #expect(tracker.pressed == buttons(.left), "\(board.rawValue): empieza en la izquierda")
+    for point in path.dropFirst() {
+        _ = tracker.moved(1, to: point)
+        #expect(
+            tracker.pressed.isDisjoint(with: buttons(.up, .down)),
+            "\(board.rawValue): en \(point) aprieta \(tracker.pressed)")
+    }
+    #expect(tracker.pressed == buttons(.right), "\(board.rawValue): termina en la derecha")
+}
+
+/// Lo mismo de arriba abajo: no aprieta izquierda ni derecha.
+@Test(arguments: TouchBoard.allCases)
+func slidingAcrossTheMiddleStaysUpOrDown(_ board: TouchBoard) {
+    let path = wobblyPath(board, horizontal: false)
+    var tracker = TouchTracker(layout: board.layout)
+    _ = tracker.began(1, at: path[0])
+    #expect(tracker.pressed == buttons(.up), "\(board.rawValue): empieza arriba")
+    for point in path.dropFirst() {
+        _ = tracker.moved(1, to: point)
+        #expect(
+            tracker.pressed.isDisjoint(with: buttons(.left, .right)),
+            "\(board.rawValue): en \(point) aprieta \(tracker.pressed)")
+    }
+    #expect(tracker.pressed == buttons(.down), "\(board.rawValue): termina abajo")
+}
+
+/// Con la izquierda apretada, el pulgar que baja o sube hasta la esquina agrega abajo o arriba, y
+/// al volver al brazo queda solo la izquierda. Así se puede ir en diagonal y pasar de un brazo a
+/// otro sin levantar el dedo.
+@Test(arguments: TouchBoard.allCases)
+func holdingLeftCanAddUpOrDown(_ board: TouchBoard) {
+    let center = board.dpadCenter
+    let scale = board.layout.dpad.width / 156
+    func at(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
+        CGPoint(x: center.x + x * scale, y: center.y + y * scale)
+    }
+    var tracker = TouchTracker(layout: board.layout)
+    _ = tracker.began(1, at: at(-55, 0))
+    #expect(tracker.pressed == buttons(.left), "\(board.rawValue)")
+    _ = tracker.moved(1, to: at(-50, 42))
+    #expect(tracker.pressed == buttons(.left, .down), "\(board.rawValue)")
+    _ = tracker.moved(1, to: at(-55, 0))
+    #expect(tracker.pressed == buttons(.left), "\(board.rawValue)")
+    _ = tracker.moved(1, to: at(-50, -42))
+    #expect(tracker.pressed == buttons(.left, .up), "\(board.rawValue)")
+    _ = tracker.moved(1, to: at(0, -55))
+    #expect(tracker.pressed == buttons(.up), "\(board.rawValue)")
+}
+
+/// A y B medianos: 66 puntos en vertical y 60 en horizontal.
+@Test func faceButtonsAreMediumSized() {
+    #expect(GBAControlLayout.vertical.a.radius == 33 && GBAControlLayout.vertical.b.radius == 33)
+    #expect(GBAControlLayout.horizontal.a.radius == 30 && GBAControlLayout.horizontal.b.radius == 30)
+}
+
+/// Entre la zona agrandada de la cruceta y B (con su tolerancia) quedan 16 puntos o más: un
+/// pulgar que se corre de la cruceta no llega a B.
+@Test(arguments: TouchBoard.allCases)
+func dpadAndBLeaveRoomBetweenThem(_ board: TouchBoard) {
+    let zone = board.layout.dpadZone
+    let b = board.layout.b
+    let nearest = CGPoint(x: min(max(b.center.x, zone.minX), zone.maxX), y: min(max(b.center.y, zone.minY), zone.maxY))
+    let gap = hypot(b.center.x - nearest.x, b.center.y - nearest.y) - (b.radius + GBAControlLayout.faceSlop)
+    #expect(gap >= 16, "\(board.rawValue): \(gap) puntos")
+}
+
 @Test(arguments: TouchBoard.allCases)
 func emptySpaceHitsNothing(_ board: TouchBoard) {
     for spot in board.emptySpots {
@@ -131,15 +214,14 @@ func controlsAreAtLeast44Points(_ board: TouchBoard) {
     #expect(layout.a.radius * 2 >= 44 && layout.b.radius * 2 >= 44)
 }
 
-/// Un pulgar en la cruceta que se corre hacia B sigue en la cruceta mientras no salga de su zona
-/// agrandada. Un dedo que empieza ahí mismo, en cambio, aprieta B.
+/// Un pulgar en la cruceta que se corre hacia B, fuera del dibujo, sigue apretando la derecha
+/// mientras no salga de la zona agrandada de la cruceta.
 @Test func thumbDriftingTowardBStaysOnTheDpad() {
     let drifted = CGPoint(x: 196, y: 640)
     var tracker = TouchTracker()
     _ = tracker.began(1, at: dpadRight)
     _ = tracker.moved(1, to: drifted)
     #expect(tracker.pressed == buttons(.right))
-    #expect(hits(drifted.x, drifted.y) == buttons(.b))
 }
 
 @Test func slideFromAToBMovesThePress() {

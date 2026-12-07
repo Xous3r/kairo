@@ -48,3 +48,35 @@ func everyControlLightsUpWhereItIsTouched(_ board: DrawnBoard, _ target: Control
     #expect(JugandoLayout.forSize(CGSize(width: 852, height: 393)) == .horizontal)
     #expect(JugandoLayout.forSize(CGSize(width: 500, height: 500)) == .vertical)
 }
+
+/// El hoyo redondo de la carcasa con centro en `center`, si hay.
+private func roundWell(around center: CGPoint, in layout: JugandoLayout) -> JugandoLayout.Well? {
+    layout.wells.first { well in
+        well.radius == nil && abs(well.rect.midX - center.x) < 0.5 && abs(well.rect.midY - center.y) < 0.5
+    }
+}
+
+/// Entre el hoyo de la cruceta y el de B quedan 24 puntos o más, en vertical y en horizontal.
+@Test(arguments: DrawnBoard.allCases)
+func dpadWellAndBWellLeaveRoom(_ board: DrawnBoard) throws {
+    let layout = board.layout
+    let dpadWell = try #require(roundWell(around: layout.controls.dpadCenter, in: layout))
+    let bWell = try #require(roundWell(around: layout.controls.b.center, in: layout))
+    let dx = dpadWell.rect.midX - bWell.rect.midX
+    let dy = dpadWell.rect.midY - bWell.rect.midY
+    let gap = (dx * dx + dy * dy).squareRoot() - dpadWell.rect.width / 2 - bWell.rect.width / 2
+    #expect(gap >= 24, "\(board.rawValue): \(gap) puntos")
+}
+
+/// A y B quedan en el medio de su hoyo, que les sobra 10 puntos por lado (9 en horizontal): si el
+/// botón cambia de tamaño o de lugar, el hoyo cambia con él.
+@Test(arguments: DrawnBoard.allCases)
+func faceButtonsSitInTheMiddleOfTheirWells(_ board: DrawnBoard) throws {
+    let layout = board.layout
+    let margin: CGFloat = board == .vertical ? 10 : 9
+    for button in [layout.controls.a, layout.controls.b] {
+        let well = try #require(roundWell(around: button.center, in: layout), "\(board.rawValue): \(button.center)")
+        #expect(well.rect.width == (button.radius + margin) * 2, "\(board.rawValue): \(well.rect)")
+        #expect(well.rect.height == well.rect.width, "\(board.rawValue): \(well.rect)")
+    }
+}
