@@ -64,11 +64,15 @@ solo la GBA, que es la consola que ya corre en su iPhone.
    | Select | (142, 438) 48 × 44 | (666, 296) 48 × 44 |
    | Start | (200, 438) 48 × 44 | (728, 296) 48 × 44 |
    | Cruceta | (22, 530) 156 × 156 | (53,8; 111,8) 140,4 × 140,4 |
-   | A | centro (318, 574), radio 40 | centro (750, 150), radio 36 |
-   | B | centro (238, 642), radio 40 | centro (688, 216), radio 36 |
+   | A | centro (333, 578), radio 33 | centro (752, 154), radio 30 |
+   | B | centro (264, 638), radio 33 | centro (697, 212), radio 30 |
    | MENÚ | (161, 728) 68 × 44 | (90, 296) 68 × 44 |
 
    Las tolerancias no cambian: A y B 8 puntos, la cruceta 24 y su centro muerto 12.
+
+   El 7 de diciembre, después de probarlo en el iPhone, A y B quedaron medianos (66 y 60
+   puntos en vez de 80 y 72) y más lejos de la cruceta, con sus hoyos y los anillos del
+   circuito detrás; el lienzo (versión 16) todavía los muestra grandes.
 5. **CARGAR, GUARDAR, velocidad y Deshacer** son botones encima de la capa de toques: los toca
    cualquier dedo sin soltar la cruceta. Los controles del juego siguen en la capa de toques.
 6. **Dónde se guarda:** `Application Support/Kairo/Estados/GBA/<nombre del archivo sin
@@ -91,6 +95,12 @@ solo la GBA, que es la consola que ya corre en su iPhone.
     hasta entonces la pantalla lleva solo el reflejo del vidrio.
 13. **FPS en horizontal:** si "Mostrar FPS" está prendido, la etiqueta va en la esquina de
     arriba a la izquierda de la pantalla, porque el nombre de abajo no tiene lugar.
+14. **La cruceta, como una de verdad** (7 de diciembre, después de probarla en el iPhone): cada
+    brazo aprieta su dirección aunque el pulgar se corra hasta 30 puntos hacia un costado (27
+    en horizontal); entre dos brazos se aprietan las dos si el pulgar va en diagonal (entre
+    22,5° y 67,5°). En el medio, el dedo sigue en el eje por el que venía, así deslizar de
+    izquierda a derecha no aprieta arriba ni abajo. Antes eran ocho sectores iguales desde el
+    centro, y cerca del medio un pulgar apenas corrido ya apretaba una diagonal.
 
 ## 5. Para quien construye
 

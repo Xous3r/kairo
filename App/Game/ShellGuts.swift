@@ -1,8 +1,9 @@
 import SwiftUI
 
 /// El circuito que se ve a través de la carcasa transparente, copiado del `<svg class="guts">`
-/// de cada tablero del lienzo (versión 16), en puntos de ese lienzo. Es blanco y negro con
-/// transparencia: el tinte de la skin va encima.
+/// de cada tablero del lienzo (versión 16), en puntos de ese lienzo, con los anillos de A y B
+/// donde quedaron esos botones. Es blanco y negro con transparencia: el tinte de la skin va
+/// encima.
 enum ShellGuts: Equatable {
     case jugando, jugandoHorizontal, pausa, pausaHorizontal
 
@@ -37,8 +38,8 @@ enum ShellGuts: Equatable {
             CGPoint(x: 112, y: 740), CGPoint(x: 120, y: 748),
         ]),
         .ring(CGPoint(x: 100, y: 608), radius: 92), .dashedRing(CGPoint(x: 100, y: 608), radius: 100),
-        .ring(CGPoint(x: 318, y: 574), radius: 50), .dashedRing(CGPoint(x: 318, y: 574), radius: 56),
-        .ring(CGPoint(x: 238, y: 642), radius: 50), .dashedRing(CGPoint(x: 238, y: 642), radius: 56),
+        .ring(CGPoint(x: 333, y: 578), radius: 43), .dashedRing(CGPoint(x: 333, y: 578), radius: 49),
+        .ring(CGPoint(x: 264, y: 638), radius: 43), .dashedRing(CGPoint(x: 264, y: 638), radius: 49),
         .pinsAround(CGRect(x: 32, y: 712, width: 56, height: 56), radius: 3),
         .chip(CGRect(x: 34, y: 714, width: 52, height: 52), radius: 4),
         .dot(CGPoint(x: 42, y: 722), radius: 2.5),
@@ -64,8 +65,8 @@ enum ShellGuts: Equatable {
             CGPoint(x: 806, y: 340), CGPoint(x: 800, y: 346),
         ]),
         .ring(CGPoint(x: 124, y: 182), radius: 80),
-        .ring(CGPoint(x: 750, y: 150), radius: 46), .dashedRing(CGPoint(x: 750, y: 150), radius: 52),
-        .ring(CGPoint(x: 688, y: 216), radius: 46), .dashedRing(CGPoint(x: 688, y: 216), radius: 52),
+        .ring(CGPoint(x: 752, y: 154), radius: 40), .dashedRing(CGPoint(x: 752, y: 154), radius: 46),
+        .ring(CGPoint(x: 697, y: 212), radius: 40), .dashedRing(CGPoint(x: 697, y: 212), radius: 46),
         .ring(CGPoint(x: 690, y: 318), radius: 18), .ring(CGPoint(x: 752, y: 318), radius: 18),
         .pins("M150 64h36M150 86h36"),
         .chip(CGRect(x: 148, y: 66, width: 40, height: 18), radius: 3),
@@ -85,7 +86,7 @@ enum ShellGuts: Equatable {
             CGPoint(x: 66, y: 770), CGPoint(x: 58, y: 770),
         ]),
         .ring(CGPoint(x: 100, y: 608), radius: 92), .dashedRing(CGPoint(x: 100, y: 608), radius: 100),
-        .ring(CGPoint(x: 318, y: 574), radius: 50), .ring(CGPoint(x: 238, y: 642), radius: 50),
+        .ring(CGPoint(x: 333, y: 578), radius: 43), .ring(CGPoint(x: 264, y: 638), radius: 43),
         .screws([CGPoint(x: 24, y: 814), CGPoint(x: 366, y: 814)]),
     ]
 
@@ -93,8 +94,8 @@ enum ShellGuts: Equatable {
         .board(CGRect(x: 452, y: 8, width: 384, height: 374), radius: 26),
         .traces("M452 346H804L812 338V290M452 352H810L818 344V296M452 358H816L824 350V302"),
         .vias([CGPoint(x: 812, y: 290), CGPoint(x: 818, y: 296), CGPoint(x: 824, y: 302)]),
-        .ring(CGPoint(x: 750, y: 150), radius: 46), .dashedRing(CGPoint(x: 750, y: 150), radius: 52),
-        .ring(CGPoint(x: 688, y: 216), radius: 46), .dashedRing(CGPoint(x: 688, y: 216), radius: 52),
+        .ring(CGPoint(x: 752, y: 154), radius: 40), .dashedRing(CGPoint(x: 752, y: 154), radius: 46),
+        .ring(CGPoint(x: 697, y: 212), radius: 40), .dashedRing(CGPoint(x: 697, y: 212), radius: 46),
         .screws([CGPoint(x: 818, y: 30), CGPoint(x: 470, y: 30)]),
     ]
 }

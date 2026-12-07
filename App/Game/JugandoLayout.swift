@@ -30,8 +30,9 @@ struct Corners: Equatable {
 
 /// Lo que se ve en la pantalla de juego de GBA, en puntos de su lienzo: uno por tablero del
 /// lienzo, `vertical` (`Jugando.dc.html`, 390 × 844) y `horizontal`
-/// (`JugandoHorizontal.dc.html`, 844 × 390), versión 16. Los controles se dibujan donde se tocan,
-/// porque salen del mismo `GBAControlLayout` que usa la capa de toques.
+/// (`JugandoHorizontal.dc.html`, 844 × 390), versión 16, con A y B medianos y sus hoyos más
+/// lejos de la cruceta. Los controles se dibujan donde se tocan, porque salen del mismo
+/// `GBAControlLayout` que usa la capa de toques.
 struct JugandoLayout: Equatable {
     /// Un hoyo de la carcasa debajo de un control.
     struct Well: Equatable {
@@ -110,8 +111,8 @@ struct JugandoLayout: Equatable {
             Well(rect: CGRect(x: 144, y: 451, width: 44, height: 19), radius: 10),
             Well(rect: CGRect(x: 202, y: 451, width: 44, height: 19), radius: 10),
             Well(rect: CGRect(x: 14, y: 522, width: 172, height: 172)),
-            Well(rect: CGRect(x: 268, y: 524, width: 100, height: 100)),
-            Well(rect: CGRect(x: 188, y: 592, width: 100, height: 100)),
+            Well(rect: CGRect(x: 290, y: 535, width: 86, height: 86)),
+            Well(rect: CGRect(x: 221, y: 595, width: 86, height: 86)),
             Well(rect: CGRect(x: 157, y: 724, width: 76, height: 52), radius: 26),
         ],
         captions: [
@@ -119,7 +120,7 @@ struct JugandoLayout: Equatable {
             Caption(text: "START", origin: CGPoint(x: 192, y: 486)),
             Caption(text: "MENÚ", origin: CGPoint(x: 163, y: 778)),
         ],
-        faceFontSize: 28,
+        faceFontSize: 24,
         guts: .jugando,
         pause: Pause(
             bezel: CGRect(x: 0, y: 0, width: 390, height: 372),
@@ -146,8 +147,8 @@ struct JugandoLayout: Equatable {
         grill: CGRect(x: 772, y: 236, width: 48, height: 36),
         wells: [
             Well(rect: CGRect(x: 48, y: 106, width: 152, height: 152)),
-            Well(rect: CGRect(x: 705, y: 105, width: 90, height: 90)),
-            Well(rect: CGRect(x: 643, y: 171, width: 90, height: 90)),
+            Well(rect: CGRect(x: 713, y: 115, width: 78, height: 78)),
+            Well(rect: CGRect(x: 658, y: 173, width: 78, height: 78)),
             Well(rect: CGRect(x: 668, y: 309, width: 44, height: 19), radius: 10),
             Well(rect: CGRect(x: 730, y: 309, width: 44, height: 19), radius: 10),
             Well(rect: CGRect(x: 86, y: 292, width: 76, height: 52), radius: 26),
@@ -157,7 +158,7 @@ struct JugandoLayout: Equatable {
             Caption(text: "START", origin: CGPoint(x: 720, y: 342)),
             Caption(text: "MENÚ", origin: CGPoint(x: 92, y: 342)),
         ],
-        faceFontSize: 26,
+        faceFontSize: 22,
         guts: .jugandoHorizontal,
         pause: Pause(
             bezel: CGRect(x: 12, y: 12, width: 432, height: 366),
