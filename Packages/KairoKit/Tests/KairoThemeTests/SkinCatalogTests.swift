@@ -40,3 +40,17 @@ func textContrastAtLeast4_5(_ skin: Skin) {
         )
     }
 }
+
+/// La carcasa transparente del lienzo (versión 16) toma estos dos colores de cada skin.
+@Test func shellColorsMatchTheCanvas() throws {
+    let expected: [String: (shell: String, deep: String)] = [
+        "arcade": ("#2A44E0", "#080D45"), "atardecer": ("#6A2BA6", "#1F0A35"), "selva": ("#12804F", "#04261A"),
+        "glaciar": ("#2A7FD4", "#06264A"), "volcan": ("#B8281F", "#3D0907"), "neon": ("#5F28BD", "#18083A"),
+        "oceano": ("#128287", "#03292B"), "grafito": ("#4C505B", "#141519"),
+    ]
+    for skin in SkinCatalog.shared.skins {
+        let colors = try #require(expected[skin.id], "falta \(skin.id)")
+        #expect(skin[.sh] == RGBColor(hex: colors.shell), "\(skin.id): carcasa")
+        #expect(skin[.shd] == RGBColor(hex: colors.deep), "\(skin.id): fondo de la carcasa")
+    }
+}

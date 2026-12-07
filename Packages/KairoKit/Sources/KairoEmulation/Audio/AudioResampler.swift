@@ -72,6 +72,11 @@ public final class AudioResampler: @unchecked Sendable {
         }
     }
 
+    /// Si está callado por `setPaused(true)`. Desde cualquier hilo.
+    public var isPaused: Bool {
+        settings.withLock { $0.paused }
+    }
+
     /// Cuántas veces se vació el búfer mientras se jugaba.
     public var underruns: Int {
         underrunCount.withLock { $0 }

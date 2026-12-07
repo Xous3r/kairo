@@ -6,10 +6,24 @@ public struct RGBColor: Hashable, Sendable {
     public let green: UInt8
     public let blue: UInt8
 
+    public static let white = RGBColor(red: 255, green: 255, blue: 255)
+    public static let black = RGBColor(red: 0, green: 0, blue: 0)
+
     public init(red: UInt8, green: UInt8, blue: UInt8) {
         self.red = red
         self.green = green
         self.blue = blue
+    }
+
+    /// Como `color-mix(in srgb, self weight, other)` del lienzo: cada canal es
+    /// `self × weight + other × (1 − weight)`, redondeado. `weight` va de 0 a 1.
+    public func mixed(with other: RGBColor, weight: Double) -> RGBColor {
+        let weight = min(max(weight, 0), 1)
+        func channel(_ mine: UInt8, _ theirs: UInt8) -> UInt8 {
+            UInt8((Double(mine) * weight + Double(theirs) * (1 - weight)).rounded())
+        }
+        return RGBColor(
+            red: channel(red, other.red), green: channel(green, other.green), blue: channel(blue, other.blue))
     }
 
     /// Lee `#RRGGBB` o `RRGGBB`, en mayúsculas o minúsculas. Cualquier otra cosa da `nil`.

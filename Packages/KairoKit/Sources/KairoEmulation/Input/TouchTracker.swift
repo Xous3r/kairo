@@ -13,20 +13,38 @@ public struct TouchEvent: Equatable, Sendable {
     }
 }
 
-/// Sigue a cada dedo y dice qué controles están apretados. Un dedo aprieta lo que tiene debajo
-/// ahora, así se puede pasar de A a B sin levantarlo. Un dedo en la cruceta sigue en ella
-/// mientras no salga de su zona agrandada.
+/// Sigue a cada dedo y dice qué controles están apretados en un diseño (`layout`). Un dedo
+/// aprieta lo que tiene debajo ahora, así se puede pasar de A a B sin levantarlo. Un dedo en la
+/// cruceta sigue en ella mientras no salga de su zona agrandada, y recuerda por qué eje va para
+/// cruzar el medio sin apretar la dirección de al lado.
 public struct TouchTracker: Sendable {
     private struct Finger: Sendable {
-        var targets: Set<ControlTarget>
-        var startedOnMenu: Bool
-        var onDpad: Bool
+        var targets: Set<ControlTarget> = []
+        var startedOnMenu = false
+        var onDpad = false
+        var dpadAxis: DpadAxis?
+
+        /// Lo que aprieta en `point` un dedo que recién llega ahí, sin contar por dónde venía.
+        mutating func land(at point: CGPoint, on layout: GBAControlLayout) {
+            onDpad = layout.isOnDpad(point)
+            if onDpad, let reading = layout.dpadReading(at: point, axis: nil) {
+                targets = reading.targets
+                dpadAxis = reading.axis
+            } else {
+                targets = layout.targets(at: point)
+                dpadAxis = nil
+            }
+        }
     }
 
+    /// Dónde están los controles que sigue.
+    public let layout: GBAControlLayout
     private var fingers: [Int: Finger] = [:]
     public private(set) var pressed: Set<ControlTarget> = []
 
-    public init() {}
+    public init(layout: GBAControlLayout = .vertical) {
+        self.layout = layout
+    }
 
     /// Los botones apretados como máscara de `JoypadButton.bit`, sin el menú.
     public var mask: UInt16 {
@@ -36,19 +54,20 @@ public struct TouchTracker: Sendable {
     }
 
     public mutating func began(_ touch: Int, at point: CGPoint) -> TouchEvent {
-        let targets = GBAControlLayout.targets(at: point)
-        fingers[touch] = Finger(
-            targets: targets, startedOnMenu: targets.contains(.menu), onDpad: GBAControlLayout.isOnDpad(point))
+        var finger = Finger()
+        finger.land(at: point, on: layout)
+        finger.startedOnMenu = finger.targets.contains(.menu)
+        fingers[touch] = finger
         return update(menuTapped: false)
     }
 
     public mutating func moved(_ touch: Int, to point: CGPoint) -> TouchEvent {
-        var finger = fingers[touch] ?? Finger(targets: [], startedOnMenu: false, onDpad: false)
-        if finger.onDpad, let directions = GBAControlLayout.dpadTargets(at: point) {
-            finger.targets = directions
+        var finger = fingers[touch] ?? Finger()
+        if finger.onDpad, let reading = layout.dpadReading(at: point, axis: finger.dpadAxis) {
+            finger.targets = reading.targets
+            finger.dpadAxis = reading.axis
         } else {
-            finger.targets = GBAControlLayout.targets(at: point)
-            finger.onDpad = GBAControlLayout.isOnDpad(point)
+            finger.land(at: point, on: layout)
         }
         fingers[touch] = finger
         return update(menuTapped: false)
@@ -56,7 +75,7 @@ public struct TouchTracker: Sendable {
 
     public mutating func ended(_ touch: Int, at point: CGPoint) -> TouchEvent {
         guard let finger = fingers.removeValue(forKey: touch) else { return update(menuTapped: false) }
-        let tapped = finger.startedOnMenu && GBAControlLayout.targets(at: point).contains(.menu)
+        let tapped = finger.startedOnMenu && layout.targets(at: point).contains(.menu)
         return update(menuTapped: tapped)
     }
 

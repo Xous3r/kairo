@@ -204,3 +204,12 @@ private final class AudioSimulation {
     let silent: Bool = output.left.allSatisfy { $0 == 0 } && output.right.allSatisfy { $0 == 0 }
     #expect(silent)
 }
+
+@Test func reportsPause() {
+    let resampler = AudioResampler(ring: AudioRingBuffer(capacity: 64))
+    #expect(resampler.isPaused == false)
+    resampler.setPaused(true)
+    #expect(resampler.isPaused)
+    resampler.setPaused(false)
+    #expect(resampler.isPaused == false)
+}

@@ -22,9 +22,46 @@ private func latestSequence(_ runner: EmulationRunner) -> UInt64? {
     runner.mailbox.withLatestFrame { $0.sequence }
 }
 
+/// Si el píxel es el verde de la ROM de prueba.
+private func isGreen(_ pixel: [UInt8]?) -> Bool {
+    guard let pixel else { return false }
+    return pixel[1] > 240 && pixel[2] < 16
+}
+
+/// Una carpeta de estados que todavía no existe, distinta en cada prueba.
+private func newStatesRoot() -> URL {
+    FileManager.default.temporaryDirectory.appendingPathComponent("Estados-\(UUID().uuidString)", isDirectory: true)
+}
+
 @MainActor
-private func testModel(_ ticker: ManualTicker) -> GameSessionModel {
-    GameSessionModel(game: GameFile(name: "Prueba.gba", data: TestROM.gba()), ticker: ticker, playsSound: false)
+private func testModel(_ ticker: ManualTicker, statesRoot: URL = newStatesRoot()) -> GameSessionModel {
+    GameSessionModel(
+        game: GameFile(name: "Prueba.gba", data: TestROM.gba()), ticker: ticker, playsSound: false,
+        statesRoot: statesRoot)
+}
+
+/// Con la ROM con traba: roja hasta que se aprieta A y verde desde entonces.
+@MainActor
+private func latchingModel(_ ticker: ManualTicker, statesRoot: URL) -> GameSessionModel {
+    GameSessionModel(
+        game: GameFile(name: "Traba.gba", data: TestROM.gba(latching: true)), ticker: ticker, playsSound: false,
+        statesRoot: statesRoot)
+}
+
+/// Corre `count` cuadros y espera a que el hilo de emulación los termine.
+@MainActor
+private func run(_ count: Int, _ ticker: ManualTicker, _ model: GameSessionModel) async {
+    ticker.fire(count: count)
+    await model.runner.sync()
+}
+
+/// Aprieta A unos cuadros y la suelta: con la ROM con traba, la pantalla queda verde.
+@MainActor
+private func pressA(_ ticker: ManualTicker, _ model: GameSessionModel) async {
+    model.runner.joypad.set(mask: JoypadButton.a.bit)
+    await run(5, ticker, model)
+    model.runner.joypad.set(mask: 0)
+    await run(5, ticker, model)
 }
 
 /// Cada prueba abre el núcleo, que tiene estado global: van de a una.
@@ -45,7 +82,8 @@ private func testModel(_ ticker: ManualTicker) -> GameSessionModel {
 
     @Test func brokenGameFails() async {
         let model = GameSessionModel(
-            game: GameFile(name: "Nada.gba", data: Data(count: 512)), ticker: ManualTicker(), playsSound: false)
+            game: GameFile(name: "Nada.gba", data: Data(count: 512)), ticker: ManualTicker(), playsSound: false,
+            statesRoot: newStatesRoot())
         await model.start()
         let expected = GameSessionModel.Phase.failed("Kairo no pudo abrir este juego. Puede que el archivo esté dañado.")
         #expect(model.phase == expected)
@@ -58,7 +96,7 @@ private func testModel(_ ticker: ManualTicker) -> GameSessionModel {
         await model.start()
 
         var tracker = TouchTracker()
-        let press = tracker.began(1, at: CGPoint(x: 316, y: 528))
+        let press = tracker.began(1, at: CGPoint(x: 318, y: 574))
         model.touchesChanged(tracker, press)
         let onlyA: Set<ControlTarget> = [.button(.a)]
         #expect(model.runner.joypad.mask == JoypadButton.a.bit)
@@ -69,7 +107,7 @@ private func testModel(_ ticker: ManualTicker) -> GameSessionModel {
         let green = pressedCenter?[1] ?? 0
         #expect(green > 240, "el centro es \(String(describing: pressedCenter))")
 
-        let release = tracker.ended(1, at: CGPoint(x: 316, y: 528))
+        let release = tracker.ended(1, at: CGPoint(x: 318, y: 574))
         model.touchesChanged(tracker, release)
         ticker.fire(count: 10)
         await model.runner.sync()
@@ -115,6 +153,220 @@ private func testModel(_ ticker: ManualTicker) -> GameSessionModel {
             try await Task.sleep(for: .milliseconds(20))
         }
         #expect(model.phase == GameSessionModel.Phase.paused)
+        await model.exit()
+    }
+    // MARK: - Guardado rápido
+
+    @Test func quickLoadWithoutSaveExplains() async {
+        let model = latchingModel(ManualTicker(), statesRoot: newStatesRoot())
+        await model.start()
+        #expect(model.quickSaveInfo == nil)
+        await model.quickLoad()
+        #expect(model.toast?.message == "Sin guardado rápido: toca GUARDAR")
+        #expect(model.toast?.isInfo == true)
+        #expect(model.toast?.offersUndo == false)
+        #expect(model.phase == GameSessionModel.Phase.playing)
+        await model.exit()
+    }
+
+    @Test func quickSaveThenLoadGoesBack() async {
+        let root = newStatesRoot()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let ticker = ManualTicker()
+        let model = latchingModel(ticker, statesRoot: root)
+        await model.start()
+        await run(10, ticker, model)
+        #expect(centerPixel(model.runner) == redBGRA)
+
+        let saved = await model.quickSave()
+        #expect(saved)
+        #expect(model.toast?.message == "Guardado rápido listo")
+        #expect(model.toast?.isInfo == false)
+        #expect(model.quickSaveInfo?.thumbnail != nil, "la tarjeta de Pausa tiene su miniatura")
+
+        await pressA(ticker, model)
+        #expect(isGreen(centerPixel(model.runner)), "con la traba queda verde")
+
+        await model.quickLoad()
+        #expect(model.toast?.message == "Volviste al guardado rápido")
+        #expect(model.toast?.offersUndo == true)
+        await run(10, ticker, model)
+        #expect(centerPixel(model.runner) == redBGRA, "volvió a antes de apretar A")
+
+        await model.undoQuickLoad()
+        #expect(model.toast?.message == "Listo: sigues donde estabas")
+        #expect(model.toast?.offersUndo == false)
+        await run(10, ticker, model)
+        #expect(isGreen(centerPixel(model.runner)), "Deshacer volvió a donde estaba")
+        await model.exit()
+    }
+
+    /// Tocar CARGAR dos veces seguidas no pierde la partida: Deshacer vuelve a donde estaba
+    /// antes de la primera carga.
+    @Test func loadingTwiceKeepsWhereYouWere() async {
+        let root = newStatesRoot()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let ticker = ManualTicker()
+        let model = latchingModel(ticker, statesRoot: root)
+        await model.start()
+        await run(10, ticker, model)
+        _ = await model.quickSave()
+        await pressA(ticker, model)
+
+        await model.quickLoad()
+        await run(5, ticker, model)
+        await model.quickLoad()
+        #expect(model.toast?.message == "Volviste al guardado rápido")
+        #expect(model.toast?.offersUndo == true)
+        await model.undoQuickLoad()
+        #expect(model.toast?.message == "Listo: sigues donde estabas")
+        await run(10, ticker, model)
+        #expect(isGreen(centerPixel(model.runner)), "Deshacer volvió a antes de la primera carga")
+        await model.exit()
+    }
+
+    /// Cuando se va el aviso, Deshacer ya no está.
+    @Test func undoEndsWithItsToast() async throws {
+        let root = newStatesRoot()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let ticker = ManualTicker()
+        let model = latchingModel(ticker, statesRoot: root)
+        await model.start()
+        await run(10, ticker, model)
+        _ = await model.quickSave()
+        await pressA(ticker, model)
+        await model.quickLoad()
+
+        let toast = try #require(model.toast)
+        model.dismissToast(toast.id)
+        #expect(model.toast == nil)
+        await model.undoQuickLoad()
+        #expect(model.toast == nil)
+        await run(10, ticker, model)
+        #expect(centerPixel(model.runner) == redBGRA, "sigue en el guardado rápido")
+        await model.exit()
+    }
+
+    /// Un aviso viejo que se termina no se lleva el nuevo.
+    @Test func dismissingAnOldToastKeepsTheNewOne() async throws {
+        let model = latchingModel(ManualTicker(), statesRoot: newStatesRoot())
+        await model.start()
+        await model.quickLoad()
+        let old = try #require(model.toast)
+        _ = await model.quickSave()
+        let new = try #require(model.toast)
+        #expect(new.id != old.id)
+        model.dismissToast(old.id)
+        #expect(model.toast?.id == new.id)
+        model.dismissToast(new.id)
+        #expect(model.toast == nil)
+        await model.exit()
+    }
+
+    @Test func quickSaveSurvivesReopening() async {
+        let root = newStatesRoot()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let firstTicker = ManualTicker()
+        let first = latchingModel(firstTicker, statesRoot: root)
+        await first.start()
+        await pressA(firstTicker, first)
+        let saved = await first.quickSave()
+        #expect(saved)
+        await first.exit()
+
+        let ticker = ManualTicker()
+        let second = latchingModel(ticker, statesRoot: root)
+        #expect(second.quickSaveInfo != nil, "al volver a abrir, la tarjeta ya está")
+        await second.start()
+        await run(10, ticker, second)
+        #expect(centerPixel(second.runner) == redBGRA)
+        await second.quickLoad()
+        await run(10, ticker, second)
+        #expect(isGreen(centerPixel(second.runner)), "cargó lo que se guardó antes de cerrar")
+        await second.exit()
+    }
+
+    @Test func quickSaveWhilePausedWorks() async {
+        let root = newStatesRoot()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let ticker = ManualTicker()
+        let model = latchingModel(ticker, statesRoot: root)
+        await model.start()
+        await run(10, ticker, model)
+        model.pause()
+        let saved = await model.quickSave()
+        #expect(saved)
+        #expect(model.phase == GameSessionModel.Phase.paused, "guardar no saca de la pausa")
+
+        model.resume()
+        await pressA(ticker, model)
+        await model.quickLoad()
+        await run(10, ticker, model)
+        #expect(centerPixel(model.runner) == redBGRA, "se guardó lo que había en pausa")
+        await model.exit()
+    }
+
+    @Test func damagedQuickSaveExplains() async throws {
+        let root = newStatesRoot()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let folder = QuickSaveStore.forGame(named: "Traba.gba", in: root).directory
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        try Data(count: 100).write(to: folder.appendingPathComponent("rapido.state"))
+
+        let ticker = ManualTicker()
+        let model = latchingModel(ticker, statesRoot: root)
+        await model.start()
+        await pressA(ticker, model)
+        await model.quickLoad()
+        #expect(model.toast?.message == "No se pudo cargar el guardado rápido")
+        #expect(model.toast?.isInfo == true)
+        #expect(model.toast?.offersUndo == false)
+        #expect(model.phase == GameSessionModel.Phase.playing)
+        await run(10, ticker, model)
+        #expect(isGreen(centerPixel(model.runner)), "el juego sigue como estaba")
+        await model.exit()
+    }
+
+    @Test func quickSaveThatCannotWriteExplains() async throws {
+        // La carpeta de estados es un archivo: no se puede crear nada adentro.
+        let root = newStatesRoot()
+        defer { try? FileManager.default.removeItem(at: root) }
+        try Data([0]).write(to: root)
+
+        let model = latchingModel(ManualTicker(), statesRoot: root)
+        await model.start()
+        let saved = await model.quickSave()
+        #expect(saved == false)
+        #expect(model.toast?.message == "No se pudo hacer el guardado rápido")
+        #expect(model.toast?.isInfo == true)
+        #expect(model.quickSaveInfo == nil)
+        await model.exit()
+    }
+
+    // MARK: - Avance rápido
+
+    @Test func speedCyclesAndReachesTheRunner() async {
+        let ticker = ManualTicker()
+        let model = testModel(ticker)
+        await model.start()
+        #expect(model.speed == 1)
+        model.cycleSpeed()
+        #expect(model.speed == 2)
+        model.cycleSpeed()
+        #expect(model.speed == 4)
+
+        await run(5, ticker, model)
+        let before = latestSequence(model.runner) ?? 0
+        await run(10, ticker, model)
+        let after = latestSequence(model.runner) ?? 0
+        #expect(after - before == 40, "a 4x, 10 refrescos corren 40 cuadros")
+
+        model.cycleSpeed()
+        #expect(model.speed == 1)
+        model.setSpeed(8)
+        #expect(model.speed == 8)
+        model.cycleSpeed()
+        #expect(model.speed == 1, "desde 8x el botón vuelve a 1x")
         await model.exit()
     }
 }

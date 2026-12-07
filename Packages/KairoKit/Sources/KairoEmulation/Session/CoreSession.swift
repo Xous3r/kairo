@@ -9,6 +9,10 @@ public enum EmulationError: Error, Equatable {
     case gameRejected
     /// Ya hay un juego abierto: los núcleos guardan su estado en variables globales.
     case anotherGameRunning
+    /// El núcleo no pudo guardar el estado del juego, o el juego ya se cerró.
+    case stateSaveFailed
+    /// El núcleo no aceptó el estado (archivo dañado o de otro núcleo), o el juego ya se cerró.
+    case stateLoadFailed
 }
 
 /// Recibe la imagen y el sonido de una sesión, en el hilo que llama a `runFrame`.
@@ -97,6 +101,26 @@ public final class CoreSession {
     public func runFrame() {
         guard loaded, !closed else { return }
         library.run()
+    }
+
+    /// El estado del juego tal como lo da `retro_serialize`. Lanza `.stateSaveFailed` si el
+    /// núcleo no puede o no hay juego abierto.
+    public func saveState() throws(EmulationError) -> Data {
+        guard loaded, !closed else { throw .stateSaveFailed }
+        let size = library.serializeSize()
+        guard size > 0 else { throw .stateSaveFailed }
+        var data = Data(count: size)
+        let saved = data.withUnsafeMutableBytes { library.serialize($0.baseAddress, size) }
+        guard saved else { throw .stateSaveFailed }
+        return data
+    }
+
+    /// Vuelve al estado `data` con `retro_unserialize`. Si el núcleo no lo acepta, lanza
+    /// `.stateLoadFailed` y el juego sigue como estaba.
+    public func loadState(_ data: Data) throws(EmulationError) {
+        guard loaded, !closed, !data.isEmpty else { throw .stateLoadFailed }
+        let restored = data.withUnsafeBytes { library.unserialize($0.baseAddress, $0.count) }
+        guard restored else { throw .stateLoadFailed }
     }
 
     /// Descarga el juego y apaga el núcleo. Se puede llamar más de una vez.

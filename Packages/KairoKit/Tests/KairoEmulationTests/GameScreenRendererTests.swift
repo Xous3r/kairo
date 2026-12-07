@@ -4,14 +4,26 @@ import Testing
 @testable import KairoEmulation
 
 private let red: [UInt8] = [0, 0, 255, 255]
+private let blue: [UInt8] = [255, 0, 0, 255]
 private let black: [UInt8] = [0, 0, 0, 255]
 
-/// La pantalla del lienzo en el iPhone 15: 1034 × 689 píxeles.
-private let screenWidth = 1034
-private let screenHeight = 689
+/// La pantalla nueva en el iPhone 15: 378 × 252 puntos del lienzo, 1143 × 762 píxeles.
+private let screenWidth = 1143
+private let screenHeight = 762
 
-/// Dibuja el último cuadro del buzón en una textura del tamaño de la pantalla del lienzo y
-/// devuelve una función que lee un píxel (azul, verde, rojo, alfa).
+private func publish(_ frame: [UInt16], to mailbox: FrameMailbox) {
+    frame.withUnsafeBytes {
+        mailbox.publish($0.baseAddress!, width: 240, height: 160, pitch: 480, format: .rgb565)
+    }
+}
+
+/// Cada canal a 3 o menos del esperado.
+private func isClose(_ pixel: [UInt8], to expected: [UInt8]) -> Bool {
+    zip(pixel, expected).allSatisfy { abs(Int($0) - Int($1)) <= 3 }
+}
+
+/// Dibuja el último cuadro del buzón en una textura del tamaño de la pantalla y devuelve una
+/// función que lee un píxel (azul, verde, rojo, alfa).
 @MainActor
 private func render(_ mailbox: FrameMailbox) throws -> (Int, Int) -> [UInt8] {
     let device = try #require(MTLCreateSystemDefaultDevice(), "esta Mac no tiene Metal")
@@ -40,25 +52,36 @@ private func render(_ mailbox: FrameMailbox) throws -> (Int, Int) -> [UInt8] {
     }
 }
 
+/// La GBA es 3:2 como la pantalla: la imagen la llena de borde a borde.
 @MainActor
-@Test func drawsTheFrameWithExactPixels() throws {
+@Test func fillsTheScreen() throws {
     let mailbox = FrameMailbox()
-    let frame = [UInt16](repeating: 0xF800, count: 240 * 160)
-    frame.withUnsafeBytes {
-        mailbox.publish($0.baseAddress!, width: 240, height: 160, pitch: 480, format: .rgb565)
-    }
+    publish([UInt16](repeating: 0xF800, count: 240 * 160), to: mailbox)
     let pixel = try render(mailbox)
-    // "Píxeles exactos" pone el cuadro en (37, 24) con 960 × 640.
-    #expect(pixel(517, 344) == red)
-    #expect(pixel(37, 24) == red)
-    #expect(pixel(996, 663) == red)
-    #expect(pixel(36, 24) == black)
-    #expect(pixel(997, 663) == black)
-    #expect(pixel(517, 10) == black)
+    let spots = [(0, 0), (screenWidth - 1, 0), (0, screenHeight - 1), (screenWidth - 1, screenHeight - 1), (571, 381)]
+    for (x, y) in spots {
+        #expect(pixel(x, y) == red, "(\(x), \(y)): \(pixel(x, y))")
+    }
+}
+
+/// Cada píxel del juego mide 4,76 píxeles de pantalla; "bilineal nítido" deja su centro del color
+/// puro, sin mezclarlo con el vecino.
+@MainActor
+@Test func scaledPixelsStaySharp() throws {
+    let mailbox = FrameMailbox()
+    let frame = (0..<240 * 160).map { index -> UInt16 in index % 240 % 2 == 0 ? 0xF800 : 0x001F }
+    publish(frame, to: mailbox)
+    let pixel = try render(mailbox)
+    let columnWidth = Double(screenWidth) / 240
+    let blurred = (0..<240).filter { column in
+        let x = Int((Double(column) + 0.5) * columnWidth)
+        return !isClose(pixel(x, 381), to: column % 2 == 0 ? red : blue)
+    }
+    #expect(blurred.isEmpty, "columnas mezcladas o vacías: \(blurred.prefix(12))")
 }
 
 @MainActor
 @Test func blackBeforeTheFirstFrame() throws {
     let pixel = try render(FrameMailbox())
-    #expect(pixel(517, 344) == black)
+    #expect(pixel(571, 381) == black)
 }

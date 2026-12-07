@@ -1,5 +1,5 @@
 {
-  "note": "Skins de Kairo tal como estan en el prototipo aprobado (lienzo, version 13). Cada token es un color hex; los nombres coinciden con las variables CSS del prototipo.",
+  "note": "Skins de Kairo tal como estan en el prototipo aprobado (lienzo, version 16). Cada token es un color hex; los nombres coinciden con las variables CSS del prototipo.",
   "tokens": {
     "bg": "fondo",
     "a": "boton A / acciones",
@@ -14,7 +14,9 @@
     "ln": "linea suave",
     "lo": "borde visible",
     "t": "texto",
-    "m": "texto secundario"
+    "m": "texto secundario",
+    "sh": "carcasa transparente de la pantalla de juego",
+    "shd": "fondo de la carcasa"
   },
   "skins": [
     {
@@ -36,7 +38,9 @@
       "ln": "#3B4150",
       "lo": "#6B7085",
       "t": "#F8F3FF",
-      "m": "#A5A1BA"
+      "m": "#A5A1BA",
+      "sh": "#2A44E0",
+      "shd": "#080D45"
     },
     {
       "id": "atardecer",
@@ -57,7 +61,9 @@
       "ln": "#433A47",
       "lo": "#786E75",
       "t": "#FFF4EA",
-      "m": "#B9AAB8"
+      "m": "#B9AAB8",
+      "sh": "#6A2BA6",
+      "shd": "#1F0A35"
     },
     {
       "id": "selva",
@@ -78,7 +84,9 @@
       "ln": "#33433C",
       "lo": "#687870",
       "t": "#F0FFF6",
-      "m": "#9DB8AB"
+      "m": "#9DB8AB",
+      "sh": "#12804F",
+      "shd": "#04261A"
     },
     {
       "id": "glaciar",
@@ -99,7 +107,9 @@
       "ln": "#323D4E",
       "lo": "#687280",
       "t": "#F2F8FF",
-      "m": "#9DB0C6"
+      "m": "#9DB0C6",
+      "sh": "#2A7FD4",
+      "shd": "#06264A"
     },
     {
       "id": "volcan",
@@ -120,7 +130,9 @@
       "ln": "#473534",
       "lo": "#7B6B68",
       "t": "#FFF3EE",
-      "m": "#C4A7A2"
+      "m": "#C4A7A2",
+      "sh": "#B8281F",
+      "shd": "#3D0907"
     },
     {
       "id": "neon",
@@ -141,7 +153,9 @@
       "ln": "#3D364A",
       "lo": "#726C7D",
       "t": "#FBF7FF",
-      "m": "#ADA3C0"
+      "m": "#ADA3C0",
+      "sh": "#5F28BD",
+      "shd": "#18083A"
     },
     {
       "id": "oceano",
@@ -162,7 +176,9 @@
       "ln": "#2D4144",
       "lo": "#637678",
       "t": "#EEFFFC",
-      "m": "#9DB9B6"
+      "m": "#9DB9B6",
+      "sh": "#128287",
+      "shd": "#03292B"
     },
     {
       "id": "grafito",
@@ -183,7 +199,9 @@
       "ln": "#3C3C40",
       "lo": "#717175",
       "t": "#FAFAFB",
-      "m": "#A5A5AE"
+      "m": "#A5A5AE",
+      "sh": "#4C505B",
+      "shd": "#141519"
     }
   ]
 }

@@ -22,3 +22,12 @@ private func word(_ rom: [UInt8], at offset: Int) -> UInt32 {
     let rom = [UInt8](TestROM.gba(released: TestROM.blue, pressed: TestROM.red))
     #expect(word(rom, at: 0x100) == 0x001F_001F && word(rom, at: 0x104) == 0x7C00_7C00)
 }
+
+/// Con traba, el color va en r5: empieza suelto y A lo cambia por el apretado, que se queda.
+@Test func latchingKeepsThePressedColor() {
+    let rom = [UInt8](TestROM.gba(latching: true))
+    #expect(word(rom, at: 0x0CC) == 0xE59F_5030)
+    #expect(word(rom, at: 0x0E0) == 0x059F_5018)
+    #expect(word(rom, at: 0x0FC) == 0x0000_0403, "DISPCNT sigue en su lugar")
+    #expect(word(rom, at: 0x100) == 0x03E0_03E0 && word(rom, at: 0x104) == 0x001F_001F)
+}

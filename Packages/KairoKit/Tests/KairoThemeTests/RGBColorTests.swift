@@ -16,3 +16,11 @@ import Testing
     #expect(abs(black.contrastRatio(with: white) - 21) < 0.01)
     #expect(abs(white.contrastRatio(with: white) - 1) < 0.01)
 }
+
+/// Como `color-mix(in srgb, color 80%, #fff)` del lienzo, redondeado.
+@Test func mixesLikeTheCanvas() throws {
+    let card = try #require(RGBColor(hex: "#252A34"))
+    #expect(card.mixed(with: .white, weight: 0.8) == RGBColor(red: 81, green: 85, blue: 93))
+    #expect(card.mixed(with: .white, weight: 0.76) == RGBColor(red: 89, green: 93, blue: 101))
+    #expect(card.mixed(with: .black, weight: 1) == card)
+}

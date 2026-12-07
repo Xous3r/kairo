@@ -1,4 +1,6 @@
+import CoreGraphics
 import Foundation
+import ImageIO
 import KairoEmulation
 import Testing
 
@@ -105,4 +107,31 @@ private func bgra(_ frame: FrameSnapshot, x: Int, y: Int) -> [UInt8] {
     let size = mailbox.withLatestFrame { [$0.width, $0.height, $0.bytesPerRow] }
     let expected: [Int] = [256, 224, 1024]
     #expect(size == expected)
+}
+
+@Test func pngOfTheLatestFrame() throws {
+    let mailbox = FrameMailbox()
+    publish565(mailbox, width: 240, height: 160, pitch: 480, color: 0xF800)
+    let png = try #require(mailbox.latestFramePNG(), "no armó el PNG")
+    let source = try #require(CGImageSourceCreateWithData(png as CFData, nil))
+    let image = try #require(CGImageSourceCreateImageAtIndex(source, 0, nil))
+    #expect(image.width == 240 && image.height == 160)
+
+    // El centro de la imagen, dibujado en un contexto de un solo píxel.
+    var rgba = [UInt8](repeating: 0, count: 4)
+    let space = try #require(CGColorSpace(name: CGColorSpace.sRGB))
+    let drawn = rgba.withUnsafeMutableBytes { buffer -> Bool in
+        guard let context = CGContext(
+            data: buffer.baseAddress, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4, space: space,
+            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
+        else { return false }
+        context.draw(image, in: CGRect(x: -120, y: -80, width: 240, height: 160))
+        return true
+    }
+    #expect(drawn)
+    #expect(rgba[0] > 250 && rgba[1] < 5 && rgba[2] < 5 && rgba[3] == 255, "el centro es \(rgba)")
+}
+
+@Test func noPNGBeforeTheFirstFrame() {
+    #expect(FrameMailbox().latestFramePNG() == nil)
 }

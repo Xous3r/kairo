@@ -2,8 +2,18 @@ import CoreGraphics
 import KairoEmulation
 import Testing
 
-/// La pantalla del lienzo en el iPhone 15 mide 1034 × 689 píxeles.
+/// La pantalla de M1 en el iPhone 15 medía 1034 × 689 píxeles ("Píxeles exactos" queda para M5).
 private let iPhone15Screen = CGSize(width: 1034, height: 689)
+/// La pantalla nueva (378 × 252 en el lienzo) mide 1143 × 762 píxeles en el iPhone 15.
+private let newScreen = CGSize(width: 1143, height: 762)
+
+@Test func aspectFitFillsAThreeByTwoScreen() {
+    #expect(ScreenLayout.aspectFit(aspectRatio: 1.5, in: newScreen) == CGRect(x: 0, y: 0, width: 1143, height: 762))
+}
+
+@Test func aspectFitCentersFourByThree() {
+    #expect(ScreenLayout.aspectFit(aspectRatio: 4.0 / 3.0, in: newScreen) == CGRect(x: 63, y: 0, width: 1016, height: 762))
+}
 
 @Test func gbaOnTheIPhone15() {
     let rect = ScreenLayout.exactPixels(frame: CGSize(width: 240, height: 160), aspectRatio: 1.5, in: iPhone15Screen)

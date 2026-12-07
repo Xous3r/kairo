@@ -4,8 +4,11 @@ import Foundation
 /// cada refresco del reloj y deja la imagen en `mailbox` y el sonido en `resampler`.
 ///
 /// Todo lo del núcleo pasa en ese hilo. Lo que se pide desde afuera (`pause()`, `resume()`,
-/// `sync()` y `stop()`) se encola en su run loop y corre en orden.
+/// `saveState()`, `loadState(_:)`, `sync()` y `stop()`) se encola en su run loop y corre en orden.
 public final class EmulationRunner: @unchecked Sendable {
+    /// El avance rápido más alto: cuadros que corre por cada uno normal.
+    public static let maxSpeed = 8
+
     public let mailbox = FrameMailbox()
     public let joypad = JoypadState()
     public let resampler: AudioResampler
@@ -33,6 +36,8 @@ public final class EmulationRunner: @unchecked Sendable {
     private var session: CoreSession?
     private var pacer = FramePacer(coreFPS: 60, refreshRate: 60)
     private var paused = false
+    /// Cuadros por cada uno normal, de 1 a `maxSpeed`.
+    private var speed = 1
     private var playTime: TimeInterval = 0
     private var hasPlayed = false
     /// Desde dónde cuenta el tiempo de juego: la hora del primer refresco desde que empezó o
@@ -78,20 +83,66 @@ public final class EmulationRunner: @unchecked Sendable {
             guard session != nil, !paused else { return }
             paused = true
             ticker.setPaused(true)
-            resampler.setPaused(true)
+            updateAudio()
         }
     }
 
     /// Sigue después de `pause()`: el primer refresco corre un solo cuadro y el sonido vuelve
-    /// a esperar el llenado.
+    /// a esperar el llenado (si no va en avance rápido).
     public func resume() {
         perform { [self] in
             guard session != nil, paused else { return }
             paused = false
             pacer.reset()
             segment = nil
-            resampler.setPaused(false)
+            updateAudio()
             ticker.setPaused(false)
+        }
+    }
+
+    /// Avance rápido: cada refresco corre `multiplier` veces los cuadros de siempre, entre 1 y
+    /// `maxSpeed`. Mientras va rápido no suena; al volver a 1x el sonido espera el llenado, como
+    /// después de una pausa.
+    public func setSpeed(_ multiplier: Int) {
+        let clamped = min(max(multiplier, 1), Self.maxSpeed)
+        perform { [self] in
+            guard session != nil, speed != clamped else { return }
+            speed = clamped
+            updateAudio()
+        }
+    }
+
+    /// Guarda el estado del juego en el hilo de emulación, entre dos cuadros. Lanza
+    /// `.stateSaveFailed` si el núcleo no puede o el juego ya terminó.
+    public func saveState() async throws(EmulationError) -> Data {
+        let result = await withCheckedContinuation { (continuation: CheckedContinuation<Result<Data, EmulationError>, Never>) in
+            let queued = perform { [self] in
+                continuation.resume(returning: savedState())
+            }
+            if !queued {
+                continuation.resume(returning: .failure(.stateSaveFailed))
+            }
+        }
+        switch result {
+        case .success(let data): return data
+        case .failure(let error): throw error
+        }
+    }
+
+    /// Vuelve al estado `data` en el hilo de emulación, entre dos cuadros. Lanza
+    /// `.stateLoadFailed` si el núcleo no lo acepta (el juego sigue como estaba) o el juego ya
+    /// terminó.
+    public func loadState(_ data: Data) async throws(EmulationError) {
+        let result = await withCheckedContinuation { (continuation: CheckedContinuation<Result<Void, EmulationError>, Never>) in
+            let queued = perform { [self] in
+                continuation.resume(returning: loadedState(data))
+            }
+            if !queued {
+                continuation.resume(returning: .failure(.stateLoadFailed))
+            }
+        }
+        if case .failure(let error) = result {
+            throw error
         }
     }
 
@@ -150,6 +201,30 @@ public final class EmulationRunner: @unchecked Sendable {
         _ = CFRunLoopRunInMode(CFRunLoopMode.defaultMode, 0, false)
     }
 
+    // El `catch` de un cierre no sabe que el error es `EmulationError`; el de un método sí, por
+    // eso guardar y cargar viven aquí y no dentro del cierre de `perform`.
+
+    /// El estado del juego, o por qué no se pudo guardar.
+    private func savedState() -> Result<Data, EmulationError> {
+        guard let session else { return .failure(.stateSaveFailed) }
+        do {
+            return .success(try session.saveState())
+        } catch {
+            return .failure(error)
+        }
+    }
+
+    /// Vuelve al estado `data`, o dice por qué no se pudo (el juego sigue como estaba).
+    private func loadedState(_ data: Data) -> Result<Void, EmulationError> {
+        guard let session else { return .failure(.stateLoadFailed) }
+        do {
+            try session.loadState(data)
+            return .success(())
+        } catch {
+            return .failure(error)
+        }
+    }
+
     /// Abre el núcleo, comprueba que sea el de `coreID` y carga el juego.
     private func open() throws(EmulationError) -> GameAVInfo {
         guard let coreURL, let library = try? LibretroCoreLibrary(url: coreURL) else { throw .coreUnavailable }
@@ -178,15 +253,22 @@ public final class EmulationRunner: @unchecked Sendable {
         resampler.setSourceRate(info.sampleRate * pacer.audioRateFactor)
     }
 
-    /// Un refresco de la pantalla: corre los cuadros que tocan y lo anota en `meter`.
+    /// Un refresco de la pantalla: corre los cuadros que tocan, por la velocidad, y lo anota en
+    /// `meter`; así "Mostrar FPS" cuenta los cuadros que de verdad corren.
     private func refresh(at timestamp: TimeInterval) {
         guard let session, !paused else { return }
         let (frames, missed) = pacer.tick(at: timestamp)
         advancePlayTime(to: timestamp)
-        for _ in 0..<frames {
+        let total = frames * speed
+        for _ in 0..<total {
             session.runFrame()
         }
-        meter.record(frames: frames, missed: missed, underrunsTotal: resampler.underruns, at: playTime)
+        meter.record(frames: total, missed: missed, underrunsTotal: resampler.underruns, at: playTime)
+    }
+
+    /// El único lugar que decide si suena: callado en pausa y en avance rápido.
+    private func updateAudio() {
+        resampler.setPaused(paused || speed > 1)
     }
 
     /// El tiempo de juego avanza con los refrescos. El primero empieza en 0 y el primero después

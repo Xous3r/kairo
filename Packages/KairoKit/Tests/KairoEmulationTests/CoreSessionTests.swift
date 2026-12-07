@@ -47,6 +47,8 @@ private func makeSession(_ sink: RecordingSink, joypad: JoypadState = JoypadStat
 }
 
 private let testGame = GameFile(name: "Prueba.gba", data: TestROM.gba())
+/// Se queda en verde después de apretar A: así se ve si un estado vuelve atrás.
+private let latchingGame = GameFile(name: "Traba.gba", data: TestROM.gba(latching: true))
 
 extension OneCoreAtATime {
     @Suite struct Session {
@@ -117,6 +119,39 @@ extension OneCoreAtATime {
             _ = try again.load(testGame)
             for _ in 0..<10 { again.runFrame() }
             #expect(sink.pixel(x: 120, y: 80) == 0xF800)
+        }
+
+        @Test func stateRoundTripRestoresTheScreen() throws {
+            let sink = RecordingSink()
+            let joypad = JoypadState()
+            let session = try makeSession(sink, joypad: joypad)
+            defer { session.close() }
+            _ = try session.load(latchingGame)
+            for _ in 0..<10 { session.runFrame() }
+            #expect(sink.pixel(x: 120, y: 80) == 0xF800)
+            let saved = try session.saveState()
+            #expect(!saved.isEmpty)
+
+            joypad.set(mask: JoypadButton.a.bit)
+            for _ in 0..<10 { session.runFrame() }
+            joypad.set(mask: 0)
+            for _ in 0..<10 { session.runFrame() }
+            #expect(sink.pixel(x: 120, y: 80) == 0x07C0, "con traba sigue en verde después de soltar A")
+
+            try session.loadState(saved)
+            for _ in 0..<10 { session.runFrame() }
+            #expect(sink.pixel(x: 120, y: 80) == 0xF800, "el estado guardado vuelve al rojo")
+        }
+
+        @Test func rejectsDataThatIsNotAState() throws {
+            let sink = RecordingSink()
+            let session = try makeSession(sink)
+            defer { session.close() }
+            _ = try session.load(testGame)
+            for _ in 0..<10 { session.runFrame() }
+            #expect(throws: EmulationError.stateLoadFailed) { try session.loadState(Data(count: 100)) }
+            for _ in 0..<10 { session.runFrame() }
+            #expect(sink.pixel(x: 120, y: 80) == 0xF800, "el juego sigue")
         }
 
         @Test func appliesKairoDefaults() throws {

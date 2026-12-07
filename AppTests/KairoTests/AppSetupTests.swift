@@ -2,14 +2,26 @@ import Foundation
 import KairoEmulation
 import KairoTestSupport
 import Testing
+import UIKit
 import UniformTypeIdentifiers
 @testable import Kairo
 
-@Test func darkPortraitAndNamedKairo() throws {
+/// Kairo acepta estar de pie y acostado, pero solo gira con un juego abierto (abajo).
+@Test func darkRotatableAndNamedKairo() throws {
     let info = try #require(Bundle.main.infoDictionary)
     #expect(info["CFBundleDisplayName"] as? String == "Kairo")
     #expect(info["UIUserInterfaceStyle"] as? String == "Dark")
-    #expect(info["UISupportedInterfaceOrientations"] as? [String] == ["UIInterfaceOrientationPortrait"])
+    #expect(
+        info["UISupportedInterfaceOrientations"] as? [String] == [
+            "UIInterfaceOrientationPortrait", "UIInterfaceOrientationLandscapeLeft",
+            "UIInterfaceOrientationLandscapeRight",
+        ])
+}
+
+/// Sin un juego abierto, el delegado de la app solo deja la pantalla de pie.
+@MainActor @Test func onlyPortraitOutsideAGame() {
+    let delegate = AppDelegate()
+    #expect(delegate.application(.shared, supportedInterfaceOrientationsFor: nil) == .portrait)
 }
 
 @Test(arguments: CoreID.allCases)
